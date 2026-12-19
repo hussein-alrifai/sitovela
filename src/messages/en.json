@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "title": "{brand} — Your website, our responsibility",
+    "description": "Private development preview of {brand}, a digital presence platform for small businesses."
+  },
+  "nav": {
+    "home": "Home",
+    "project": "The project",
+    "language": "Language",
+    "skip": "Skip to content",
+    "preview": "Development preview"
+  },
+  "home": {
+    "eyebrow": "Your next step online",
+    "title": "Your website.",
+    "accent": "Our responsibility.",
+    "description": "One platform for creating and managing professional websites, appointments and online stores. Designed for small Italian businesses.",
+    "cta": "Explore the project",
+    "secondary": "Discover the model",
+    "caption": "V0.01 · Technical foundation. The service is not yet available to the public.",
+    "modelTitle": "Two ways to get started.",
+    "modelIntro": "One platform, with the freedom to decide how much you want to manage yourself.",
+    "selfTitle": "Build it yourself",
+    "selfDescription": "Choose a template, personalize your content and publish your website when it is ready.",
+    "managedTitle": "Let us build it",
+    "managedDescription": "Share your requirements: we will take care of initial configuration and publication.",
+    "careTitle": "Grow without complications",
+    "careDescription": "Hosting, maintenance, management tools and support brought together in one ongoing service.",
+    "footer": "A project by Hussein AlRifai · Built for Italian businesses."
+  },
+  "project": {
+    "title": "The project",
+    "description": "The foundation of a future bilingual, hybrid, multi-tenant platform. This is a development overview, not a commercial offer.",
+    "status": "In development",
+    "current": "Current release",
+    "next": "Next release",
+    "nextTitle": "V0.02 — Global design system",
+    "foundation": "V0.01 — The foundation",
+    "completed": "Application structure, bilingual routing, brand configuration and quality checks.",
+    "pricingTitle": "Planned subscriptions",
+    "pricingNote": "Planning prices only, not available for purchase. Applicable taxes, domains and external services excluded. Final conditions will be validated before launch.",
+    "monthly": "per month",
+    "annual": "annual",
+    "setup": "managed setup",
+    "self": "Self-service setup: €0",
+    "pages": "{count, plural, one {# page} other {# pages}}",
+    "languages": "{count, plural, one {# website language} other {# website languages}}",
+    "team": "{count, plural, one {# team member} other {# team members}}",
+    "modules": "Six planned service divisions",
+    "notActive": "Planned",
+    "roadmapTitle": "Roadmap to launch",
+    "roadmapIntro": "The founder’s 52 milestones. Commercial release V1.0 requires security checks, pilot testing and legal clearance.",
+    "allMilestones": "Show all milestones",
+    "done": "Included",
+    "planned": "Planned",
+    "return": "Back to home",
+    "gates": "Before launch: brand clearance, Partita IVA and invoicing, contracts, tenant isolation, payments, publication, backups and pilot tests."
+  },
+  "divisions": {
+    "websites": "Websites",
+    "booking": "Booking",
+    "commerce": "Commerce",
+    "growth": "Growth",
+    "care": "Hosting and support",
+    "studio": "Creative studio"
+  },
+  "error": {
+    "title": "Page not found",
+    "description": "This address does not match an available page.",
+    "home": "Go to home"
+  }
+}

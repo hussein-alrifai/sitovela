@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "title": "{brand} — Il tuo sito, la nostra responsabilità",
+    "description": "Anteprima privata del progetto {brand}, una piattaforma per la presenza digitale delle piccole imprese."
+  },
+  "nav": {
+    "home": "Home",
+    "project": "Il progetto",
+    "language": "Lingua",
+    "skip": "Salta al contenuto",
+    "preview": "Anteprima di sviluppo"
+  },
+  "home": {
+    "eyebrow": "Il tuo prossimo passo online",
+    "title": "Il tuo sito.",
+    "accent": "La nostra responsabilità.",
+    "description": "Una piattaforma per creare e gestire siti professionali, appuntamenti e negozi online. Pensata per le piccole imprese italiane.",
+    "cta": "Esplora il progetto",
+    "secondary": "Scopri il modello",
+    "caption": "V0.01 · Fondamenta tecniche. Il servizio non è ancora disponibile al pubblico.",
+    "modelTitle": "Due modi per partire.",
+    "modelIntro": "Un'unica piattaforma, con la libertà di scegliere quanto gestire in autonomia.",
+    "selfTitle": "Costruiscilo tu",
+    "selfDescription": "Scegli un modello, personalizza i contenuti e pubblica il tuo sito quando sarà pronto.",
+    "managedTitle": "Affidalo a noi",
+    "managedDescription": "Condividi le tue esigenze: ci occuperemo della configurazione iniziale e della pubblicazione.",
+    "careTitle": "Crescere senza complicazioni",
+    "careDescription": "Hosting, manutenzione, strumenti di gestione e assistenza riuniti in un servizio continuativo.",
+    "footer": "Progetto di Hussein AlRifai · Sviluppato per le imprese italiane."
+  },
+  "project": {
+    "title": "Il progetto",
+    "description": "Le fondamenta di una futura piattaforma bilingue, ibrida e multi-tenant. Questa pagina è una scheda di sviluppo, non un'offerta commerciale.",
+    "status": "In sviluppo",
+    "current": "Release attuale",
+    "next": "Prossima release",
+    "nextTitle": "V0.02 — Design system globale",
+    "foundation": "V0.01 — Le fondamenta",
+    "completed": "Struttura applicativa, routing bilingue, configurazione del marchio e controlli di qualità.",
+    "pricingTitle": "Piani previsti",
+    "pricingNote": "Prezzi di progetto, non acquistabili. Imposte applicabili, domini e servizi esterni esclusi. Le condizioni finali saranno validate prima del lancio.",
+    "monthly": "al mese",
+    "annual": "annuale",
+    "setup": "configurazione assistita",
+    "self": "Configurazione autonoma: €0",
+    "pages": "{count, plural, one {# pagina} other {# pagine}}",
+    "languages": "{count, plural, one {# lingua del sito} other {# lingue del sito}}",
+    "team": "{count, plural, one {# membro del team} other {# membri del team}}",
+    "modules": "Sei aree di servizio previste",
+    "notActive": "In pianificazione",
+    "roadmapTitle": "Roadmap fino al lancio",
+    "roadmapIntro": "Le 52 tappe del piano fondatore. Il lancio commerciale V1.0 richiederà il completamento dei controlli di sicurezza, dei test pilota e delle verifiche legali.",
+    "allMilestones": "Mostra tutte le tappe",
+    "done": "Inclusa",
+    "planned": "Prevista",
+    "return": "Torna alla home",
+    "gates": "Prima del lancio: verifica del nome, Partita IVA e fatturazione, contratti, isolamento dei clienti, pagamenti, pubblicazione, backup e test pilota."
+  },
+  "divisions": {
+    "websites": "Siti web",
+    "booking": "Prenotazioni",
+    "commerce": "E-commerce",
+    "growth": "Crescita",
+    "care": "Hosting e assistenza",
+    "studio": "Studio creativo"
+  },
+  "error": {
+    "title": "Pagina non trovata",
+    "description": "L'indirizzo non corrisponde a una pagina disponibile.",
+    "home": "Vai alla home"
+  }
+}

@@ -1,0 +1,44 @@
+# Installation and GitHub / Vercel setup
+
+## GitHub
+
+Create a new private repository named `sitovela` (or an internal name of your choice). Upload the **contents** of the extracted project directory, not the enclosing ZIP or another nested folder. Ensure you include hidden files such as `.github`, `.gitignore` and `.env.example`.
+
+Or use Git from the project directory (replace YOUR_USERNAME):
+
+```bash
+git init
+git add .
+git commit -m "SitoVela V0.01 foundation"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/sitovela.git
+git push -u origin main
+```
+
+The CI workflow runs the quality and browser tests for future pushes and pull requests. Avoid adding `node_modules`, `.next`, `.env.local` or secret keys to Git. The supplied ignore file excludes these.
+
+## Vercel (optional, for protected development previews)
+
+1. Sign in to your Vercel account and import the new GitHub repository.
+2. Select Next.js as the framework and set the root directory to the directory containing `package.json` (normally the repository root).
+3. Select Node 24.x. Keep the framework's default build settings and use the committed `package-lock.json`. If overriding installation, use `npm ci`.
+4. Optional variables: `NEXT_PUBLIC_BRAND_NAME=SitoVela`. For Preview environments set `APP_ENV=preview` if you want to make the stage explicit. There are no secrets needed.
+5. Configure deployment protection before sharing or exposing the preview. If your account cannot protect it, keep working locally instead. Do not assume a private GitHub repository makes its Vercel deployment private.
+6. Deploy; open the provided preview URL. Check Italian/English pages, the roadmap, mobile sizes and `/api/health`. Do not connect a public domain, collect payment or promote the preview commercially.
+
+No live deployment or Vercel account configuration was performed by this release. Before commercial launch, verify the commercial hosting terms, resource costs and deployment/access-control choices in your own account.
+
+## Environment variables
+
+| Name | Scope | Default |
+| --- | --- | --- |
+| NEXT_PUBLIC_BRAND_NAME | Public, safe to show in browser | SitoVela |
+| APP_ENV | Server, diagnostics only | Inferred from preview or Node runtime |
+
+A public brand variable is embedded at build time; rebuild after changing it. Never put secret keys into any `NEXT_PUBLIC_*` value. No future credential placeholders are necessary until their corresponding feature is implemented.
+
+## Rollback
+
+A V0.01 deployment has no database or externally stored customer data. Revert to a previous Git commit and redeploy if necessary. Later releases must include non-destructive migrations and a dedicated data recovery strategy.
+
+Node version reference: https://vercel.com/docs/functions/runtimes/node-js/node-js-versions

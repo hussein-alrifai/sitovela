@@ -1,0 +1,36 @@
+# V0.01 Architecture decisions
+
+## Approved specification
+
+The founder's specification (version 1.0, 11 December 2026) defines hybrid creation, Italy first, bilingual operation, three plans (€19 / €39 / €69 monthly), cinematic design, and a complete commercial launch. Brand is configurable and subject to formal checks.
+
+## Implementation boundary
+
+The App Router uses a locale-specific root layout. The root proxy redirects to /it; localized navigation preserves the page. Unsupported routes return 404. next-intl loads translations by locale. Both dictionaries are checked for matching keys in the tests. The system fonts are fallbacks; licensed, self-hosted Manrope/Inter are deferred to V0.02.
+
+The project overview is a **read-only planning catalog**, not an entitlement engine. Money is represented in integer cents. The 52 roadmap milestones are kept in a central typed data module; the first milestone is marked included, all later milestones planned.
+
+Public and private customer apps will eventually be separate route groups with authorization. No customer-facing workspace or privileged admin endpoint is exposed yet. Future Supabase tenant IDs, database policies, domain routing, cache isolation, Stripe Billing and Connect, file access, and publication states must be designed independently of this planning display. Client-side catalog information is not proof of a subscription.
+
+The private preview uses noindex/robots, response headers, and no data entry or third-party tracking. These are preliminary hardening controls, not a complete security audit or an access-protection mechanism.
+
+## Future implementation order
+
+- V0.02–0.08: complete design system, public experience, localization, pricing/configurator and leads.
+- V0.09–0.19: authentication, tenant model, permissions and actual builder engine.
+- V0.20–0.26: templates, onboarding and domains.
+- V0.27–0.46: commercial billing, business modules, notifications, legal and data tools.
+- V0.47–0.52: security/accessibility/performance checks, recovery, pilots and release candidate.
+- V1.0: commercial launch only after all gates pass.
+
+## Engineering standards
+
+Pin direct dependencies and preserve the lockfile. Validate at data boundaries. Prefer Server Components; add Client Components only for browser state/interactions. Store private keys server-side. Never hard-code production credentials. Review dependencies and update them deliberately. Keep database migrations additive and review authorization separately from UI restrictions. Generate a changelog and test evidence for each version.
+
+Reference documentation:
+- https://nextjs.org/docs/app
+- https://next-intl.dev/docs/routing/setup
+- https://nextjs.org/docs/app/getting-started/proxy
+- https://tailwindcss.com/docs/installation/framework-guides/nextjs
+
+The Next.js experimental `globalNotFound` convention is enabled for unmatched routes across locale-specific root layouts. It is exercised by the HTTP smoke test; review this convention when upgrading Next.js.

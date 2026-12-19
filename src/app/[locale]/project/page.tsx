@@ -1,0 +1,60 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { brand } from "@/config/brand";
+import { plans, divisions, formatEuro } from "@/config/catalog";
+import { roadmap } from "@/config/roadmap";
+import { isLocale } from "@/i18n/routing";
+import { Link } from "@/i18n/navigation";
+import { SiteFooter } from "@/components/site-footer";
+import { notFound } from "next/navigation";
+
+export default async function ProjectPage({params}: {params: Promise<{locale: string}>}) {
+  const {locale} = await params;
+  if (!isLocale(locale)) notFound();
+  setRequestLocale(locale);
+  const t = await getTranslations("project");
+  const d = await getTranslations("divisions");
+  return <>
+    <main id="main-content" className="shell project-page">
+      <section className="project-intro">
+        <p className="status-pill"><span/> {t("status")} · V{brand.version}</p>
+        <h1>{t("title")}</h1>
+        <p>{t("description")}</p>
+        <div className="release-grid">
+          <article className="release-card"><span className="muted">{t("current")}</span><h2>{t("foundation")}</h2><p>{t("completed")}</p></article>
+          <article className="release-card"><span className="muted">{t("next")}</span><h2>{t("nextTitle")}</h2></article>
+        </div>
+      </section>
+      <section className="project-section">
+        <h2>{t("pricingTitle")}</h2>
+        <p className="section-lead">{t("pricingNote")}</p>
+        <div className="plan-grid">
+          {plans.map(plan => <article className="plan-card" key={plan.id} data-testid={`plan-${plan.id}`}>
+            <h3>{plan.id}</h3>
+            <p className="plan-price">{formatEuro(plan.monthlyCents, locale)} <span>{t("monthly")}</span></p>
+            <p>{formatEuro(plan.annualCents, locale)} {t("annual")}</p>
+            <div className="divider"/>
+            <p>{t("self")}</p>
+            <p>{formatEuro(plan.managedSetupCents, locale)} · {t("setup")}</p>
+            <ul><li>{t("pages", {count: plan.pages})}</li><li>{t("languages", {count: plan.siteLanguages})}</li><li>{t("team", {count: plan.teamMembers})}</li></ul>
+          </article>)}
+        </div>
+      </section>
+      <section className="project-section">
+        <h2>{t("modules")}</h2>
+        <div className="division-grid">
+          {divisions.map(id => <div key={id} className="division-card"><strong>{d(id)}</strong><span>{t("notActive")}</span></div>)}
+        </div>
+      </section>
+      <section className="project-section" id="roadmap">
+        <h2>{t("roadmapTitle")}</h2><p className="section-lead">{t("roadmapIntro")}</p>
+        <details className="roadmap" open>
+          <summary>{t("allMilestones")}</summary>
+          <ol>{roadmap.map(item => <li key={item.version}><span className="milestone-version">V{item.version}</span><span>{item[locale]}</span><span className={item.status === "included" ? "milestone-done" : "milestone-state"}>{item.status === "included" ? t("done") : t("planned")}</span></li>)}</ol>
+        </details>
+        <p className="gates">{t("gates")}</p>
+        <Link className="button secondary" href="/">{t("return")}</Link>
+      </section>
+    </main>
+    <SiteFooter/>
+  </>;
+}
