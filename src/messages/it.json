@@ -18,7 +18,7 @@
     "description": "Una piattaforma per creare e gestire siti professionali, appuntamenti e negozi online. Pensata per le piccole imprese italiane.",
     "cta": "Esplora il progetto",
     "secondary": "Scopri il modello",
-    "caption": "V0.02 · Design system globale. Il servizio non è ancora disponibile al pubblico.",
+    "caption": "V0.03 · Homepage cinematografica. Il servizio non è ancora disponibile al pubblico.",
     "modelTitle": "Due modi per partire.",
     "modelIntro": "Un'unica piattaforma, con la libertà di scegliere quanto gestire in autonomia.",
     "selfTitle": "Costruiscilo tu",
@@ -35,9 +35,9 @@
     "status": "In sviluppo",
     "current": "Release attuale",
     "next": "Prossima release",
-    "nextTitle": "V0.03 — Homepage cinematografica",
-    "foundation": "V0.02 — Design system globale",
-    "completed": "Fondamenta bilingui, token condivisi, preferenze di tema, font locali e componenti riutilizzabili.",
+    "nextTitle": "V0.04 — Navigazione pubblica e pagine dei servizi",
+    "foundation": "V0.03 — Homepage cinematografica",
+    "completed": "Homepage cinematografica bilingue, anteprima interattiva dei concept, soluzioni per settore, prezzi previsti e FAQ, basati sul design system globale.",
     "pricingTitle": "Piani previsti",
     "pricingNote": "Prezzi di progetto, non acquistabili. Imposte applicabili, domini e servizi esterni esclusi. Le condizioni finali saranno validate prima del lancio.",
     "monthly": "al mese",
@@ -139,5 +139,157 @@
     "previewEmpty": "Nessuna anteprima",
     "previewHelp": "Completa il modulo per vedere qui il risultato.",
     "footer": "Riferimento di sviluppo, non area clienti. I valori di esempio restano nella pagina e si azzerano al ricaricamento."
+  },
+  "landing": {
+    "hero": {
+      "kicker": "Siti web, pensati per le imprese italiane",
+      "start": "Scopri come iniziare",
+      "templates": "Esplora i modelli",
+      "note": "Anteprima di sviluppo · Account e acquisti non ancora disponibili",
+      "visual": "Esempio del sito Forma su desktop e smartphone",
+      "responsive": "Pensato per ogni schermo",
+      "responsiveSub": "Desktop e mobile",
+      "market": "Imprese indipendenti. Un'unica casa digitale.",
+      "scroll": "Prova la demo"
+    },
+    "demo": {
+      "title": "Rendilo tuo, in pochi minuti.",
+      "intro": "Esplora una piccola anteprima interattiva del futuro editor. Scegli un concept, cambia titolo e colore e scopri come si adatta allo smartphone.",
+      "workspace": "Anteprima sito",
+      "local": "Demo interattiva",
+      "device": "Dispositivo di anteprima",
+      "desktop": "Anteprima desktop",
+      "mobile": "Anteprima mobile",
+      "controls": "Personalizza l'esempio",
+      "template": "Scegli un concept",
+      "headline": "Titolo di esempio",
+      "color": "Colore di accento",
+      "colors": {
+        "0": "Oliva",
+        "1": "Terracotta",
+        "2": "Argilla",
+        "3": "Blu elettrico"
+      },
+      "reset": "Ripristina demo",
+      "note": "Solo un esempio locale. Le modifiche non vengono salvate né pubblicate."
+    },
+    "concepts": {
+      "about": "Chi siamo",
+      "contact": "Contatti",
+      "forma": {
+        "industry": "Liberi professionisti",
+        "headline": "Spazio per immaginare.",
+        "tagline": "Architettura e design",
+        "action": "Scopri i progetti"
+      },
+      "tavola": {
+        "industry": "Ristoranti e caffè",
+        "headline": "A tavola, insieme.",
+        "tagline": "Cucina italiana contemporanea",
+        "action": "Esplora il menu"
+      },
+      "atelier": {
+        "industry": "Negozi indipendenti",
+        "headline": "Oggetti che raccontano.",
+        "tagline": "Artigianato quotidiano",
+        "action": "Scopri la collezione"
+      }
+    },
+    "industries": {
+      "title": "La tua impresa. Il sito che le serve.",
+      "intro": "Dal salone di quartiere al negozio indipendente, ogni attività ha esigenze diverse. Queste sono le soluzioni in sviluppo per il lancio.",
+      "salon": {
+        "title": "Saloni e barbieri",
+        "description": "Presenta servizi, prezzi e staff; gestisci gli appuntamenti."
+      },
+      "restaurant": {
+        "title": "Ristoranti e caffè",
+        "description": "Condividi menu, orari e richieste di prenotazione."
+      },
+      "professional": {
+        "title": "Professionisti",
+        "description": "Presenta competenze, progetti e richieste di consulenza."
+      },
+      "photography": {
+        "title": "Fotografi",
+        "description": "Crea un portfolio e semplifica le richieste dei clienti."
+      },
+      "retail": {
+        "title": "Negozi locali",
+        "description": "Presenta prodotti, ricevi ordini e gestisci il negozio online."
+      },
+      "services": {
+        "title": "Servizi locali e ospitalità",
+        "description": "Mostra servizi e spazi, condividi orari e ricevi richieste."
+      }
+    },
+    "paths": {
+      "self": "Esplora i concept",
+      "managed": "Vedi i prezzi previsti"
+    },
+    "workflow": {
+      "choose": {
+        "title": "Trova il tuo punto di partenza",
+        "description": "Scegli un modello, un piano e come creare il tuo sito."
+      },
+      "create": {
+        "title": "Rendilo tuo",
+        "description": "Prepara i contenuti in autonomia o affidati al nostro servizio assistito."
+      },
+      "publish": {
+        "title": "Preparati alla pubblicazione",
+        "description": "Rivedi il design, collega un dominio e attiva l'abbonamento quando il servizio sarà disponibile."
+      }
+    },
+    "templates": {
+      "title": "Un'identità diversa per ogni ambizione.",
+      "intro": "Tre direzioni visive degli otto modelli previsti. Ogni concept è un punto di partenza per un futuro sito responsive.",
+      "concept": "Concept",
+      "note": "Attività immaginarie e fotografie generate con IA; non sono siti di clienti reali.",
+      "try": "Prova la demo interattiva"
+    },
+    "pricing": {
+      "title": "Piani semplici. Spazio per crescere.",
+      "intro": "Un abbonamento ricorrente per il sito e gli strumenti previsti, con configurazione assistita opzionale a pagamento.",
+      "essential": "Per una presenza professionale online.",
+      "professional": "Per chi lavora con appuntamenti.",
+      "business": "Per chi vende online.",
+      "booking": "Strumenti di prenotazione",
+      "commerce": "Negozio online · fino a 100 prodotti",
+      "details": "Vedi i dettagli del piano"
+    },
+    "portfolio": {
+      "title": "Progetti veri, storie vere.",
+      "description": "Portfolio e testimonianze verificate saranno aggiunti dopo il programma pilota. I design qui sopra sono concept, non progetti di clienti."
+    },
+    "faq": {
+      "title": "Alle domande, risposte chiare.",
+      "intro": "Come funzionerà il servizio SitoVela previsto.",
+      "subscription": {
+        "q": "Cosa comprenderà l'abbonamento mensile?",
+        "a": "Il piano scelto comprenderà sito, hosting, manutenzione, modifica autonoma e le funzionalità indicate per il piano. Interventi manuali sui contenuti, registrazione del dominio e servizi esterni sono separati."
+      },
+      "managed": {
+        "q": "Devo creare il sito da solo?",
+        "a": "No. Puoi scegliere la configurazione autonoma a €0 oppure quella assistita a partire da €149, oltre all'abbonamento ricorrente. Ambito e condizioni finali saranno confermati prima del lancio commerciale."
+      },
+      "languages": {
+        "q": "Il mio sito potrà avere più lingue?",
+        "a": "La piattaforma sarà disponibile in italiano e inglese. I limiti delle lingue dei siti dei clienti sono 1 per Essential, 2 per Professional e 5 per Business."
+      },
+      "availability": {
+        "q": "Posso abbonarmi o pubblicare un sito oggi?",
+        "a": "Non ancora. Questa è un'anteprima privata di sviluppo. Account, pagamenti, editor completo e pubblicazione saranno disponibili solo dopo lo sviluppo e le verifiche di lancio."
+      },
+      "extras": {
+        "q": "Tutti i costi sono inclusi nel prezzo mensile?",
+        "a": "No. I prezzi indicativi escludono imposte applicabili, registrazione del dominio, elaborazione dei pagamenti, abbonamenti esterni e interventi manuali a preventivo."
+      }
+    },
+    "final": {
+      "title": "Il tuo prossimo passo online inizia qui.",
+      "description": "Scopri la visione, i piani previsti e la roadmap mentre costruiamo SitoVela per il lancio.",
+      "cta": "Vedi il progetto e la roadmap"
+    }
   }
 }

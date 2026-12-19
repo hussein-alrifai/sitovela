@@ -18,7 +18,7 @@
     "description": "One platform for creating and managing professional websites, appointments and online stores. Designed for small Italian businesses.",
     "cta": "Explore the project",
     "secondary": "Discover the model",
-    "caption": "V0.02 · Global design system. The service is not yet available to the public.",
+    "caption": "V0.03 · Cinematic homepage. The service is not yet available to the public.",
     "modelTitle": "Two ways to get started.",
     "modelIntro": "One platform, with the freedom to decide how much you want to manage yourself.",
     "selfTitle": "Build it yourself",
@@ -35,9 +35,9 @@
     "status": "In development",
     "current": "Current release",
     "next": "Next release",
-    "nextTitle": "V0.03 — Cinematic homepage",
-    "foundation": "V0.02 — Global design system",
-    "completed": "Bilingual foundation, shared design tokens, theme preferences, local typography and reusable components.",
+    "nextTitle": "V0.04 — Public navigation and service pages",
+    "foundation": "V0.03 — Cinematic homepage",
+    "completed": "Bilingual cinematic landing page, interactive concept preview, industry solutions, planned pricing and FAQs, built on the global design system.",
     "pricingTitle": "Planned subscriptions",
     "pricingNote": "Planning prices only, not available for purchase. Applicable taxes, domains and external services excluded. Final conditions will be validated before launch.",
     "monthly": "per month",
@@ -139,5 +139,157 @@
     "previewEmpty": "No preview yet",
     "previewHelp": "Complete the example form to see the result here.",
     "footer": "This is a development reference, not a customer workspace. All example values stay in the page and reset on reload."
+  },
+  "landing": {
+    "hero": {
+      "kicker": "Websites, built for Italian businesses",
+      "start": "See how to get started",
+      "templates": "Explore templates",
+      "note": "Development preview · No accounts or purchases yet",
+      "visual": "Illustrative Forma website shown on desktop and mobile",
+      "responsive": "Designed for every screen",
+      "responsiveSub": "Desktop & mobile",
+      "market": "Independent businesses. One digital home.",
+      "scroll": "Try the product demo"
+    },
+    "demo": {
+      "title": "Make it yours, in minutes.",
+      "intro": "Explore a small interactive preview of the future editor. Choose a concept, change the headline and color, then see how the layout changes on mobile.",
+      "workspace": "Website preview",
+      "local": "Interactive demo",
+      "device": "Preview device",
+      "desktop": "Desktop preview",
+      "mobile": "Mobile preview",
+      "controls": "Customize your example",
+      "template": "Choose a concept",
+      "headline": "Example headline",
+      "color": "Accent color",
+      "colors": {
+        "0": "Olive",
+        "1": "Terracotta",
+        "2": "Clay",
+        "3": "Electric blue"
+      },
+      "reset": "Reset demo",
+      "note": "Local illustration only. Changes are not saved or published."
+    },
+    "concepts": {
+      "about": "About",
+      "contact": "Contact",
+      "forma": {
+        "industry": "Independent professionals",
+        "headline": "Space to imagine.",
+        "tagline": "Architecture & design",
+        "action": "Discover our work"
+      },
+      "tavola": {
+        "industry": "Restaurants & cafés",
+        "headline": "At the table, together.",
+        "tagline": "Contemporary Italian kitchen",
+        "action": "Explore the menu"
+      },
+      "atelier": {
+        "industry": "Independent retail",
+        "headline": "Objects with a story.",
+        "tagline": "Everyday craftsmanship",
+        "action": "Explore the collection"
+      }
+    },
+    "industries": {
+      "title": "Your business. Your kind of website.",
+      "intro": "From a neighbourhood salon to an independent shop, each business needs different tools. These are the solutions being developed for launch.",
+      "salon": {
+        "title": "Salons & barbers",
+        "description": "Showcase services, prices and staff; manage appointments."
+      },
+      "restaurant": {
+        "title": "Restaurants & cafés",
+        "description": "Share menus, opening hours and reservation requests."
+      },
+      "professional": {
+        "title": "Professionals",
+        "description": "Present expertise, projects and consultation requests."
+      },
+      "photography": {
+        "title": "Photographers",
+        "description": "Build a portfolio and make enquiries simple."
+      },
+      "retail": {
+        "title": "Local retail",
+        "description": "Present products, take orders and manage a shop online."
+      },
+      "services": {
+        "title": "Local services & hospitality",
+        "description": "Show services and spaces, share schedules and receive requests."
+      }
+    },
+    "paths": {
+      "self": "Explore the concepts",
+      "managed": "See planned pricing"
+    },
+    "workflow": {
+      "choose": {
+        "title": "Find your starting point",
+        "description": "Choose a template, plan and how you want to create your site."
+      },
+      "create": {
+        "title": "Make it your own",
+        "description": "Prepare your content yourself or work with our managed service."
+      },
+      "publish": {
+        "title": "Prepare to go live",
+        "description": "Review the design, connect a domain and activate your subscription when the service launches."
+      }
+    },
+    "templates": {
+      "title": "A different look for every ambition.",
+      "intro": "Three visual directions from the eight-template plan. Each concept is a starting point for a future responsive website.",
+      "concept": "Concept",
+      "note": "Fictional businesses and AI-generated photography; not live customer sites.",
+      "try": "Try the interactive demo"
+    },
+    "pricing": {
+      "title": "Simple plans. Room to grow.",
+      "intro": "One recurring subscription for your planned website and tools, with optional paid managed setup.",
+      "essential": "For a professional online presence.",
+      "professional": "For businesses taking appointments.",
+      "business": "For businesses selling online.",
+      "booking": "Booking tools",
+      "commerce": "Online store · up to 100 products",
+      "details": "View plan details"
+    },
+    "portfolio": {
+      "title": "Real work, real stories.",
+      "description": "Our portfolio and verified customer testimonials will be added after the pilot programme. The designs above are concepts, not client projects."
+    },
+    "faq": {
+      "title": "Good questions deserve clear answers.",
+      "intro": "How the planned SitoVela service will work.",
+      "subscription": {
+        "q": "What will the monthly subscription cover?",
+        "a": "The selected plan will cover the website, hosting, maintenance, self-service editing and the features listed for that plan. Manually requested content work, domain registration and external services are separate."
+      },
+      "managed": {
+        "q": "Do I have to build my own website?",
+        "a": "No. You can choose self-service setup at €0 or a managed setup starting at €149, in addition to the recurring subscription. Final scope and conditions will be confirmed before commercial launch."
+      },
+      "languages": {
+        "q": "Can my website have more than one language?",
+        "a": "The platform will be available in Italian and English. Customer website language limits are 1 for Essential, 2 for Professional and 5 for Business."
+      },
+      "availability": {
+        "q": "Can I subscribe or publish a site today?",
+        "a": "Not yet. This is a private development preview. Accounts, billing, the full editor and publication will become available only after their implementation and launch checks."
+      },
+      "extras": {
+        "q": "Are all fees included in the monthly price?",
+        "a": "No. The illustrative prices exclude applicable taxes, domain registration, payment processing, external subscriptions and separately quoted manual services."
+      }
+    },
+    "final": {
+      "title": "Your next step online starts here.",
+      "description": "Explore the vision, approved plans and development roadmap while we build SitoVela for launch.",
+      "cta": "View the project and roadmap"
+    }
   }
 }

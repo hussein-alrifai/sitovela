@@ -1,9 +1,9 @@
-# SitoVela — V0.02 · Global design system
+# SitoVela — V0.03 · Cinematic homepage
 
 **Private development milestone · 19 December 2026**  
 Founder: Hussein AlRifai
 
-SitoVela is a hybrid managed/self-service website-as-a-service platform intended for Italian small businesses. This repository implements milestones V0.01 and V0.02 of the approved Founder’s Business and Product Plan. It is not a finished website builder or public launch.
+SitoVela is a hybrid managed/self-service website-as-a-service platform intended for Italian small businesses. This repository implements milestones V0.01–V0.03 of the approved Founder’s Business and Product Plan. It is not a finished website builder or public launch.
 
 ## Start here (Windows, macOS or Linux)
 
@@ -22,14 +22,14 @@ SitoVela is a hybrid managed/self-service website-as-a-service platform intended
    npm run dev
    ```
 
-6. Open http://localhost:3000. You should land on the Italian home at `/it`. Switch to EN and select **The project** to inspect the approved planning prices and 52 milestones. Open **Design system** to test the bilingual component library; change the appearance setting to compare System, Light and Dark.
+6. Open http://localhost:3000. You should land on the Italian home at `/it`. Try the interactive homepage preview. Switch to EN and select **The project** to inspect the approved planning prices and 52 milestones. Open **Design system** to test the bilingual component library; change the appearance setting to compare System, Light and Dark.
 
 ## Routes
 
 | Route | Purpose |
 | --- | --- |
 | `/` | Redirects to Italian by default |
-| `/it`, `/en` | Responsive, localized foundation previews |
+| `/it`, `/en` | Cinematic localized landing page, interactive example, industries, concept gallery, planned prices and FAQ |
 | `/it/project`, `/en/project` | Planning-only pricing, service divisions and roadmap |
 | `/it/design`, `/en/design` | Interactive design-system documentation and local form demo |
 | `/api/health` | Minimal JSON status, application version and launch flag |
@@ -68,19 +68,23 @@ For browser testing, run `npm run build`, then `npx playwright install chromium`
 - `src/components/theme-provider.tsx`: system and manual appearance preferences.
 - `docs/DESIGN_SYSTEM.md`: design-system usage and accessibility notes.
 - `src/app/[locale]/`: localized App Router pages.
+- `src/config/home.ts`, `src/components/home-demo.tsx`, `src/components/home-preview.tsx`: concept demo and homepage content IDs.
+- `src/styles/home.css`: landing styling and responsive rules.
+- `public/images/italian-concepts.webp`: original AI-generated concept photography served locally.
+- `docs/HOMEPAGE.md`: feature boundaries and visual decisions.
 - `src/app/api/health/`: operational smoke check.
 - `tests/`: domain and design-token unit tests, plus browser tests.
 
 ## Important boundaries
 
-V0.02 does not collect personal data, authenticate users, create tenants, publish customer websites, collect payments or represent a legally ready commercial platform. No Supabase project, Stripe account or Resend credentials are needed today. The planning prices and roadmap are informational only. No indexing is permitted; **noindex and robots.txt are not access control**.
+V0.03 does not collect personal data, authenticate users, create tenants, publish customer websites, collect payments or represent a legally ready commercial platform. No Supabase project, Stripe account or Resend credentials are needed today. The planning prices and roadmap are informational only. No indexing is permitted; **noindex and robots.txt are not access control**.
 
 The code's marketing language should be read in the context of a development preview. We will not expose any real commercial onboarding until the complete release is validated.
 
 ## Next milestone
 
-V0.03 — Cinematic home page: build the bilingual public-facing homepage upon the shared components, typography and theme tokens.
+V0.04 — Public navigation and service pages: expand the public page architecture and service detail pages. The V0.03 homepage is a private preview, not a fully functional sales funnel.
 
-## Upgrading from V0.01
+## Upgrading from V0.02
 
 Keep the existing Git repository and protected Vercel project. Extract the full replacement source into the existing project directory, keeping the existing `.git` and private `.env.local` (if present). Commit the updated source and lockfile, then run `npm ci` and `npm run check`. No database migrations or environment variable changes are required.

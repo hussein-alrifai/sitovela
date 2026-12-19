@@ -1,8 +1,8 @@
 {
   "name": "sitovela",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "private": true,
-  "description": "SitoVela V0.02 — bilingual global design system",
+  "description": "SitoVela V0.03 — cinematic bilingual homepage",
   "engines": {
     "node": "24.x"
   },

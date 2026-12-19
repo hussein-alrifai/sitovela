@@ -1,5 +1,14 @@
 # Changelog
 
+## V0.03 — Cinematic homepage · 2026-12-19
+
+- Built the bilingual cinematic landing page with responsive product visualization, interactive concept demo, industry solutions, hybrid creation paths, template concepts, read-only planned pricing and FAQ.
+- Added original AI-generated fictional concept photography compressed to a locally served WebP; no third-party image request.
+- Added local-only headline, template, accent and device preview controls with reset.
+- Kept verified portfolio and testimonials pending real pilot outcomes. No invented clients or statistics.
+- Preserved both themes, design showcase, planning prices and 52 milestones; three are now included. No external services, migrations, registration, purchases or publishing.
+- Extended test coverage. Next milestone: V0.04 — Public navigation and service pages.
+
 ## V0.02 — Global design system · 2026-12-19
 
 - Introduced semantic light and dark themes with persistent System, Light and Dark choices.

@@ -1,4 +1,4 @@
-# V0.02 Architecture decisions
+# V0.03 Architecture decisions
 
 ## Approved specification
 
@@ -8,7 +8,7 @@ The founder's specification (version 1.0, 11 December 2026) defines hybrid creat
 
 The App Router uses a locale-specific root layout. The root proxy redirects to /it; localized navigation preserves the page. Unsupported routes return 404. next-intl loads translations by locale. Both dictionaries are checked for matching keys in the tests. Licensed, self-hosted Manrope and Inter variable fonts are bundled through Fontsource, with system font fallbacks.
 
-The project overview is a **read-only planning catalog**, not an entitlement engine. Money is represented in integer cents. The 52 roadmap milestones are kept in a central typed data module; the first two milestones are marked included, all later milestones planned.
+The project overview is a **read-only planning catalog**, not an entitlement engine. Money is represented in integer cents. The 52 roadmap milestones are kept in a central typed data module; the first three milestones are marked included, all later milestones planned.
 
 Public and private customer apps will eventually be separate route groups with authorization. No customer-facing workspace or privileged admin endpoint is exposed yet. Future Supabase tenant IDs, database policies, domain routing, cache isolation, Stripe Billing and Connect, file access, and publication states must be designed independently of this planning display. Client-side catalog information is not proof of a subscription.
 
@@ -18,9 +18,13 @@ The private preview uses noindex/robots, response headers, and no remote data en
 
 V0.02 centralizes semantic colors, spacing, typography, shapes, motion and focus rules in CSS tokens. Reusable UI primitives live under `src/components/ui`; the gallery exercises them without backend dependencies. The localized layout wraps pages in a client-side next-themes provider. Its only persistent local state is the browser appearance setting (`sitovela-theme`); the default follows the operating system. Translation remains route-based and independent of theme. Native dialog provides a modal and keyboard dismissal; the browser tests verify focus restoration. See [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
 
+## Homepage implementation
+
+V0.03 adds a server-rendered localized landing page, reusable concept mockups, and one client-side interactive preview. Approved prices render from the existing typed catalog, never from duplicated hard-coded subscription values. The demo has no network submission, no storage and no publishing engine. Original fictional imagery is served locally as a WebP. The hero keeps a dark cinematic stage in both themes; the surrounding UI responds to preference. Motion is limited to a CSS entrance/interaction with reduced-motion fallback. Portfolio and testimonials are deferred to real verified evidence. See [HOMEPAGE.md](HOMEPAGE.md).
+
 ## Future implementation order
 
-- V0.03–0.08: public experience, localization, pricing/configurator and leads.
+- V0.04–0.08: public experience, localization, pricing/configurator and leads.
 - V0.09–0.19: authentication, tenant model, permissions and actual builder engine.
 - V0.20–0.26: templates, onboarding and domains.
 - V0.27–0.46: commercial billing, business modules, notifications, legal and data tools.
