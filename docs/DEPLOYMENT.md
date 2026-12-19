@@ -1,6 +1,10 @@
 # Installation and GitHub / Vercel setup
 
-## GitHub
+## Upgrade an existing V0.01 deployment
+
+Do not create another repository or Vercel project. Extract the replacement source over your existing project (preserve `.git` and any private `.env.local`). Run `npm ci` and `npm run check`; commit the changed code and lockfile and push to your existing development branch. Verify `/it/design` and `/en/design`, including System, Light and Dark appearance, using the protected preview. No migration or new environment variables are needed.
+
+## GitHub (first-time setup only)
 
 Create a new private repository named `sitovela` (or an internal name of your choice). Upload the **contents** of the extracted project directory, not the enclosing ZIP or another nested folder. Ensure you include hidden files such as `.github`, `.gitignore` and `.env.example`.
 
@@ -9,7 +13,7 @@ Or use Git from the project directory (replace YOUR_USERNAME):
 ```bash
 git init
 git add .
-git commit -m "SitoVela V0.01 foundation"
+git commit -m "SitoVela V0.02 design system"
 git branch -M main
 git remote add origin https://github.com/YOUR_USERNAME/sitovela.git
 git push -u origin main
@@ -24,7 +28,7 @@ The CI workflow runs the quality and browser tests for future pushes and pull re
 3. Select Node 24.x. Keep the framework's default build settings and use the committed `package-lock.json`. If overriding installation, use `npm ci`.
 4. Optional variables: `NEXT_PUBLIC_BRAND_NAME=SitoVela`. For Preview environments set `APP_ENV=preview` if you want to make the stage explicit. There are no secrets needed.
 5. Configure deployment protection before sharing or exposing the preview. If your account cannot protect it, keep working locally instead. Do not assume a private GitHub repository makes its Vercel deployment private.
-6. Deploy; open the provided preview URL. Check Italian/English pages, the roadmap, mobile sizes and `/api/health`. Do not connect a public domain, collect payment or promote the preview commercially.
+6. Deploy; open the provided preview URL. Check Italian/English pages, the roadmap, the design system and appearance choices, mobile sizes and `/api/health`. Do not connect a public domain, collect payment or promote the preview commercially.
 
 No live deployment or Vercel account configuration was performed by this release. Before commercial launch, verify the commercial hosting terms, resource costs and deployment/access-control choices in your own account.
 
@@ -39,6 +43,6 @@ A public brand variable is embedded at build time; rebuild after changing it. Ne
 
 ## Rollback
 
-A V0.01 deployment has no database or externally stored customer data. Revert to a previous Git commit and redeploy if necessary. Later releases must include non-destructive migrations and a dedicated data recovery strategy.
+A V0.02 deployment has no database or externally stored customer data. Revert to a previous Git commit and redeploy if necessary. Later releases must include non-destructive migrations and a dedicated data recovery strategy.
 
 Node version reference: https://vercel.com/docs/functions/runtimes/node-js/node-js-versions

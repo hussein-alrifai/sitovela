@@ -1,8 +1,8 @@
 {
   "name": "sitovela",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "private": true,
-  "description": "SitoVela V0.01 — bilingual private development foundation",
+  "description": "SitoVela V0.02 — bilingual global design system",
   "engines": {
     "node": "24.x"
   },
@@ -17,8 +17,12 @@
     "check": "npm run lint && npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "5.3.2",
+    "@fontsource-variable/manrope": "5.3.2",
+    "lucide-react": "1.94.0",
     "next": "16.5.3",
     "next-intl": "4.17.4",
+    "next-themes": "0.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "zod": "4.6.7"

@@ -24,7 +24,7 @@ test("language switch keeps route and plan prices", async ({page}) => {
 test("health and unsupported locales", async ({request}) => {
   const health = await request.get("/api/health");
   expect(health.ok()).toBeTruthy();
-  expect(await health.json()).toMatchObject({status:"ok",version:"0.01",commercialLaunch:false});
+  expect(await health.json()).toMatchObject({status:"ok",version:"0.02",commercialLaunch:false});
   expect((await request.get("/fr")).status()).toBe(404);
   expect((await request.get("/it/unknown")).status()).toBe(404);
   expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");

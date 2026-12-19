@@ -5,6 +5,9 @@ import { notFound } from "next/navigation";
 import { brand } from "@/config/brand";
 import { isLocale, locales } from "@/i18n/routing";
 import { SiteHeader } from "@/components/site-header";
+import { ThemeProvider } from "@/components/theme-provider";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/manrope";
 import "../globals.css";
 
 type Props = { children: React.ReactNode; params: Promise<{ locale: string }> };
@@ -26,13 +29,13 @@ export default async function LocaleLayout({children, params}: Props) {
   setRequestLocale(locale);
   const t = await getTranslations("nav");
   return (
-    <html lang={locale}>
+    <html lang={locale} suppressHydrationWarning>
       <body>
-        <NextIntlClientProvider>
+        <ThemeProvider><NextIntlClientProvider>
           <a className="skip-link" href="#main-content">{t("skip")}</a>
           <SiteHeader locale={locale}/>
           {children}
-        </NextIntlClientProvider>
+        </NextIntlClientProvider></ThemeProvider>
       </body>
     </html>
   );

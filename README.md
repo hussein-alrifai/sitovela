@@ -1,9 +1,9 @@
-# SitoVela — V0.01 · The foundation
+# SitoVela — V0.02 · Global design system
 
 **Private development milestone · 19 December 2026**  
 Founder: Hussein AlRifai
 
-SitoVela is a hybrid managed/self-service website-as-a-service platform intended for Italian small businesses. This repository implements milestone V0.01 of the approved Founder’s Business and Product Plan. It is not a finished website builder or public launch.
+SitoVela is a hybrid managed/self-service website-as-a-service platform intended for Italian small businesses. This repository implements milestones V0.01 and V0.02 of the approved Founder’s Business and Product Plan. It is not a finished website builder or public launch.
 
 ## Start here (Windows, macOS or Linux)
 
@@ -22,7 +22,7 @@ SitoVela is a hybrid managed/self-service website-as-a-service platform intended
    npm run dev
    ```
 
-6. Open http://localhost:3000. You should land on the Italian home at `/it`. Switch to EN and select **The project** to inspect the approved planning prices and 52 milestones.
+6. Open http://localhost:3000. You should land on the Italian home at `/it`. Switch to EN and select **The project** to inspect the approved planning prices and 52 milestones. Open **Design system** to test the bilingual component library; change the appearance setting to compare System, Light and Dark.
 
 ## Routes
 
@@ -31,6 +31,7 @@ SitoVela is a hybrid managed/self-service website-as-a-service platform intended
 | `/` | Redirects to Italian by default |
 | `/it`, `/en` | Responsive, localized foundation previews |
 | `/it/project`, `/en/project` | Planning-only pricing, service divisions and roadmap |
+| `/it/design`, `/en/design` | Interactive design-system documentation and local form demo |
 | `/api/health` | Minimal JSON status, application version and launch flag |
 | `/robots.txt` | Crawling disallowed for this development release |
 
@@ -61,17 +62,25 @@ For browser testing, run `npm run build`, then `npx playwright install chromium`
 - `src/config/catalog.ts`: planned subscription values in cents, service divisions and template identifiers.
 - `src/config/roadmap.ts`: all 52 milestones, IT and EN.
 - `src/messages/it.json`, `src/messages/en.json`: translation dictionaries.
-- `src/app/globals.css`: preliminary tokens and styles for the next design-system release.
+- `src/app/globals.css`: page-level layout, typography and responsive styles.
+- `src/styles/tokens.css`: semantic design primitives and light/dark theme values.
+- `src/styles/components.css`, `src/components/ui/`: reusable component styles and implementations.
+- `src/components/theme-provider.tsx`: system and manual appearance preferences.
+- `docs/DESIGN_SYSTEM.md`: design-system usage and accessibility notes.
 - `src/app/[locale]/`: localized App Router pages.
 - `src/app/api/health/`: operational smoke check.
-- `tests/`: component-free domain tests and browser tests.
+- `tests/`: domain and design-token unit tests, plus browser tests.
 
 ## Important boundaries
 
-V0.01 does not collect personal data, authenticate users, create tenants, publish customer websites, collect payments or represent a legally ready commercial platform. No Supabase project, Stripe account or Resend credentials are needed today. The planning prices and roadmap are informational only. No indexing is permitted; **noindex and robots.txt are not access control**.
+V0.02 does not collect personal data, authenticate users, create tenants, publish customer websites, collect payments or represent a legally ready commercial platform. No Supabase project, Stripe account or Resend credentials are needed today. The planning prices and roadmap are informational only. No indexing is permitted; **noindex and robots.txt are not access control**.
 
 The code's marketing language should be read in the context of a development preview. We will not expose any real commercial onboarding until the complete release is validated.
 
 ## Next milestone
 
-V0.02 — Global design system: accessible tokens, typography assets and licensing, component library, responsive layout rules, light/dark themes and reusable interactions. V0.03 will then deliver the full cinematic home page.
+V0.03 — Cinematic home page: build the bilingual public-facing homepage upon the shared components, typography and theme tokens.
+
+## Upgrading from V0.01
+
+Keep the existing Git repository and protected Vercel project. Extract the full replacement source into the existing project directory, keeping the existing `.git` and private `.env.local` (if present). Commit the updated source and lockfile, then run `npm ci` and `npm run check`. No database migrations or environment variable changes are required.

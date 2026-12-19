@@ -5,6 +5,7 @@ import { roadmap } from "@/config/roadmap";
 import { isLocale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { SiteFooter } from "@/components/site-footer";
+import { Badge, Card, buttonClass } from "@/components/ui";
 import { notFound } from "next/navigation";
 
 export default async function ProjectPage({params}: {params: Promise<{locale: string}>}) {
@@ -20,15 +21,15 @@ export default async function ProjectPage({params}: {params: Promise<{locale: st
         <h1>{t("title")}</h1>
         <p>{t("description")}</p>
         <div className="release-grid">
-          <article className="release-card"><span className="muted">{t("current")}</span><h2>{t("foundation")}</h2><p>{t("completed")}</p></article>
-          <article className="release-card"><span className="muted">{t("next")}</span><h2>{t("nextTitle")}</h2></article>
+          <Card className="release-card"><span className="muted">{t("current")}</span><h2>{t("foundation")}</h2><p>{t("completed")}</p></Card>
+          <Card className="release-card"><span className="muted">{t("next")}</span><h2>{t("nextTitle")}</h2></Card>
         </div>
       </section>
       <section className="project-section">
         <h2>{t("pricingTitle")}</h2>
         <p className="section-lead">{t("pricingNote")}</p>
         <div className="plan-grid">
-          {plans.map(plan => <article className="plan-card" key={plan.id} data-testid={`plan-${plan.id}`}>
+          {plans.map(plan => <Card className="plan-card" key={plan.id} data-testid={`plan-${plan.id}`}>
             <h3>{plan.id}</h3>
             <p className="plan-price">{formatEuro(plan.monthlyCents, locale)} <span>{t("monthly")}</span></p>
             <p>{formatEuro(plan.annualCents, locale)} {t("annual")}</p>
@@ -36,13 +37,13 @@ export default async function ProjectPage({params}: {params: Promise<{locale: st
             <p>{t("self")}</p>
             <p>{formatEuro(plan.managedSetupCents, locale)} · {t("setup")}</p>
             <ul><li>{t("pages", {count: plan.pages})}</li><li>{t("languages", {count: plan.siteLanguages})}</li><li>{t("team", {count: plan.teamMembers})}</li></ul>
-          </article>)}
+          </Card>)}
         </div>
       </section>
       <section className="project-section">
         <h2>{t("modules")}</h2>
         <div className="division-grid">
-          {divisions.map(id => <div key={id} className="division-card"><strong>{d(id)}</strong><span>{t("notActive")}</span></div>)}
+          {divisions.map(id => <Card key={id} className="division-card"><strong>{d(id)}</strong><Badge>{t("notActive")}</Badge></Card>)}
         </div>
       </section>
       <section className="project-section" id="roadmap">
@@ -52,7 +53,7 @@ export default async function ProjectPage({params}: {params: Promise<{locale: st
           <ol>{roadmap.map(item => <li key={item.version}><span className="milestone-version">V{item.version}</span><span>{item[locale]}</span><span className={item.status === "included" ? "milestone-done" : "milestone-state"}>{item.status === "included" ? t("done") : t("planned")}</span></li>)}</ol>
         </details>
         <p className="gates">{t("gates")}</p>
-        <Link className="button secondary" href="/">{t("return")}</Link>
+        <Link className={buttonClass("secondary")} href="/">{t("return")}</Link>
       </section>
     </main>
     <SiteFooter/>
