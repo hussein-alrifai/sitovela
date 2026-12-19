@@ -1,4 +1,7 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { localizedMetadata } from "@/i18n/metadata";
+import { brand } from "@/config/brand";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { SiteFooter } from "@/components/site-footer";
 import { isLocale } from "@/i18n/routing";
@@ -11,11 +14,17 @@ import { plans, formatEuro } from "@/config/catalog";
 import { notFound } from "next/navigation";
 
 const industryIcons = [Scissors, Utensils, BriefcaseBusiness, Camera, ShoppingBag, Wrench];
+export async function generateMetadata({params}:{params:Promise<{locale:string}>}){
+ const {locale}=await params;if(!isLocale(locale))notFound();
+ const t=await getTranslations({locale,namespace:"meta"});
+ return localizedMetadata(locale,"/",t("title",{brand:brand.name}),t("description",{brand:brand.name}));
+}
 export default async function Home({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
   if (!isLocale(locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("home");
+  const messages=await getMessages({locale});
   const l = await getTranslations("landing");
   const p = await getTranslations("project");
   const n = await getTranslations("nav");
@@ -45,7 +54,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
       </section>
       <section className="section shell landing-section" id="demo">
         <div className="landing-heading center"><h2>{l("demo.title")}</h2><p>{l("demo.intro")}</p></div>
-        <HomeDemo/>
+        <NextIntlClientProvider messages={{landing:messages.landing}}><HomeDemo/></NextIntlClientProvider>
       </section>
       <section id="industries" className="section landing-section landing-alt"><div className="shell">
         <div className="landing-heading"><h2>{l("industries.title")}</h2><p>{l("industries.intro")}</p></div>
@@ -72,7 +81,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
           <h3>{plan.id}</h3><p>{l(`pricing.${plan.id}`)}</p>
           <div className="landing-price-amount">{formatEuro(plan.monthlyCents,locale)} <small>{p("monthly")}</small></div>
           <p className="annual-price">{formatEuro(plan.annualCents,locale)} {p("annual")}</p>
-          <ul>{[p("pages",{count:plan.pages}),p("languages",{count:plan.siteLanguages}),p("team",{count:plan.teamMembers}), ...(plan.booking?[l("pricing.booking")]:[]),...(plan.commerce?[l("pricing.commerce")]:[])].map(feature=><li key={feature}><Check size={16} aria-hidden="true"/>{feature}</li>)}</ul>
+          <ul>{[p("pages",{count:plan.pages}),p("languages",{count:plan.siteLanguages}),p("team",{count:plan.teamMembers}), ...(plan.booking?[l("pricing.booking")]:[]),...(plan.commerce?[l("pricing.commerce",{count:plan.productLimit})]:[])].map(feature=><li key={feature}><Check size={16} aria-hidden="true"/>{feature}</li>)}</ul>
           <p className="managed-price">{formatEuro(plan.managedSetupCents,locale)} · {p("setup")}<br/>{p("self")}</p>
           <Link className={buttonClass(i===1?"primary":"secondary")} href="/project">{l("pricing.details")} <ArrowRight size={16} aria-hidden="true"/></Link>
         </Card>)}</div>

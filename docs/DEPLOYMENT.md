@@ -1,8 +1,8 @@
 # Installation and GitHub / Vercel setup
 
-## Upgrade an existing V0.03 deployment
+## Upgrade an existing V0.04 deployment
 
-Do not create another repository or Vercel project. Extract the replacement source over your existing project (preserve `.git` and any private `.env.local`). Run `npm ci` and `npm run check`; commit the changed code and lockfile and push to your existing development branch. Verify `/it`, `/en`, `/it/services`, `/en/solutions`, both themes, the responsive navigation, and the existing design-system and homepage demo routes, using the protected preview. No migration or new environment variables are needed.
+Do not create another repository or Vercel project. Extract the replacement source over your existing project (preserve `.git` and any private `.env.local`). Run `npm ci` and `npm run check`; commit the changed code and lockfile and push to your existing development branch. Verify `/it`, `/en`, `/it/services`, `/en/solutions`, both themes, the responsive navigation, and the existing design-system and homepage demo routes, using the protected preview. Check language preference via the root, query/hash preservation and a localized missing route. No migration or new required environment variables are needed.
 
 ## GitHub (first-time setup only)
 
@@ -13,7 +13,7 @@ Or use Git from the project directory (replace YOUR_USERNAME):
 ```bash
 git init
 git add .
-git commit -m "SitoVela V0.04 public navigation"
+git commit -m "SitoVela V0.05 localization"
 git branch -M main
 git remote add origin https://github.com/YOUR_USERNAME/sitovela.git
 git push -u origin main
@@ -26,7 +26,7 @@ The CI workflow runs the quality and browser tests for future pushes and pull re
 1. Sign in to your Vercel account and import the new GitHub repository.
 2. Select Next.js as the framework and set the root directory to the directory containing `package.json` (normally the repository root).
 3. Select Node 24.x. Keep the framework's default build settings and use the committed `package-lock.json`. If overriding installation, use `npm ci`.
-4. Optional variables: `NEXT_PUBLIC_BRAND_NAME=SitoVela`. For Preview environments set `APP_ENV=preview` if you want to make the stage explicit. There are no secrets needed.
+4. Optional variables: `NEXT_PUBLIC_BRAND_NAME=SitoVela`. For Preview environments set `APP_ENV=preview` if you want to make the stage explicit. Optional `SITE_ORIGIN` is an absolute, verified site origin for canonical/alternate metadata. Leave unset until an origin is known; no secrets are needed.
 5. Configure deployment protection before sharing or exposing the preview. If your account cannot protect it, keep working locally instead. Do not assume a private GitHub repository makes its Vercel deployment private.
 6. Deploy; open the provided preview URL. Check Italian/English pages, the roadmap, the design system and appearance choices, mobile sizes and `/api/health`. Do not connect a public domain, collect payment or promote the preview commercially.
 
@@ -38,11 +38,12 @@ No live deployment or Vercel account configuration was performed by this release
 | --- | --- | --- |
 | NEXT_PUBLIC_BRAND_NAME | Public, safe to show in browser | SitoVela |
 | APP_ENV | Server, diagnostics only | Inferred from preview or Node runtime |
+| SITE_ORIGIN | Server, build-time metadata | Unset (relative canonical/alternate URLs) |
 
-A public brand variable is embedded at build time; rebuild after changing it. Never put secret keys into any `NEXT_PUBLIC_*` value. No future credential placeholders are necessary until their corresponding feature is implemented.
+A public brand variable is embedded at build time; rebuild after changing it. Never put secret keys into any `NEXT_PUBLIC_*` value. Before production, set SITE_ORIGIN to the verified HTTPS origin, rebuild and validate the metadata; the preview remains noindex regardless. No future credential placeholders are necessary until their corresponding feature is implemented.
 
 ## Rollback
 
-A V0.04 deployment has no database or externally stored customer data. Revert to a previous Git commit and redeploy if necessary. Later releases must include non-destructive migrations and a dedicated data recovery strategy.
+A V0.05 deployment has no database or externally stored customer data. Revert to a previous Git commit and redeploy if necessary. Later releases must include non-destructive migrations and a dedicated data recovery strategy.
 
 Node version reference: https://vercel.com/docs/functions/runtimes/node-js/node-js-versions

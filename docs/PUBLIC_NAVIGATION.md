@@ -1,6 +1,6 @@
 # V0.04 public navigation and service pages
 
-This milestone provides the public information architecture for current preview content. All routes have equivalent Italian and English content; Italian is the default. Common route slugs are intentionally locale-neutral. Locale switching preserves the route path; more advanced language persistence/localization is V0.05.
+This milestone provides the public information architecture for current preview content. All routes have equivalent Italian and English content; Italian is the default. Common route slugs are intentionally locale-neutral. V0.05 now preserves route path, query and fragment and remembers deliberate language selection. See [LOCALIZATION.md](LOCALIZATION.md).
 
 ## Public routes
 
@@ -34,7 +34,7 @@ Replace {locale} with it or en.
 | /{locale}/#pricing | Existing read-only pricing overview |
 | /{locale}/#faq | Existing frequently asked questions |
 
-There are 18 new content pages per language (36 localized URLs). The 3 existing content routes per language remain. The minimal health API and robots route remain unlocalized. Invalid slugs and locales return 404.
+There are 18 new content pages per language (36 localized URLs). The 3 existing content routes per language remain (42 localized URLs in total). The minimal health API and robots route remain unlocalized. Invalid slugs and locales return 404.
 
 ## Navigation
 
@@ -46,7 +46,7 @@ The logo returns home. Desktop services and solutions use disclosure buttons wit
 - The eight industry guides map to the founder's eight planned template IDs. Suggestions are informational, not entitlement decisions. Booking is only Professional/Business, commerce only Business; studio managed fees are optional one-time charges in addition to subscription. Hospitality is a property showcase/enquiry flow, not a hotel channel manager.
 - Existing concepts are not real customer sites. A newly generated six-scene industry contact sheet is compressed to WebP and served locally with CSS positioning; earlier restaurant/retail concept photos are reused. The photos are AI-generated illustrations, not real businesses.
 - Existing shared theme tokens and fonts are reused, with cinematic dark service introductions in both themes and theme-responsive surrounding pages.
-- Metadata titles/descriptions reflect the individual pages; all remain noindex.
+- Metadata titles/descriptions reflect individual pages; V0.05 adds canonical and alternate language metadata. All remain noindex.
 
 ## Deliberate boundaries
 

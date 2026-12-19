@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { brand } from "@/config/brand";
+import { globalClientMessages } from "@/i18n/messages";
+import { businessTimeZone } from "@/i18n/format";
 import { isLocale, locales } from "@/i18n/routing";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -13,25 +14,17 @@ import "../globals.css";
 type Props = { children: React.ReactNode; params: Promise<{ locale: string }> };
 export function generateStaticParams() { return locales.map(locale => ({locale})); }
 export const dynamicParams = false;
-export async function generateMetadata({params}: Pick<Props, "params">): Promise<Metadata> {
-  const {locale} = await params;
-  if (!isLocale(locale)) notFound();
-  const t = await getTranslations({locale, namespace: "meta"});
-  return {
-    title: t("title", {brand: brand.name}),
-    description: t("description", {brand: brand.name}),
-    robots: { index: false, follow: false }
-  };
-}
+export const metadata:Metadata={robots:{index:false,follow:false}};
 export default async function LocaleLayout({children, params}: Props) {
   const {locale} = await params;
   if (!isLocale(locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("nav");
+  const messages=globalClientMessages(await getMessages({locale}) as import("@/i18n/messages").Messages);
   return (
     <html lang={locale} suppressHydrationWarning>
       <body>
-        <ThemeProvider><NextIntlClientProvider>
+        <ThemeProvider><NextIntlClientProvider locale={locale} timeZone={businessTimeZone} messages={messages}>
           <a className="skip-link" href="#main-content">{t("skip")}</a>
           <SiteHeader locale={locale}/>
           {children}

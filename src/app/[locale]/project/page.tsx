@@ -1,3 +1,5 @@
+import { localizedMetadata } from "@/i18n/metadata";
+import { formatCalendarDate,formatStorageMb } from "@/i18n/format";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { brand } from "@/config/brand";
 import { plans, divisions, formatEuro } from "@/config/catalog";
@@ -8,6 +10,11 @@ import { SiteFooter } from "@/components/site-footer";
 import { Badge, Card, buttonClass } from "@/components/ui";
 import { notFound } from "next/navigation";
 
+export async function generateMetadata({params}:{params:Promise<{locale:string}>}){
+ const {locale}=await params;if(!isLocale(locale))notFound();
+ const t=await getTranslations({locale,namespace:"project"});
+ return localizedMetadata(locale,"/project",t("title"),t("description"));
+}
 export default async function ProjectPage({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
   if (!isLocale(locale)) notFound();
@@ -21,7 +28,7 @@ export default async function ProjectPage({params}: {params: Promise<{locale: st
         <h1>{t("title")}</h1>
         <p>{t("description")}</p>
         <div className="release-grid">
-          <Card className="release-card"><span className="muted">{t("current")}</span><h2>{t("foundation")}</h2><p>{t("completed")}</p></Card>
+          <Card className="release-card"><span className="muted">{t("current")}</span><h2>{t("foundation")}</h2><p>{t("completed")}</p><p className="release-date">{t("releaseDate",{date:formatCalendarDate(brand.releaseDate,locale)})}</p></Card>
           <Card className="release-card"><span className="muted">{t("next")}</span><h2>{t("nextTitle")}</h2></Card>
         </div>
       </section>
@@ -36,7 +43,7 @@ export default async function ProjectPage({params}: {params: Promise<{locale: st
             <div className="divider"/>
             <p>{t("self")}</p>
             <p>{formatEuro(plan.managedSetupCents, locale)} · {t("setup")}</p>
-            <ul><li>{t("pages", {count: plan.pages})}</li><li>{t("languages", {count: plan.siteLanguages})}</li><li>{t("team", {count: plan.teamMembers})}</li></ul>
+            <ul><li>{t("pages", {count: plan.pages})}</li><li>{t("languages", {count: plan.siteLanguages})}</li><li>{t("team", {count: plan.teamMembers})}</li><li>{t("storage",{amount:formatStorageMb(plan.storageMb,locale)})}</li></ul>
           </Card>)}
         </div>
       </section>

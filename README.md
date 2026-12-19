@@ -1,9 +1,9 @@
-# SitoVela — V0.04 · Public navigation and service pages
+# SitoVela — V0.05 · Italian and English localization
 
 **Private development milestone · 19 December 2026**  
 Founder: Hussein AlRifai
 
-SitoVela is a hybrid managed/self-service website-as-a-service platform intended for Italian small businesses. This repository implements milestones V0.01–V0.04 of the approved Founder’s Business and Product Plan. It is not a finished website builder or public launch.
+SitoVela is a hybrid managed/self-service website-as-a-service platform intended for Italian small businesses. This repository implements milestones V0.01–V0.05 of the approved Founder’s Business and Product Plan. It is not a finished website builder or public launch.
 
 ## Start here (Windows, macOS or Linux)
 
@@ -28,7 +28,7 @@ SitoVela is a hybrid managed/self-service website-as-a-service platform intended
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Redirects to Italian by default |
+| `/` | Redirects to remembered language, or Italian by default |
 | `/it`, `/en` | Cinematic localized landing page, interactive example, industries, concept gallery, planned prices and FAQ |
 | `/{locale}/services`, `/{locale}/services/{service}` | Six planned service divisions and individual detail pages |
 | `/{locale}/solutions`, `/{locale}/solutions/{solution}` | Eight industry guides, planned template and plan recommendations |
@@ -38,7 +38,7 @@ SitoVela is a hybrid managed/self-service website-as-a-service platform intended
 | `/api/health` | Minimal JSON status, application version and launch flag |
 | `/robots.txt` | Crawling disallowed for this development release |
 
-For a complete route map (including valid service and solution slugs), see [docs/PUBLIC_NAVIGATION.md](docs/PUBLIC_NAVIGATION.md). Unknown locale and page paths return HTTP 404. The locale switch preserves the matching page. Italian is the initial default; localization is route-based, not a persistent language cookie.
+For a complete route map (including valid service and solution slugs), see [docs/PUBLIC_NAVIGATION.md](docs/PUBLIC_NAVIGATION.md). Unknown locale and page paths return HTTP 404. The language switch preserves the matching page, query and fragment and remembers deliberate selection. Explicit localized URLs always win; Italian is the initial default. See [docs/LOCALIZATION.md](docs/LOCALIZATION.md).
 
 ## Deployment
 
@@ -52,6 +52,7 @@ Follow [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Use a private GitHub repository
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Next route types and TypeScript type check |
 | `npm test` | Vitest unit tests |
+| `npm run test:translations` | Translation key and ICU message contract validation |
 | `npm run build` | Create production build |
 | `npm start` | Run built application |
 | `npm run check` | Lint, typecheck, unit tests and production build |
@@ -65,6 +66,8 @@ For browser testing, run `npm run build`, then `npx playwright install chromium`
 - `src/config/catalog.ts`: planned subscription values in cents, service divisions and template identifiers.
 - `src/config/roadmap.ts`: all 52 milestones, IT and EN.
 - `src/messages/it.json`, `src/messages/en.json`: translation dictionaries.
+- `src/i18n/`: routing, translation loading, locale preference, metadata and shared formatters.
+- `docs/LOCALIZATION.md`: language behavior and authoring guide.
 - `src/app/globals.css`: page-level layout, typography and responsive styles.
 - `src/styles/tokens.css`: semantic design primitives and light/dark theme values.
 - `src/styles/components.css`, `src/components/ui/`: reusable component styles and implementations.
@@ -84,14 +87,14 @@ For browser testing, run `npm run build`, then `npx playwright install chromium`
 
 ## Important boundaries
 
-V0.04 does not collect personal data, authenticate users, create tenants, publish customer websites, collect payments or represent a legally ready commercial platform. No Supabase project, Stripe account or Resend credentials are needed today. The planning prices and roadmap are informational only. No indexing is permitted; **noindex and robots.txt are not access control**.
+V0.05 does not collect personal data, authenticate users, create tenants, publish customer websites, collect payments or represent a legally ready commercial platform. No Supabase project, Stripe account or Resend credentials are needed today. The planning prices and roadmap are informational only. No indexing is permitted; **noindex and robots.txt are not access control**.
 
 The code's marketing language should be read in the context of a development preview. We will not expose any real commercial onboarding until the complete release is validated.
 
 ## Next milestone
 
-V0.05 — Italian and English localization: expand language persistence, route metadata and full localization readiness. The public pages are private development previews, not a fully functional sales funnel.
+V0.06 — Pricing and configurator: implement the dedicated plan comparison and local estimate journey. The public pages are private development previews, not a fully functional sales funnel.
 
-## Upgrading from V0.03
+## Upgrading from V0.04
 
-Keep the existing Git repository and protected Vercel project. Extract the full replacement source into the existing project directory, keeping the existing `.git` and private `.env.local` (if present). Commit the updated source and lockfile, then run `npm ci` and `npm run check`. No database migrations or environment variable changes are required.
+Keep the existing Git repository and protected Vercel project. Extract the full replacement source into the existing project directory, keeping the existing `.git` and private `.env.local` (if present). Commit the updated source and lockfile, then run `npm ci` and `npm run check`. No database migrations or new required environment variables. Optional `SITE_ORIGIN` sets absolute metadata URLs; leave it unset while the production hostname is undecided.
