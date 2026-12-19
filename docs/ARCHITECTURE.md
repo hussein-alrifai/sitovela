@@ -1,4 +1,4 @@
-# V0.03 Architecture decisions
+# V0.04 Architecture decisions
 
 ## Approved specification
 
@@ -8,7 +8,7 @@ The founder's specification (version 1.0, 11 December 2026) defines hybrid creat
 
 The App Router uses a locale-specific root layout. The root proxy redirects to /it; localized navigation preserves the page. Unsupported routes return 404. next-intl loads translations by locale. Both dictionaries are checked for matching keys in the tests. Licensed, self-hosted Manrope and Inter variable fonts are bundled through Fontsource, with system font fallbacks.
 
-The project overview is a **read-only planning catalog**, not an entitlement engine. Money is represented in integer cents. The 52 roadmap milestones are kept in a central typed data module; the first three milestones are marked included, all later milestones planned.
+The project overview is a **read-only planning catalog**, not an entitlement engine. Money is represented in integer cents. The 52 roadmap milestones are kept in a central typed data module; the first four milestones are marked included, all later milestones planned.
 
 Public and private customer apps will eventually be separate route groups with authorization. No customer-facing workspace or privileged admin endpoint is exposed yet. Future Supabase tenant IDs, database policies, domain routing, cache isolation, Stripe Billing and Connect, file access, and publication states must be designed independently of this planning display. Client-side catalog information is not proof of a subscription.
 
@@ -22,9 +22,13 @@ V0.02 centralizes semantic colors, spacing, typography, shapes, motion and focus
 
 V0.03 adds a server-rendered localized landing page, reusable concept mockups, and one client-side interactive preview. Approved prices render from the existing typed catalog, never from duplicated hard-coded subscription values. The demo has no network submission, no storage and no publishing engine. Original fictional imagery is served locally as a WebP. The hero keeps a dark cinematic stage in both themes; the surrounding UI responds to preference. Motion is limited to a CSS entrance/interaction with reduced-motion fallback. Portfolio and testimonials are deferred to real verified evidence. See [HOMEPAGE.md](HOMEPAGE.md).
 
+## Localized public route architecture
+
+V0.04 adds fixed static localized routes and generated service and solution details. Valid slugs and template/plan relationships are typed in src/config/public.ts; service plan availability for booking and commerce comes from the approved catalog flags. Page-specific metadata and noindex remain in place. Navigation uses disclosure buttons, not ARIA application menus; groups close on Escape, outside click or navigation. Mobile navigation expands within the document flow. Footer links point to implemented public content or homepage sections; unimplemented transaction routes are not exposed. See [PUBLIC_NAVIGATION.md](PUBLIC_NAVIGATION.md).
+
 ## Future implementation order
 
-- V0.04–0.08: public experience, localization, pricing/configurator and leads.
+- V0.05–0.08: public experience, localization, pricing/configurator and leads.
 - V0.09–0.19: authentication, tenant model, permissions and actual builder engine.
 - V0.20–0.26: templates, onboarding and domains.
 - V0.27–0.46: commercial billing, business modules, notifications, legal and data tools.

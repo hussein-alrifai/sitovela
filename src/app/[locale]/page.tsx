@@ -18,6 +18,9 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
   const t = await getTranslations("home");
   const l = await getTranslations("landing");
   const p = await getTranslations("project");
+  const n = await getTranslations("nav");
+  const pub = await getTranslations("public");
+  const industryLinks = {salon:"/solutions/salons",restaurant:"/solutions/restaurants",professional:"/solutions/professionals",photography:"/solutions/photographers",retail:"/solutions/retail",services:"/solutions"} as const;
   const copy = (id: typeof concepts[number]["id"]) => ({headline:l(`concepts.${id}.headline`),tagline:l(`concepts.${id}.tagline`),action:l(`concepts.${id}.action`),about:l("concepts.about"),contact:l("concepts.contact")});
   return <>
     <main id="main-content" className="landing">
@@ -46,7 +49,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
       </section>
       <section id="industries" className="section landing-section landing-alt"><div className="shell">
         <div className="landing-heading"><h2>{l("industries.title")}</h2><p>{l("industries.intro")}</p></div>
-        <div className="industry-grid">{industryIds.map((id,i)=>{const Icon=industryIcons[i];return <Card key={id} className="industry-card"><span className="industry-icon"><Icon size={22} aria-hidden="true"/></span><h3>{l(`industries.${id}.title`)}</h3><p>{l(`industries.${id}.description`)}</p></Card>})}</div>
+        <div className="industry-grid">{industryIds.map((id,i)=>{const Icon=industryIcons[i];return <Card key={id} className="industry-card"><span className="industry-icon"><Icon size={22} aria-hidden="true"/></span><h3><Link href={industryLinks[id]}>{l(`industries.${id}.title`)}</Link></h3><p>{l(`industries.${id}.description`)}</p></Card>})}</div><Link href="/solutions" className="public-text-link more-link">{n("allSolutions")} <ArrowRight size={16} aria-hidden="true"/></Link>
       </div></section>
       <section id="how-it-works" className="section shell landing-section">
         <div className="landing-heading"><h2>{t("modelTitle")}</h2><p>{t("modelIntro")}</p></div>
@@ -55,7 +58,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
           <Card className="path-card path-managed"><WandSparkles size={32} aria-hidden="true"/><h3>{t("managedTitle")}</h3><p>{t("managedDescription")}</p><a href="#pricing">{l("paths.managed")} <ArrowRight size={17} aria-hidden="true"/></a></Card>
         </div>
         <ol className="workflow">{workflowIds.map((id,i)=><li key={id}><span className="workflow-number">{i+1}</span><div><h3>{l(`workflow.${id}.title`)}</h3><p>{l(`workflow.${id}.description`)}</p></div></li>)}</ol>
-        <div className="care-strip"><ShieldCheck size={27} aria-hidden="true"/><div><h3>{t("careTitle")}</h3><p>{t("careDescription")}</p></div></div>
+        <div className="care-strip"><ShieldCheck size={27} aria-hidden="true"/><div><h3>{t("careTitle")}</h3><p>{t("careDescription")}</p><Link className="public-text-link more-link" href="/services/care">{pub("actions.service",{name:pub("services.care.name")})} <ArrowRight size={16} aria-hidden="true"/></Link></div></div>
       </section>
       <section id="templates" className="section landing-section landing-alt"><div className="shell">
         <div className="landing-heading"><h2>{l("templates.title")}</h2><p>{l("templates.intro")}</p></div>
@@ -75,7 +78,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
         </Card>)}</div>
         <p className="price-note">{p("pricingNote")}</p>
       </section>
-      <section className="section shell landing-portfolio" aria-labelledby="portfolio-title"><div><h2 id="portfolio-title">{l("portfolio.title")}</h2><p>{l("portfolio.description")}</p></div><Link href="/project" className="text-link">{t("cta")} <ArrowUpRight size={18} aria-hidden="true"/></Link></section>
+      <section id="portfolio" className="section shell landing-portfolio" aria-labelledby="portfolio-title"><div><h2 id="portfolio-title">{l("portfolio.title")}</h2><p>{l("portfolio.description")}</p></div><Link href="/project" className="text-link">{t("cta")} <ArrowUpRight size={18} aria-hidden="true"/></Link></section>
       <section id="faq" className="section shell landing-section faq-section">
         <div className="landing-heading"><h2>{l("faq.title")}</h2><p>{l("faq.intro")}</p></div>
         <div className="faq-list">{faqIds.map(id=><details key={id}><summary>{l(`faq.${id}.q`)}<Plus size={19} aria-hidden="true"/></summary><p>{l(`faq.${id}.a`)}</p></details>)}</div>

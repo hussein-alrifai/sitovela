@@ -9,7 +9,24 @@
     "language": "Lingua",
     "skip": "Salta al contenuto",
     "preview": "Anteprima di sviluppo",
-    "design": "Design system"
+    "design": "Design system",
+    "mainNavigation": "Navigazione principale",
+    "openMenu": "Apri navigazione",
+    "closeMenu": "Chiudi navigazione",
+    "services": "Servizi",
+    "solutions": "Soluzioni",
+    "allServices": "Tutti i servizi",
+    "allSolutions": "Tutte le soluzioni per settore",
+    "how": "Come funziona",
+    "templates": "Modelli",
+    "pricing": "Prezzi",
+    "about": "Chi siamo",
+    "demo": "Demo interattiva",
+    "faq": "FAQ",
+    "explore": "Esplora",
+    "footerServices": "Navigazione servizi",
+    "footerSolutions": "Navigazione settori",
+    "footerExplore": "Esplora SitoVela"
   },
   "home": {
     "eyebrow": "Il tuo prossimo passo online",
@@ -18,7 +35,7 @@
     "description": "Una piattaforma per creare e gestire siti professionali, appuntamenti e negozi online. Pensata per le piccole imprese italiane.",
     "cta": "Esplora il progetto",
     "secondary": "Scopri il modello",
-    "caption": "V0.03 · Homepage cinematografica. Il servizio non è ancora disponibile al pubblico.",
+    "caption": "V0.04 · Navigazione pubblica e pagine dei servizi. Il servizio non è ancora disponibile al pubblico.",
     "modelTitle": "Due modi per partire.",
     "modelIntro": "Un'unica piattaforma, con la libertà di scegliere quanto gestire in autonomia.",
     "selfTitle": "Costruiscilo tu",
@@ -35,9 +52,9 @@
     "status": "In sviluppo",
     "current": "Release attuale",
     "next": "Prossima release",
-    "nextTitle": "V0.04 — Navigazione pubblica e pagine dei servizi",
-    "foundation": "V0.03 — Homepage cinematografica",
-    "completed": "Homepage cinematografica bilingue, anteprima interattiva dei concept, soluzioni per settore, prezzi previsti e FAQ, basati sul design system globale.",
+    "nextTitle": "V0.05 — Localizzazione italiana e inglese",
+    "foundation": "V0.04 — Navigazione pubblica e pagine dei servizi",
+    "completed": "Navigazione responsive, sei aree di servizio, otto guide per settore, pagina chi siamo e percorso cliente in italiano e inglese.",
     "pricingTitle": "Piani previsti",
     "pricingNote": "Prezzi di progetto, non acquistabili. Imposte applicabili, domini e servizi esterni esclusi. Le condizioni finali saranno validate prima del lancio.",
     "monthly": "al mese",
@@ -290,6 +307,474 @@
       "title": "Il tuo prossimo passo online inizia qui.",
       "description": "Scopri la visione, i piani previsti e la roadmap mentre costruiamo SitoVela per il lancio.",
       "cta": "Vedi il progetto e la roadmap"
+    }
+  },
+  "public": {
+    "labels": {
+      "breadcrumb": "Percorso di navigazione",
+      "preview": "Servizio previsto · Anteprima di sviluppo",
+      "notLive": "Mappa illustrativa, non uno strumento attivo",
+      "plannedCapabilities": "Funzionalità previste",
+      "whatYouGet": "Cosa prevediamo di offrire",
+      "planFit": "Trova il piano adatto",
+      "planPreview": "Abbonamento mensile previsto",
+      "studioExtra": "Configurazione assistita una tantum opzionale, oltre all’abbonamento.",
+      "relatedSolutions": "Pensato per le esigenze delle imprese",
+      "relatedServices": "I servizi dietro il tuo sito",
+      "businessNeeds": "Cosa deve fare il tuo sito",
+      "template": "Modello previsto",
+      "suggestedPlan": "Piano iniziale suggerito",
+      "conceptNote": "La demo interattiva è illustrativa; il modello completo non è ancora disponibile.",
+      "futureTemplate": "Questo modello è previsto per una tappa successiva. La homepage contiene altri concept interattivi.",
+      "photoNote": "Immagini illustrative generate con IA. Non rappresentano clienti o progetti del portfolio."
+    },
+    "actions": {
+      "pricing": "Confronta i prezzi previsti",
+      "roadmap": "Vedi la roadmap",
+      "service": "Esplora {name}",
+      "solution": "Esplora {name}",
+      "tryConcept": "Esplora la demo interattiva",
+      "exploreConcepts": "Esplora i concept disponibili"
+    },
+    "serviceIndex": {
+      "title": "Una presenza digitale. Tutti gli strumenti giusti.",
+      "description": "Esplora le sei aree di servizio in sviluppo per aiutare le imprese italiane indipendenti a creare, gestire e far crescere il proprio sito.",
+      "hybrid": "Costruiscilo tu, oppure affidalo a noi.",
+      "hybridDescription": "La stessa piattaforma offrirà creazione autonoma e configurazione assistita opzionale a pagamento."
+    },
+    "solutionIndex": {
+      "title": "Pensato per il tuo modo di lavorare.",
+      "description": "Otto direzioni specifiche per settore, abbinate ai contenuti del sito e agli strumenti di cui ogni attività ha bisogno."
+    },
+    "ending": {
+      "title": "Trova il tuo punto di partenza.",
+      "description": "Confronta i piani proposti e segui la roadmap di sviluppo. Acquisti, account e pubblicazione non sono disponibili in questa anteprima."
+    },
+    "services": {
+      "websites": {
+        "name": "Website builder",
+        "short": "Crea un sito professionale",
+        "summary": "Siti responsive, portfolio e landing page.",
+        "title": "Il tuo sito. Pensato per la tua impresa.",
+        "description": "Crea una presenza professionale online con modelli strutturati ed editor visuale, oppure scegli la creazione assistita opzionale.",
+        "benefit": "I tuoi contenuti, il tuo marchio e la tua scelta. L’editor completo e la pubblicazione sono previsti in tappe successive.",
+        "planNote": "Sito, editor, SSL e configurazione autonoma sono previsti per tutti i piani; pagine, spazio e lingue del sito variano.",
+        "features": {
+          "first": {
+            "title": "Modelli responsive",
+            "description": "Scegli una base strutturata adatta alla tua attività, pensata per smartphone e schermi grandi."
+          },
+          "second": {
+            "title": "Modifica visuale",
+            "description": "Modifica sezioni, immagini, testi e marchio con controlli di layout responsive."
+          },
+          "third": {
+            "title": "Contenuti multilingue",
+            "description": "Gestisci i contenuti tradotti entro il limite di lingue del tuo piano."
+          },
+          "fourth": {
+            "title": "Bozze e pubblicazione",
+            "description": "Rivedi una bozza privata, collega un dominio e pubblica solo dopo attivazione e verifiche."
+          }
+        }
+      },
+      "booking": {
+        "name": "Prenotazioni",
+        "short": "Gestisci gli appuntamenti",
+        "summary": "Appuntamenti, disponibilità dello staff e promemoria.",
+        "title": "Fai lavorare il tempo per la tua impresa.",
+        "description": "Offri ai clienti un modo semplice per richiedere o fissare servizi, mantenendo organizzata la disponibilità dello staff.",
+        "benefit": "Gli strumenti previsti supportano le attività su appuntamento. Il motore di prenotazione e i controlli dei conflitti non sono ancora implementati.",
+        "planNote": "Prenotazioni, gestione staff e promemoria sono previsti per Professional e Business.",
+        "features": {
+          "first": {
+            "title": "Catalogo servizi",
+            "description": "Definisci un servizio, la durata e il personale coinvolto."
+          },
+          "second": {
+            "title": "Disponibilità dello staff",
+            "description": "Imposta orari, turni ed eccezioni, con controlli previsti per fusi orari e conflitti."
+          },
+          "third": {
+            "title": "Ciclo dell’appuntamento",
+            "description": "Gestisci conferme, cancellazioni e promemoria."
+          },
+          "fourth": {
+            "title": "Richieste dei clienti",
+            "description": "Supporta appuntamenti e richieste di prenotazione dei ristoranti con procedure di conferma appropriate."
+          }
+        }
+      },
+      "commerce": {
+        "name": "E-commerce",
+        "short": "Vendi prodotti online",
+        "summary": "Cataloghi prodotti, checkout, inventario e ordini.",
+        "title": "Apri il tuo negozio al mondo online.",
+        "description": "Presenta prodotti, gestisci le scorte e opera con un negozio digitale dotato di procedure per pagamenti e ordini.",
+        "benefit": "Pensato per i negozi indipendenti. I pagamenti richiederanno l’onboarding del venditore e le commissioni non sono incluse nel canone mensile.",
+        "planNote": "E-commerce e inventario sono previsti solo per Business, fino a 100 prodotti.",
+        "features": {
+          "first": {
+            "title": "Catalogo prodotti",
+            "description": "Organizza schede prodotto, varianti, scorte e immagini."
+          },
+          "second": {
+            "title": "Carrello e checkout",
+            "description": "Offri carrello e checkout, subordinati alla verifica del venditore e ai requisiti di pagamento."
+          },
+          "third": {
+            "title": "Ordini ed evasione",
+            "description": "Gestisci stati degli ordini, spedizione ed evasione."
+          },
+          "fourth": {
+            "title": "Rimborsi e promozioni",
+            "description": "Gestisci rimborsi idonei e sconti con procedure ben definite."
+          }
+        }
+      },
+      "growth": {
+        "name": "Crescita",
+        "short": "Visibilità e relazioni",
+        "summary": "SEO, analytics, lead, pubblicazione e marketing.",
+        "title": "Aiuta i clienti giusti a trovarti.",
+        "description": "Rafforza la presenza digitale con impostazioni di visibilità, contenuti e strumenti per la relazione con i clienti.",
+        "benefit": "Gli strumenti di crescita supporteranno decisioni informate; non sono garantiti risultati di posizionamento, traffico o ricavi.",
+        "planNote": "SEO e analytics di base previsti per Essential; SEO e analytics avanzati, blog e CRM per Professional e Business. Gli sconti appartengono all’e-commerce Business.",
+        "features": {
+          "first": {
+            "title": "Visibilità sui motori di ricerca",
+            "description": "Imposta titoli, descrizioni, informazioni strutturate e preferenze SEO."
+          },
+          "second": {
+            "title": "Report",
+            "description": "Consulta indicatori di traffico, richieste e prestazioni rispettosi della privacy."
+          },
+          "third": {
+            "title": "Contenuti e contatti",
+            "description": "Con i piani idonei, pubblica articoli e organizza le richieste dei clienti nel CRM."
+          },
+          "fourth": {
+            "title": "Strumenti di marketing",
+            "description": "Pianifica promozioni e comunicazioni con consenso dove funzionalità e requisiti legali lo consentono."
+          }
+        }
+      },
+      "care": {
+        "name": "Hosting e assistenza",
+        "short": "Mantieni operativo il sito",
+        "summary": "Hosting, SSL, manutenzione, collegamento del dominio e supporto.",
+        "title": "Un sito ha bisogno di cura dopo il lancio.",
+        "description": "Mantieni sotto controllo la parte tecnica del sito con hosting, manutenzione, monitoraggio e confini di assistenza definiti.",
+        "benefit": "Il supporto tecnico copre il funzionamento del servizio acquistato. La modifica manuale è un intervento separato a pagamento.",
+        "planNote": "Hosting, SSL, collegamento del dominio e manutenzione previsti per tutti i piani. Supporto standard per Essential e Professional, prioritario per Business. Registrazione del dominio separata.",
+        "features": {
+          "first": {
+            "title": "Hosting e SSL",
+            "description": "Fornisci hosting e connessioni cifrate ai siti pubblicati entro i limiti del piano."
+          },
+          "second": {
+            "title": "Collegamento dominio",
+            "description": "Collega un dominio del cliente dopo la verifica DNS e della titolarità."
+          },
+          "third": {
+            "title": "Manutenzione e ripristino",
+            "description": "Prevedi aggiornamenti di sicurezza, backup e ripristino con test prima del lancio."
+          },
+          "fourth": {
+            "title": "Supporto tecnico",
+            "description": "Offri supporto tecnico con orari e obiettivi di risposta da definire prima del lancio."
+          }
+        }
+      },
+      "studio": {
+        "name": "Studio creativo",
+        "short": "Lavoro assistito opzionale",
+        "summary": "Configurazione assistita, branding, migrazione e servizi su misura.",
+        "title": "Affidaci il lavoro creativo.",
+        "description": "Scegli la configurazione assistita a pagamento o richiedi un servizio creativo con ambito definito, invece di partire da zero.",
+        "benefit": "Ogni progetto richiede un brief, un ambito e un preventivo concordati. Gli interventi manuali e personalizzati non sono illimitati.",
+        "planNote": "La configurazione assistita è un costo una tantum separato dall’abbonamento; quella autonoma costa €0. Gli altri servizi dello studio richiedono un preventivo.",
+        "features": {
+          "first": {
+            "title": "Creazione assistita",
+            "description": "Prepara il sito iniziale partendo da un brief concordato e una revisione, con pubblicazione solo dopo l’attivazione."
+          },
+          "second": {
+            "title": "Brand e fotografia",
+            "description": "Richiedi logo, direzione creativa o fotografia con ambito definito."
+          },
+          "third": {
+            "title": "Migrazione del sito",
+            "description": "Valuta i contenuti esistenti e trasferisci il materiale compatibile."
+          },
+          "fourth": {
+            "title": "Interventi su misura",
+            "description": "Richiedi preventivi separati per redesign, contenuti extra, traduzioni o sviluppo."
+          }
+        }
+      }
+    },
+    "solutions": {
+      "salons": {
+        "name": "Saloni e barbieri",
+        "summary": "Presenta i servizi e organizza gli appuntamenti.",
+        "title": "Dai una casa digitale alla tua poltrona.",
+        "description": "Mostra stile, prezzi e staff in un unico posto e prepara un percorso semplice per gli appuntamenti.",
+        "benefit": "Il sito di un salone deve aiutare il cliente a capire i servizi prima di chiedere un orario.",
+        "template": "Studio è previsto con servizi, profili dello staff, prezzi, gallerie e appuntamenti.",
+        "plan": "Professional è suggerito quando servono prenotazioni online e promemoria; Essential può bastare per un sito informativo.",
+        "features": {
+          "first": {
+            "title": "Servizi e prezzi",
+            "description": "Elenca trattamenti, prezzi, durata e staff."
+          },
+          "second": {
+            "title": "Richieste di appuntamento",
+            "description": "Prevedi disponibilità e prenotazioni con conferme appropriate."
+          },
+          "third": {
+            "title": "Mostra il tuo lavoro",
+            "description": "Usa una galleria responsive, orari e contatti."
+          }
+        }
+      },
+      "restaurants": {
+        "name": "Ristoranti e caffè",
+        "summary": "Condividi menu, orari e richieste di prenotazione.",
+        "title": "Lascia parlare il menu prima dell’arrivo degli ospiti.",
+        "description": "Presenta la cucina, l’atmosfera e gli orari, con un percorso chiaro per la richiesta di un tavolo.",
+        "benefit": "Menu, allergeni e richieste di prenotazione devono essere accurati e aggiornati dall’attività.",
+        "template": "Tavola è previsto con menu digitale, allergeni, orari e richieste di prenotazione da confermare manualmente.",
+        "plan": "Professional è suggerito se servono strumenti di prenotazione. Un semplice sito con menu e informazioni può partire da Essential.",
+        "features": {
+          "first": {
+            "title": "Menu digitale",
+            "description": "Organizza categorie, piatti, prezzi e informazioni sugli allergeni."
+          },
+          "second": {
+            "title": "Prenotazioni",
+            "description": "Ricevi richieste e confermale in base alla disponibilità reale del ristorante."
+          },
+          "third": {
+            "title": "Fai trovare il locale",
+            "description": "Pubblica orari, posizione e contatti con impostazioni per la visibilità."
+          }
+        }
+      },
+      "professionals": {
+        "name": "Liberi professionisti",
+        "summary": "Mostra le competenze e semplifica le richieste di consulenza.",
+        "title": "Rendi le tue competenze facili da trovare.",
+        "description": "Presenta lavoro, qualifiche e servizi, con un percorso chiaro per contattarti.",
+        "benefit": "Un sito professionale deve comunicare credibilità senza affermazioni non verificate.",
+        "template": "Forma è previsto con competenze, qualifiche, portfolio, testimonianze autentiche e richieste.",
+        "plan": "Professional è suggerito per consulenze, CRM e strumenti avanzati; Essential può bastare per un portfolio di base.",
+        "features": {
+          "first": {
+            "title": "Competenze e credibilità",
+            "description": "Spiega chiaramente servizi, qualifiche e progetti reali."
+          },
+          "second": {
+            "title": "Consulenze",
+            "description": "Offri percorsi per appuntamenti e richieste adatti all’attività."
+          },
+          "third": {
+            "title": "Relazioni con i clienti",
+            "description": "Organizza le richieste idonee e pubblica contenuti informativi con un piano idoneo."
+          }
+        }
+      },
+      "photographers": {
+        "name": "Fotografi",
+        "summary": "Mostra il portfolio e ricevi richieste dei clienti.",
+        "title": "Lascia parlare le tue fotografie.",
+        "description": "Un sito essenziale che presenta gallerie, il tuo approccio e i modi per contattarti.",
+        "benefit": "Un sito fotografico ha bisogno di immagini responsive e chiare informazioni sui servizi, senza perdere il carattere del lavoro.",
+        "template": "Frame è previsto con portfolio, gallerie, pagine servizi e richieste.",
+        "plan": "Essential è suggerito per un portfolio essenziale, entro i limiti di pagine e spazio; i piani superiori possono essere adatti a più contenuti o appuntamenti.",
+        "features": {
+          "first": {
+            "title": "Gallerie curate",
+            "description": "Presenta lavori selezionati in gallerie responsive."
+          },
+          "second": {
+            "title": "Servizi e pacchetti",
+            "description": "Spiega i servizi fotografici e i passaggi per richiedere un preventivo."
+          },
+          "third": {
+            "title": "Richieste",
+            "description": "Semplifica l’invio di un brief tramite il futuro flusso di contatto."
+          }
+        }
+      },
+      "retail": {
+        "name": "Negozi locali",
+        "summary": "Presenta i prodotti e gestisci gli ordini online.",
+        "title": "Porta il tuo negozio oltre la sua porta.",
+        "description": "Presenta assortimento, scorte e offerte, preparando un percorso di acquisto online affidabile.",
+        "benefit": "L’e-commerce richiede inventario accurato, verifica del venditore e processi degli ordini.",
+        "template": "Atelier è previsto con collezioni, pagine prodotto, carrello e checkout.",
+        "plan": "Business è suggerito per e-commerce e inventario, entro il limite di 100 prodotti; commissioni e spedizioni sono separate.",
+        "features": {
+          "first": {
+            "title": "Collezioni prodotti",
+            "description": "Mostra prodotti, immagini, dettagli e varianti."
+          },
+          "second": {
+            "title": "Checkout",
+            "description": "Prevedi carrello e checkout tramite procedure di pagamento idonee."
+          },
+          "third": {
+            "title": "Ordini e scorte",
+            "description": "Gestisci inventario, stato degli ordini ed evasione."
+          }
+        }
+      },
+      "hospitality": {
+        "name": "Ospitalità e affitti",
+        "summary": "Presenta gli immobili e ricevi richieste degli ospiti.",
+        "title": "Rendi memorabile il tuo luogo prima dell’arrivo.",
+        "description": "Mostra camere, spazi e servizi, offrendo agli ospiti le informazioni per formulare una richiesta.",
+        "benefit": "Immagini chiare, informazioni e richieste sono il punto di partenza; il channel manager per strutture ricettive non è previsto in questa release.",
+        "template": "Terra è previsto con dettagli dell’immobile, servizi, gallerie e moduli di richiesta.",
+        "plan": "Essential è suggerito per presentare l’immobile; le prenotazioni dei piani superiori sono orientate agli appuntamenti, non a un channel manager alberghiero.",
+        "features": {
+          "first": {
+            "title": "Presentazione immobile",
+            "description": "Mostra camere, servizi, posizione e informazioni di accesso."
+          },
+          "second": {
+            "title": "Galleria fotografica",
+            "description": "Presenta immagini accurate dell’alloggio e dei dintorni."
+          },
+          "third": {
+            "title": "Richieste degli ospiti",
+            "description": "Prevedi un flusso di contatto per richieste di informazioni o disponibilità."
+          }
+        }
+      },
+      "trades": {
+        "name": "Artigiani e servizi locali",
+        "summary": "Mostra progetti, zone di intervento e richieste di preventivo.",
+        "title": "Mostra la qualità del tuo lavoro.",
+        "description": "Offri al cliente una visione chiara delle tue competenze, dei progetti realizzati e delle zone di intervento.",
+        "benefit": "Un sito utile chiarisce quali lavori offri e come richiedere un preventivo.",
+        "template": "Forge è previsto con portfolio progetti, servizi, aree di intervento e richieste di preventivo.",
+        "plan": "Essential è suggerito per un sito di servizi essenziale. Gli interventi creativi assistiti possono essere preventivati separatamente.",
+        "features": {
+          "first": {
+            "title": "Esempi dei progetti",
+            "description": "Mostra lavori realmente completati con il permesso necessario."
+          },
+          "second": {
+            "title": "Zone di intervento",
+            "description": "Spiega quali attività svolgi e in quali zone."
+          },
+          "third": {
+            "title": "Richieste di preventivo",
+            "description": "Prepara un percorso per richiedere una stima, con preventivi finali gestiti separatamente."
+          }
+        }
+      },
+      "fitness": {
+        "name": "Fitness e benessere",
+        "summary": "Presenta programmi, orari e appuntamenti.",
+        "title": "Rendi più semplice scoprire il movimento.",
+        "description": "Mostra programmi, istruttori e orari pratici, con un percorso di prenotazione previsto per i servizi idonei.",
+        "benefit": "I clienti devono poter capire l’offerta, lo staff e la disponibilità prima di richiedere una sessione.",
+        "template": "Pulse è previsto con programmi, staff, orari e appuntamenti.",
+        "plan": "Professional è suggerito per appuntamenti, staff e promemoria; Business serve solo se occorrono gli strumenti e-commerce previsti.",
+        "features": {
+          "first": {
+            "title": "Programmi",
+            "description": "Descrivi corsi, sessioni e relativi requisiti."
+          },
+          "second": {
+            "title": "Staff e orari",
+            "description": "Mostra profili degli istruttori e orari dei servizi."
+          },
+          "third": {
+            "title": "Appuntamenti",
+            "description": "Prevedi prenotazioni e promemoria per le sessioni idonee."
+          }
+        }
+      }
+    },
+    "how": {
+      "title": "Dalla prima idea al tuo sito.",
+      "description": "Il percorso cliente previsto combina creazione autonoma e lavoro assistito opzionale, sulla stessa piattaforma in abbonamento.",
+      "self": "Scegli piano e modello, poi crea e rivedi i contenuti. La configurazione autonoma è prevista a €0, oltre all’abbonamento ricorrente.",
+      "managed": "Condividi un brief concordato e ricevi una configurazione iniziale assistita a pagamento una tantum, oltre all’abbonamento. Gli interventi personalizzati sono preventivati a parte.",
+      "stepsTitle": "I sette passaggi fino alla pubblicazione",
+      "stepsDescription": "Uno sguardo al percorso completo previsto per il lancio. Nessuna di queste operazioni di account, pagamento o pubblicazione è ancora attiva.",
+      "steps": {
+        "discover": {
+          "title": "Scopri",
+          "description": "Esplora servizi, settori, demo e confronto dei piani."
+        },
+        "configure": {
+          "title": "Configura",
+          "description": "Scegli piano, frequenza di fatturazione, modalità di configurazione ed eventuali servizi aggiuntivi."
+        },
+        "register": {
+          "title": "Registrati",
+          "description": "Crea un account aziendale verificato e rivedi le condizioni applicabili."
+        },
+        "prepare": {
+          "title": "Prepara",
+          "description": "Crea una bozza privata in autonomia o invia un brief assistito, poi rivedi i contenuti."
+        },
+        "activate": {
+          "title": "Attiva",
+          "description": "Approva il design, verifica il dominio, autorizza l’abbonamento e supera le verifiche di pubblicazione."
+        },
+        "publish": {
+          "title": "Pubblica",
+          "description": "Attiva il sito pubblico solo quando pagamento e requisiti tecnici sono confermati."
+        },
+        "operate": {
+          "title": "Gestisci",
+          "description": "Gestisci contenuti e strumenti abilitati, usa il supporto e rivedi il servizio ricorrente."
+        }
+      },
+      "questions": "Prima di iniziare",
+      "faq": {
+        "ownership": {
+          "q": "Posso usare un dominio che possiedo già?",
+          "a": "Il collegamento del dominio è previsto per tutti i piani, previa verifica DNS e titolarità. Registrazione e costi esterni del dominio sono separati."
+        },
+        "support": {
+          "q": "Le modifiche manuali saranno incluse?",
+          "a": "La modifica autonoma è inclusa entro i limiti del piano. Il supporto tecnico copre il funzionamento della piattaforma; contenuti manuali, servizi personalizzati e migrazioni sono a pagamento separato."
+        },
+        "ready": {
+          "q": "Posso registrarmi e pubblicare oggi?",
+          "a": "Non ancora. Questa anteprima spiega il servizio. Autenticazione, pagamenti, builder completo e pubblicazione restano tappe future."
+        }
+      }
+    },
+    "about": {
+      "title": "Una presenza digitale per le imprese indipendenti.",
+      "description": "SitoVela è una piattaforma in sviluppo, guidata dal fondatore e pensata per le piccole imprese italiane. L’obiettivo è unire la flessibilità dei siti in autonomia al lavoro assistito con ambito definito.",
+      "origin": "Partiamo dall’Italia, con attenzione alle relazioni locali a Genova e una piattaforma bilingue italiano e inglese.",
+      "motto": "Il tuo sito. La nostra responsabilità.",
+      "principlesTitle": "Cosa guida il progetto",
+      "principles": {
+        "local": {
+          "title": "Prima l’Italia",
+          "description": "Progettare in base alle esigenze delle imprese indipendenti italiane, in italiano e inglese."
+        },
+        "choice": {
+          "title": "Scelta e trasparenza",
+          "description": "Consentire la creazione autonoma o assistita, con limiti di piano chiari e preventivi separati per interventi manuali."
+        },
+        "trust": {
+          "title": "Fiducia prima del lancio",
+          "description": "Verificare sicurezza, fatturazione, pubblicazione e requisiti legali prima di vendere il servizio. Nessun cliente inventato o risultato garantito."
+        }
+      },
+      "founderTitle": "Sviluppo guidato dal fondatore",
+      "founderDescription": "Fondato e sviluppato da {name}. Questa è una tappa privata di sviluppo, non una dichiarazione che il servizio commerciale sia già operativo."
     }
   }
 }

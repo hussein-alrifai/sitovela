@@ -9,7 +9,24 @@
     "language": "Language",
     "skip": "Skip to content",
     "preview": "Development preview",
-    "design": "Design system"
+    "design": "Design system",
+    "mainNavigation": "Main navigation",
+    "openMenu": "Open navigation",
+    "closeMenu": "Close navigation",
+    "services": "Services",
+    "solutions": "Solutions",
+    "allServices": "All services",
+    "allSolutions": "All industry solutions",
+    "how": "How it works",
+    "templates": "Templates",
+    "pricing": "Pricing",
+    "about": "About",
+    "demo": "Live concept demo",
+    "faq": "FAQs",
+    "explore": "Explore",
+    "footerServices": "Service navigation",
+    "footerSolutions": "Industry navigation",
+    "footerExplore": "Explore SitoVela"
   },
   "home": {
     "eyebrow": "Your next step online",
@@ -18,7 +35,7 @@
     "description": "One platform for creating and managing professional websites, appointments and online stores. Designed for small Italian businesses.",
     "cta": "Explore the project",
     "secondary": "Discover the model",
-    "caption": "V0.03 · Cinematic homepage. The service is not yet available to the public.",
+    "caption": "V0.04 · Public navigation and service pages. The service is not yet available to the public.",
     "modelTitle": "Two ways to get started.",
     "modelIntro": "One platform, with the freedom to decide how much you want to manage yourself.",
     "selfTitle": "Build it yourself",
@@ -35,9 +52,9 @@
     "status": "In development",
     "current": "Current release",
     "next": "Next release",
-    "nextTitle": "V0.04 — Public navigation and service pages",
-    "foundation": "V0.03 — Cinematic homepage",
-    "completed": "Bilingual cinematic landing page, interactive concept preview, industry solutions, planned pricing and FAQs, built on the global design system.",
+    "nextTitle": "V0.05 — Italian and English localization",
+    "foundation": "V0.04 — Public navigation and service pages",
+    "completed": "Responsive navigation, six service divisions, eight industry guides, about and customer journey pages in Italian and English.",
     "pricingTitle": "Planned subscriptions",
     "pricingNote": "Planning prices only, not available for purchase. Applicable taxes, domains and external services excluded. Final conditions will be validated before launch.",
     "monthly": "per month",
@@ -290,6 +307,474 @@
       "title": "Your next step online starts here.",
       "description": "Explore the vision, approved plans and development roadmap while we build SitoVela for launch.",
       "cta": "View the project and roadmap"
+    }
+  },
+  "public": {
+    "labels": {
+      "breadcrumb": "Breadcrumb",
+      "preview": "Planned service · Development preview",
+      "notLive": "Illustrative service map, not an active tool",
+      "plannedCapabilities": "Planned capabilities",
+      "whatYouGet": "What we plan to deliver",
+      "planFit": "Find the right plan",
+      "planPreview": "Planned monthly subscription",
+      "studioExtra": "Optional one-time managed setup, in addition to subscription.",
+      "relatedSolutions": "Designed for real business needs",
+      "relatedServices": "The services behind your website",
+      "businessNeeds": "What your website needs to do",
+      "template": "Planned template",
+      "suggestedPlan": "Suggested starting plan",
+      "conceptNote": "The live concept demo is illustrative; the full template is not yet available.",
+      "futureTemplate": "This template is planned for a later milestone. The homepage contains other interactive concepts.",
+      "photoNote": "Illustrative AI-generated imagery. These are not customer businesses or portfolio projects."
+    },
+    "actions": {
+      "pricing": "Compare planned prices",
+      "roadmap": "View the roadmap",
+      "service": "Explore {name}",
+      "solution": "Explore {name}",
+      "tryConcept": "Explore the interactive concept demo",
+      "exploreConcepts": "Explore available concepts"
+    },
+    "serviceIndex": {
+      "title": "One digital presence. All the right tools.",
+      "description": "Explore the six service divisions being developed to help independent Italian businesses establish, operate and grow their websites.",
+      "hybrid": "Build it yourself, or let us build it.",
+      "hybridDescription": "The same platform will offer self-service creation and optional paid managed setup."
+    },
+    "solutionIndex": {
+      "title": "Built for the way you work.",
+      "description": "Eight industry-specific directions, matched to the website content and business tools that each activity needs."
+    },
+    "ending": {
+      "title": "Find the right starting point.",
+      "description": "Compare the proposed plans and follow the development roadmap. Purchases, accounts and publication are not available in this preview."
+    },
+    "services": {
+      "websites": {
+        "name": "Website builder",
+        "short": "Create a professional site",
+        "summary": "Responsive websites, portfolios and landing pages.",
+        "title": "Your website. Designed around your business.",
+        "description": "Create a professional online presence with structured templates and a visual editor, or choose optional managed creation.",
+        "benefit": "Your content, your brand, your choice of creation path. The full editor and publishing are scheduled for later development.",
+        "planNote": "The website, editor, SSL and self-service setup are planned for every plan; pages, storage and website languages vary.",
+        "features": {
+          "first": {
+            "title": "Responsive templates",
+            "description": "Choose a structured starting point suited to your business, designed to adapt to phones and larger screens."
+          },
+          "second": {
+            "title": "Visual content editing",
+            "description": "Edit sections, images, text and branding, with safe responsive layout controls."
+          },
+          "third": {
+            "title": "Multilingual content",
+            "description": "Manage translated website content within your plan’s language limit."
+          },
+          "fourth": {
+            "title": "Drafts and publication",
+            "description": "Review a private draft, connect a domain and publish only after activation and checks."
+          }
+        }
+      },
+      "booking": {
+        "name": "Booking",
+        "short": "Manage appointments",
+        "summary": "Appointment scheduling, staff availability and reminders.",
+        "title": "Make time work for your business.",
+        "description": "Give clients a clear way to request or schedule services while keeping staff availability organized.",
+        "benefit": "Planned appointment tools support service-based businesses. The booking engine and conflict-prevention checks are not yet implemented.",
+        "planNote": "Booking, staff management and reminders are planned for Professional and Business.",
+        "features": {
+          "first": {
+            "title": "Service catalogue",
+            "description": "Define a service, duration and relevant staff."
+          },
+          "second": {
+            "title": "Staff availability",
+            "description": "Set working hours, schedules and exceptions, with time-zone and conflict checks planned."
+          },
+          "third": {
+            "title": "Appointment lifecycle",
+            "description": "Manage confirmations, cancellation and reminders."
+          },
+          "fourth": {
+            "title": "Customer requests",
+            "description": "Support service appointments and restaurant reservation requests with appropriate confirmation workflows."
+          }
+        }
+      },
+      "commerce": {
+        "name": "Commerce",
+        "short": "Sell products online",
+        "summary": "Product catalogues, checkout, inventory and orders.",
+        "title": "Open your shop to the online world.",
+        "description": "Present products, manage stock and operate an online shop with connected payment and order workflows.",
+        "benefit": "Designed for independent retailers. Payments require separate merchant onboarding and transaction processing is not included in the monthly price.",
+        "planNote": "Online commerce and inventory are planned for Business only, with up to 100 products.",
+        "features": {
+          "first": {
+            "title": "Product catalogue",
+            "description": "Organize product pages, variants, stock and images."
+          },
+          "second": {
+            "title": "Cart and checkout",
+            "description": "Provide a shopping cart and checkout, subject to merchant onboarding and payment requirements."
+          },
+          "third": {
+            "title": "Orders and fulfilment",
+            "description": "Manage order states, shipping and fulfilment."
+          },
+          "fourth": {
+            "title": "Refunds and promotions",
+            "description": "Handle eligible refunds and discounts through clearly scoped workflows."
+          }
+        }
+      },
+      "growth": {
+        "name": "Growth",
+        "short": "Visibility and relationships",
+        "summary": "SEO, analytics, leads, publishing and marketing.",
+        "title": "Help the right customers find you.",
+        "description": "Build a stronger digital presence with discoverability settings, content and tools for managing customer relationships.",
+        "benefit": "Growth tools will support informed decisions; no ranking, traffic or revenue results are guaranteed.",
+        "planNote": "Basic SEO and analytics are planned for Essential; advanced SEO, analytics, blog and CRM for Professional and Business. Discounts belong to Business commerce.",
+        "features": {
+          "first": {
+            "title": "Search visibility",
+            "description": "Set page titles, descriptions, structured site information and SEO preferences."
+          },
+          "second": {
+            "title": "Reporting",
+            "description": "Review privacy-aware traffic, enquiries and relevant performance indicators."
+          },
+          "third": {
+            "title": "Content and contacts",
+            "description": "With eligible plans, publish articles and organize customer enquiries in the CRM."
+          },
+          "fourth": {
+            "title": "Marketing tools",
+            "description": "Plan promotions and consent-based mailing where entitlements and legal requirements allow."
+          }
+        }
+      },
+      "care": {
+        "name": "Hosting & care",
+        "short": "Keep your website running",
+        "summary": "Hosting, SSL, maintenance, domain connection and support.",
+        "title": "A website needs care after launch.",
+        "description": "Keep the technical side of your site under control with hosting, maintenance, monitoring and defined support boundaries.",
+        "benefit": "Technical support covers operation of the purchased service. Manual editing is separate paid work.",
+        "planNote": "Hosting, SSL, domain connection and maintenance are planned for all plans. Standard support for Essential and Professional; priority for Business. Domain registration is separate.",
+        "features": {
+          "first": {
+            "title": "Hosting and SSL",
+            "description": "Provide hosting and encrypted connections for published sites, within plan limits."
+          },
+          "second": {
+            "title": "Domain connection",
+            "description": "Connect a customer-owned domain after DNS and ownership checks."
+          },
+          "third": {
+            "title": "Maintenance and recovery",
+            "description": "Plan security updates, backups and recovery tools with restoration testing before release."
+          },
+          "fourth": {
+            "title": "Technical support",
+            "description": "Provide technical help through defined support hours and response targets, to be finalized before launch."
+          }
+        }
+      },
+      "studio": {
+        "name": "Creative studio",
+        "short": "Optional managed work",
+        "summary": "Managed setup, branding, migration and custom services.",
+        "title": "Let us handle the creative work.",
+        "description": "Choose paid managed setup or request a clearly scoped creative service instead of starting from a blank page.",
+        "benefit": "Each project requires an agreed brief, scope and quote. Custom work and recurring manual changes are not unlimited.",
+        "planNote": "Managed setup is a separate one-time fee, in addition to the selected subscription; self-service setup is €0. Other studio services require separate quotes.",
+        "features": {
+          "first": {
+            "title": "Managed creation",
+            "description": "Prepare the initial site from an agreed brief and review, with publication only after activation."
+          },
+          "second": {
+            "title": "Brand and photography",
+            "description": "Request scoped logo design, creative direction or photography."
+          },
+          "third": {
+            "title": "Site migration",
+            "description": "Assess existing content and move compatible material into the new site."
+          },
+          "fourth": {
+            "title": "Custom work",
+            "description": "Quote redesigns, extra content, translations or development separately."
+          }
+        }
+      }
+    },
+    "solutions": {
+      "salons": {
+        "name": "Salons & barbers",
+        "summary": "Present your services and organize appointments.",
+        "title": "Give your chair a digital home.",
+        "description": "Show your style, prices and staff in one place, and prepare a simple appointment journey for customers.",
+        "benefit": "A salon website should help a customer understand your services before requesting a time.",
+        "template": "Studio is planned around service menus, staff profiles, pricing, galleries and appointments.",
+        "plan": "Professional is suggested when online booking and reminders are needed; Essential can suit a basic information site.",
+        "features": {
+          "first": {
+            "title": "Services and prices",
+            "description": "List treatments, prices, durations and staff."
+          },
+          "second": {
+            "title": "Appointment requests",
+            "description": "Plan availability and bookings with suitable confirmations."
+          },
+          "third": {
+            "title": "Show your craft",
+            "description": "Use a responsive gallery, opening hours and contact information."
+          }
+        }
+      },
+      "restaurants": {
+        "name": "Restaurants & cafés",
+        "summary": "Share menus, hours and reservation requests.",
+        "title": "Let your menu speak before guests arrive.",
+        "description": "Present your food, atmosphere and opening hours, with a clear path for guests to request a table.",
+        "benefit": "Menus, allergen fields and reservation requests must be accurate and maintained by the business.",
+        "template": "Tavola is planned around digital menus, allergen fields, opening hours and manually confirmed reservation requests.",
+        "plan": "Professional is suggested if booking tools are needed. A simple menu and information site can start with Essential.",
+        "features": {
+          "first": {
+            "title": "Digital menu",
+            "description": "Organize categories, dishes, prices and allergen information."
+          },
+          "second": {
+            "title": "Reservations",
+            "description": "Receive requests and confirm them with the restaurant’s actual availability."
+          },
+          "third": {
+            "title": "Make your venue discoverable",
+            "description": "Publish hours, location and contact information, with search visibility settings."
+          }
+        }
+      },
+      "professionals": {
+        "name": "Independent professionals",
+        "summary": "Show expertise and simplify consultation enquiries.",
+        "title": "Put your expertise where people can find it.",
+        "description": "Present your work, qualifications and services, with a clear path for a client to get in touch.",
+        "benefit": "A professional website should communicate credibility without unverified claims.",
+        "template": "Forma is planned around expertise, qualifications, portfolio, genuine testimonials and enquiries.",
+        "plan": "Professional is suggested for consultations, CRM and advanced tools; Essential may be enough for a basic portfolio.",
+        "features": {
+          "first": {
+            "title": "Expertise and credibility",
+            "description": "Explain services, qualifications and real work clearly."
+          },
+          "second": {
+            "title": "Consultations",
+            "description": "Offer appointment and enquiry paths suited to the business."
+          },
+          "third": {
+            "title": "Client relationships",
+            "description": "Organize eligible enquiries and publish informative content when using an eligible plan."
+          }
+        }
+      },
+      "photographers": {
+        "name": "Photographers",
+        "summary": "Show your portfolio and receive client enquiries.",
+        "title": "Let your photographs do the talking.",
+        "description": "A focused website that presents galleries, your approach and ways for prospective clients to get in touch.",
+        "benefit": "Photography websites need responsive images and clear service information, without losing the character of the work.",
+        "template": "Frame is planned around portfolios, galleries, service pages and enquiries.",
+        "plan": "Essential is suggested for a focused portfolio, within its page and storage limits; higher plans may suit broader content or appointments.",
+        "features": {
+          "first": {
+            "title": "Curated galleries",
+            "description": "Present selected work in responsive project galleries."
+          },
+          "second": {
+            "title": "Services and packages",
+            "description": "Explain your photography services and the steps for requesting a quote."
+          },
+          "third": {
+            "title": "Enquiries",
+            "description": "Make it easy for clients to share a brief through a future contact flow."
+          }
+        }
+      },
+      "retail": {
+        "name": "Local retailers",
+        "summary": "Present products and manage online orders.",
+        "title": "Bring your shop beyond its front door.",
+        "description": "Present your product range, stock and offers, and prepare a reliable online shopping journey.",
+        "benefit": "Online commerce requires correct inventory, merchant onboarding and order processes.",
+        "template": "Atelier is planned around collections, product pages, shopping cart and checkout.",
+        "plan": "Business is suggested for commerce and inventory, within the 100-product limit; payment processing and shipping are separate.",
+        "features": {
+          "first": {
+            "title": "Product collections",
+            "description": "Show products, images, details and variants."
+          },
+          "second": {
+            "title": "Checkout",
+            "description": "Plan cart and checkout through eligible payment workflows."
+          },
+          "third": {
+            "title": "Orders and stock",
+            "description": "Track inventory, order status and fulfilment."
+          }
+        }
+      },
+      "hospitality": {
+        "name": "Hospitality & rentals",
+        "summary": "Present properties and receive guest enquiries.",
+        "title": "Make your place memorable before arrival.",
+        "description": "Show rooms, spaces and amenities, giving prospective guests the information they need to make an enquiry.",
+        "benefit": "Clear images, property facts and enquiries are the starting point; accommodation channel management is not part of this release.",
+        "template": "Terra is planned around property details, amenities, galleries and enquiry forms.",
+        "plan": "Essential is suggested for a property showcase; booking tools on higher plans are appointment-oriented, not a hotel channel manager.",
+        "features": {
+          "first": {
+            "title": "Property presentation",
+            "description": "Show rooms, amenities, location and access information."
+          },
+          "second": {
+            "title": "Photo gallery",
+            "description": "Present accurate images of accommodation and surroundings."
+          },
+          "third": {
+            "title": "Guest enquiries",
+            "description": "Provide a planned contact flow to request information or availability."
+          }
+        }
+      },
+      "trades": {
+        "name": "Tradespeople & local services",
+        "summary": "Show projects, service areas and quote requests.",
+        "title": "Show the quality of the work you do.",
+        "description": "Give a homeowner or business a clear view of your skills, completed projects and service area.",
+        "benefit": "A useful site helps people understand which work you offer and how to ask for a quote.",
+        "template": "Forge is planned around project portfolios, services, service areas and quotation requests.",
+        "plan": "Essential is suggested for a practical service site. Managed creative work can be quoted separately.",
+        "features": {
+          "first": {
+            "title": "Project examples",
+            "description": "Show real completed work with permission."
+          },
+          "second": {
+            "title": "Service areas",
+            "description": "Explain which tasks you handle and where you work."
+          },
+          "third": {
+            "title": "Quote enquiries",
+            "description": "Prepare a clear path to request an estimate, with final quotes handled separately."
+          }
+        }
+      },
+      "fitness": {
+        "name": "Fitness & wellness",
+        "summary": "Present programmes, schedules and appointments.",
+        "title": "Make movement easier to discover.",
+        "description": "Show programmes, trainers and practical schedules, with a planned booking path for eligible services.",
+        "benefit": "Clients should be able to understand the offering, staff and availability before requesting a session.",
+        "template": "Pulse is planned around programmes, staff, schedules and appointments.",
+        "plan": "Professional is suggested for appointments, staff and reminders; Business is needed only if planned commerce tools are required.",
+        "features": {
+          "first": {
+            "title": "Programmes",
+            "description": "Describe classes, sessions and their requirements."
+          },
+          "second": {
+            "title": "Staff and schedules",
+            "description": "Show instructor profiles and service times."
+          },
+          "third": {
+            "title": "Appointments",
+            "description": "Plan eligible session booking and reminder workflows."
+          }
+        }
+      }
+    },
+    "how": {
+      "title": "From the first idea to your website.",
+      "description": "The planned customer journey combines self-service creation with optional managed work, under the same recurring platform.",
+      "self": "Select a plan and template, then create and review your own content. Self-service setup is planned at €0, in addition to the recurring subscription.",
+      "managed": "Share an agreed brief and receive an initial managed site setup for a one-time fee, plus the recurring subscription. Custom work is separately quoted.",
+      "stepsTitle": "The seven steps to going live",
+      "stepsDescription": "A look at the complete journey planned for launch. None of these account, payment or publication actions are active yet.",
+      "steps": {
+        "discover": {
+          "title": "Discover",
+          "description": "Explore services, industries, concept demos and the plan comparison."
+        },
+        "configure": {
+          "title": "Configure",
+          "description": "Choose a plan, billing cadence, setup path and any additional services."
+        },
+        "register": {
+          "title": "Register",
+          "description": "Create a verified business account and review applicable terms."
+        },
+        "prepare": {
+          "title": "Prepare",
+          "description": "Create a private self-service draft or submit a managed brief, then review the content."
+        },
+        "activate": {
+          "title": "Activate",
+          "description": "Approve design, verify the domain, authorize subscription and pass publication checks."
+        },
+        "publish": {
+          "title": "Publish",
+          "description": "Enable the public website only when payment and technical readiness have been confirmed."
+        },
+        "operate": {
+          "title": "Operate",
+          "description": "Manage content and enabled business tools, use support and review your recurring service."
+        }
+      },
+      "questions": "Before you start",
+      "faq": {
+        "ownership": {
+          "q": "Can I use a domain I already own?",
+          "a": "Domain connection is planned for all plans, subject to DNS and ownership verification. Registration and external domain fees are separate."
+        },
+        "support": {
+          "q": "Will manual changes be included?",
+          "a": "Self-service editing is included within plan limits. Technical support covers operation of the platform; manual content work, custom services and migrations are separately priced."
+        },
+        "ready": {
+          "q": "Can I register and publish today?",
+          "a": "Not yet. This preview explains the service. Authentication, billing, the full builder and publication remain future development milestones."
+        }
+      }
+    },
+    "about": {
+      "title": "A digital presence for independent businesses.",
+      "description": "SitoVela is a founder-led platform in development for Italian small businesses. Our goal is to combine the flexibility of self-service websites with carefully scoped managed work.",
+      "origin": "Starting in Italy, with a focus on local relationships in Genova and a bilingual Italian and English platform.",
+      "motto": "Your website. Our responsibility.",
+      "principlesTitle": "What guides the project",
+      "principles": {
+        "local": {
+          "title": "Italy first",
+          "description": "Design around the needs of Italian independent businesses and serve them in Italian and English."
+        },
+        "choice": {
+          "title": "Choice and transparency",
+          "description": "Let businesses choose self-service or managed setup, with clear plan limits and separate manual-work quotes."
+        },
+        "trust": {
+          "title": "Build trust before launch",
+          "description": "Validate security, billing, publication and legal requirements before selling the service. No invented clients or promises of guaranteed results."
+        }
+      },
+      "founderTitle": "Founder-led development",
+      "founderDescription": "Founded and developed by {name}. This is a private development milestone, not a statement that the commercial service is already operational."
     }
   }
 }

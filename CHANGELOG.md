@@ -1,5 +1,14 @@
 # Changelog
 
+## V0.04 — Public navigation and service pages · 2026-12-19
+
+- Replaced preliminary navigation with bilingual desktop disclosure menus, mobile navigation, a shared structured footer and breadcrumbs on new pages.
+- Added six dedicated service detail pages, eight industry guides, service and industry indexes, How it works, and About (18 new pages per locale, 36 localized URLs).
+- Mapped each industry to an approved template and suggested plan; service prices use the existing typed subscription catalog and managed setup prices.
+- Linked homepage and project divisions into the new public architecture. Added locally served original AI-generated illustrative sector imagery.
+- Preserved the homepage demo, both themes, design showcase and all 52 milestones; four milestones are included. No backend, account, checkout, booking or publication is implemented.
+- Added localization/route and entitlement regression tests. Next milestone: V0.05 — Italian and English localization.
+
 ## V0.03 — Cinematic homepage · 2026-12-19
 
 - Built the bilingual cinematic landing page with responsive product visualization, interactive concept demo, industry solutions, hybrid creation paths, template concepts, read-only planned pricing and FAQ.

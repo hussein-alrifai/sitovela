@@ -43,7 +43,7 @@ export default async function ProjectPage({params}: {params: Promise<{locale: st
       <section className="project-section">
         <h2>{t("modules")}</h2>
         <div className="division-grid">
-          {divisions.map(id => <Card key={id} className="division-card"><strong>{d(id)}</strong><Badge>{t("notActive")}</Badge></Card>)}
+          {divisions.map(id => <Card key={id} className="division-card"><strong><Link href={`/services/${id}`}>{d(id)}</Link></strong><Badge>{t("notActive")}</Badge></Card>)}
         </div>
       </section>
       <section className="project-section" id="roadmap">
