@@ -10,6 +10,7 @@ import { Card, buttonClass } from "@/components/ui";
 import { HomeDemo } from "@/components/home-demo";
 import { Chrome, ConceptSite } from "@/components/home-preview";
 import { concepts, industryIds, workflowIds, faqIds } from "@/config/home";
+import { templateHref } from "@/config/templates";
 import { plans, formatEuro } from "@/config/catalog";
 import { notFound } from "next/navigation";
 
@@ -71,8 +72,8 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
       </section>
       <section id="templates" className="section landing-section landing-alt"><div className="shell">
         <div className="landing-heading"><h2>{l("templates.title")}</h2><p>{l("templates.intro")}</p></div>
-        <div className="template-grid">{concepts.map(c=><article key={c.id} className="template-card"><div className="template-preview" aria-hidden="true"><ConceptSite concept={c.id} copy={copy(c.id)}/></div><div className="template-info"><div><h3>{c.brand}</h3><p>{l(`concepts.${c.id}.industry`)}</p></div><span>{l("templates.concept")}</span></div></article>)}</div>
-        <p className="templates-note">{l("templates.note")} <a href="#demo">{l("templates.try")} <ArrowUpRight size={15} aria-hidden="true"/></a></p>
+        <div className="template-grid">{concepts.map(c=><article key={c.id} className="template-card"><div className="template-preview" aria-hidden="true"><ConceptSite concept={c.id} copy={copy(c.id)}/></div><div className="template-info"><div><h3><Link href={templateHref(c.id)}>{c.brand}</Link></h3><p>{l(`concepts.${c.id}.industry`)}</p></div><span>{l("templates.concept")}</span></div></article>)}</div>
+        <p className="templates-note">{l("templates.note")} <Link href="/templates">{l("templates.gallery")} <ArrowUpRight size={15} aria-hidden="true"/></Link></p>
       </div></section>
       <section id="pricing" className="section shell landing-section">
         <div className="landing-heading center"><h2>{l("pricing.title")}</h2><p>{l("pricing.intro")}</p></div>

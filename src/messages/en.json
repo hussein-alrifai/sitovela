@@ -52,9 +52,9 @@
     "status": "In development",
     "current": "Current release",
     "next": "Next release",
-    "nextTitle": "V0.07 — Template gallery and demonstrations",
-    "foundation": "V0.06 — Pricing and service configurator",
-    "completed": "Dedicated pricing, complete plan comparison, hybrid setup, optional services and shareable cost estimates.",
+    "nextTitle": "V0.08 — Contact, leads and quotation system",
+    "foundation": "V0.07 — Template gallery and demonstrations",
+    "completed": "Eight responsive template demonstrations, industry filtering and template selection connected to pricing.",
     "pricingTitle": "Planned subscriptions",
     "pricingNote": "Planning prices only, not available for purchase. Applicable taxes, domains and external services excluded. Final conditions will be validated before launch.",
     "monthly": "per month",
@@ -274,7 +274,8 @@
       "intro": "Three visual directions from the eight-template plan. Each concept is a starting point for a future responsive website.",
       "concept": "Concept",
       "note": "Fictional businesses and AI-generated photography; not live customer sites.",
-      "try": "Try the interactive demo"
+      "try": "Try the interactive demo",
+      "gallery": "Explore all eight templates"
     },
     "pricing": {
       "title": "Simple plans. Room to grow.",
@@ -337,7 +338,8 @@
       "suggestedPlan": "Suggested starting plan",
       "conceptNote": "The live concept demo is illustrative; the full template is not yet available.",
       "futureTemplate": "This template is planned for a later milestone. The homepage contains other interactive concepts.",
-      "photoNote": "Illustrative AI-generated imagery. These are not customer businesses or portfolio projects."
+      "photoNote": "Illustrative AI-generated imagery. These are not customer businesses or portfolio projects.",
+      "demoTemplate": "Fictional interactive demonstration; live site creation comes later."
     },
     "actions": {
       "pricing": "Compare planned prices",
@@ -345,7 +347,8 @@
       "service": "Explore {name}",
       "solution": "Explore {name}",
       "tryConcept": "Explore the interactive concept demo",
-      "exploreConcepts": "Explore available concepts"
+      "exploreConcepts": "Explore available concepts",
+      "previewTemplate": "Explore the template demo"
     },
     "serviceIndex": {
       "title": "One digital presence. All the right tools.",
@@ -941,6 +944,270 @@
       "custom": {
         "name": "Custom development",
         "description": "Specify requirements in a future quotation; no price included."
+      }
+    },
+    "selectedTemplate": "Selected template",
+    "viewTemplate": "View demo",
+    "templatePlanWarning": "This plan is below the template’s suggested plan; some illustrated features are not included."
+  },
+  "gallery": {
+    "title": "Website templates",
+    "headline": "Find a design that feels like your business.",
+    "description": "Explore eight original website concepts for Italian businesses. Preview every design on desktop and mobile, then configure the plan that fits.",
+    "preview": "Template demonstrations · fictional businesses",
+    "filter": "Filter by website type",
+    "all": "All templates",
+    "appointments": "Appointments & services",
+    "store": "Online store",
+    "showcase": "Showcase & portfolio",
+    "search": "Search templates",
+    "searchPlaceholder": "Name or industry…",
+    "results": "{count, plural, one {# template} other {# templates}}",
+    "empty": "No templates match your search.",
+    "clear": "Clear filters",
+    "view": "Preview {name}",
+    "recommended": "Suggested plan: {plan}",
+    "gallery": "All templates",
+    "back": "Back to gallery",
+    "configure": "Configure this template",
+    "planNote": "Plan suggestions include the main illustrated features. The designs are demonstrations, not a published customer site.",
+    "demoNote": "Fictional example. Selections stay in this browser session; no real bookings, orders, messages or payments are created.",
+    "demo": "Interactive demonstration",
+    "desktop": "Desktop preview",
+    "tablet": "Tablet preview",
+    "mobile": "Mobile preview",
+    "device": "Preview device",
+    "reset": "Reset demo",
+    "demoNavigation": "Demonstration navigation",
+    "about": "About",
+    "explore": "Explore",
+    "try": "Try the example",
+    "example": "Explore the example",
+    "option": "Select an example",
+    "slot": "Sample time",
+    "slotNote": "These are sample times, not live availability.",
+    "sampleSelection": "Sample selection: {item} · {time}",
+    "add": "Add {item}",
+    "remove": "Remove {item}",
+    "bag": "Sample shopping bag",
+    "bagCount": "{count, plural, one {# item} other {# items}}",
+    "bagTotal": "Example total",
+    "noCheckout": "This is a demo bag only. Checkout is not available.",
+    "related": "Explore other templates",
+    "industry": "Industry",
+    "features": "Illustrated features",
+    "nextStep": "Choose your plan",
+    "future": "The visual editor, real customer site generation and live industry modules are planned for later milestones.",
+    "samplePrice": "Example price",
+    "galleryStatic": "All templates are shown. Enable JavaScript for filters.",
+    "items": {
+      "studio": {
+        "industry": "Barbers & salons",
+        "description": "Warm, editorial design for independent salons with service menus and appointment previews.",
+        "tagline": "Independent grooming studio",
+        "hero": "A cut above the everyday.",
+        "sub": "Considered cuts, warm interiors and a little time for yourself.",
+        "cta": "Explore services",
+        "aboutTitle": "Care in every detail.",
+        "aboutText": "A fictional independent salon concept centred on personal style, clear pricing and a relaxed experience.",
+        "section": "The service menu",
+        "features": "Services · pricing · appointment preview",
+        "options": {
+          "0": {
+            "title": "Classic cut",
+            "description": "A tailored finish, 30 min."
+          },
+          "1": {
+            "title": "Cut & beard",
+            "description": "A complete grooming session, 45 min."
+          },
+          "2": {
+            "title": "Beard shaping",
+            "description": "A clean shape, 20 min."
+          }
+        }
+      },
+      "tavola": {
+        "industry": "Restaurants & cafés",
+        "description": "A food-first concept with an editorial menu and warm hospitality.",
+        "tagline": "A taste of the Italian table",
+        "hero": "Good food. Slow moments.",
+        "sub": "A seasonal table inspired by familiar flavours and everyday rituals.",
+        "cta": "Browse the menu",
+        "aboutTitle": "Made for the table.",
+        "aboutText": "A fictional trattoria concept with a simple menu, atmosphere and restaurant information.",
+        "section": "From the menu",
+        "features": "Menu · atmosphere · reservation-ready layout",
+        "options": {
+          "0": {
+            "title": "Antipasti",
+            "description": "Bruschetta with seasonal tomatoes and olive oil."
+          },
+          "1": {
+            "title": "Primi",
+            "description": "Handmade tagliatelle with a slow-cooked sauce."
+          },
+          "2": {
+            "title": "Dolci",
+            "description": "A spoonful of traditional tiramisù."
+          }
+        }
+      },
+      "frame": {
+        "industry": "Photographers & creatives",
+        "description": "Minimal, image-led portfolio for visual storytellers and creative studios.",
+        "tagline": "A visual studio",
+        "hero": "See the story in every frame.",
+        "sub": "Light, composition and the quiet details that tell a meaningful story.",
+        "cta": "View selected work",
+        "aboutTitle": "Moments worth keeping.",
+        "aboutText": "A fictional photography portfolio conceived for visual work, personal projects and client enquiries.",
+        "section": "Selected collections",
+        "features": "Portfolio · collections · enquiry layout",
+        "options": {
+          "0": {
+            "title": "Portraits",
+            "description": "Soft natural light and individual character."
+          },
+          "1": {
+            "title": "Editorial",
+            "description": "Objects, interiors and considered composition."
+          },
+          "2": {
+            "title": "Brand stories",
+            "description": "A visual direction for independent makers."
+          }
+        }
+      },
+      "forma": {
+        "industry": "Independent professionals",
+        "description": "An elegant, structured presence for consultancies and professional practices.",
+        "tagline": "Thoughtful professional advice",
+        "hero": "Clarity for what comes next.",
+        "sub": "A considered approach to planning, projects and decisions.",
+        "cta": "Explore consultations",
+        "aboutTitle": "A clear path forward.",
+        "aboutText": "A fictional professional practice concept that presents expertise, services and consultation options.",
+        "section": "Consultation options",
+        "features": "Expertise · services · consultation preview",
+        "options": {
+          "0": {
+            "title": "Initial conversation",
+            "description": "A short introduction, 20 min."
+          },
+          "1": {
+            "title": "Project planning",
+            "description": "A focused planning session, 45 min."
+          },
+          "2": {
+            "title": "Follow-up",
+            "description": "Review next steps, 30 min."
+          }
+        }
+      },
+      "atelier": {
+        "industry": "Local retailers & makers",
+        "description": "A refined shop concept with curated products and an interactive sample bag.",
+        "tagline": "Objects for everyday rituals",
+        "hero": "Beautiful things, made to last.",
+        "sub": "A collection of quiet essentials in natural textures and timeless shapes.",
+        "cta": "Explore the collection",
+        "aboutTitle": "A quieter kind of shopping.",
+        "aboutText": "A fictional homeware shop concept built around a small curated collection and a simplified shopping experience.",
+        "section": "The collection",
+        "features": "Product catalog · sample bag · storefront",
+        "options": {
+          "0": {
+            "title": "Ceramic vessel",
+            "description": "Warm tones and a tactile finish."
+          },
+          "1": {
+            "title": "Everyday cup",
+            "description": "A quiet piece for morning rituals."
+          },
+          "2": {
+            "title": "Serving bowl",
+            "description": "A simple centrepiece for the table."
+          }
+        }
+      },
+      "terra": {
+        "industry": "Hospitality & rentals",
+        "description": "Sunlit property showcase for guesthouses, holiday homes and small hospitality businesses.",
+        "tagline": "Stay somewhere slower",
+        "hero": "A place to breathe.",
+        "sub": "Quiet mornings, an open window and the warmth of a Mediterranean home.",
+        "cta": "Explore the stay",
+        "aboutTitle": "Room for a pause.",
+        "aboutText": "A fictional guesthouse website concept with property details, amenities and space for enquiries, not a booking engine.",
+        "section": "Your stay",
+        "features": "Property showcase · amenities · enquiry layout",
+        "options": {
+          "0": {
+            "title": "Sea-view room",
+            "description": "A bright space with a view over the coast."
+          },
+          "1": {
+            "title": "Terrace",
+            "description": "A quiet spot for breakfast and sunset."
+          },
+          "2": {
+            "title": "Local guide",
+            "description": "Ideas for nearby walks and small discoveries."
+          }
+        }
+      },
+      "forge": {
+        "industry": "Trades & local services",
+        "description": "An assertive, practical showcase for contractors and local specialists.",
+        "tagline": "Craftsmanship, done right",
+        "hero": "Made with skill. Built to endure.",
+        "sub": "Practical work, careful planning and attention to the details that matter.",
+        "cta": "Explore projects",
+        "aboutTitle": "Work you can understand.",
+        "aboutText": "A fictional craft workshop concept for showing services, project examples and the steps toward a quote.",
+        "section": "Project examples",
+        "features": "Services · projects · quotation layout",
+        "options": {
+          "0": {
+            "title": "Custom furniture",
+            "description": "A made-to-measure design from brief to finish."
+          },
+          "1": {
+            "title": "Repairs & restoration",
+            "description": "Careful repair of existing wooden pieces."
+          },
+          "2": {
+            "title": "Installation",
+            "description": "Planning, preparation and fitting."
+          }
+        }
+      },
+      "pulse": {
+        "industry": "Fitness & wellness",
+        "description": "An energetic studio concept for classes and a sample timetable.",
+        "tagline": "Move with purpose",
+        "hero": "Find your rhythm.",
+        "sub": "Space to move, reconnect and build a routine at your own pace.",
+        "cta": "Explore classes",
+        "aboutTitle": "Make movement part of your day.",
+        "aboutText": "A fictional fitness studio concept with sample class descriptions and a timetable selector.",
+        "section": "The class timetable",
+        "features": "Class showcase · timetable · booking preview",
+        "options": {
+          "0": {
+            "title": "Mobility",
+            "description": "Gentle guided movement, 45 min."
+          },
+          "1": {
+            "title": "Strength",
+            "description": "A structured group session, 50 min."
+          },
+          "2": {
+            "title": "Restore",
+            "description": "A slower session to unwind, 30 min."
+          }
+        }
       }
     }
   }

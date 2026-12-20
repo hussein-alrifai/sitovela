@@ -13,7 +13,7 @@ Or use Git from the project directory (replace YOUR_USERNAME):
 ```bash
 git init
 git add .
-git commit -m "SitoVela V0.06 pricing configurator"
+git commit -m "SitoVela V0.07 template gallery and demonstrations"
 git branch -M main
 git remote add origin https://github.com/YOUR_USERNAME/sitovela.git
 git push -u origin main
@@ -44,6 +44,6 @@ A public brand variable is embedded at build time; rebuild after changing it. Ne
 
 ## Rollback
 
-A V0.06 deployment has no database or externally stored customer data. Revert to a previous Git commit and redeploy if necessary. Later releases must include non-destructive migrations and a dedicated data recovery strategy.
+A V0.07 deployment has no database or externally stored customer data. Revert to a previous Git commit and redeploy if necessary. Later releases must include non-destructive migrations and a dedicated data recovery strategy.
 
 Node version reference: https://vercel.com/docs/functions/runtimes/node-js/node-js-versions

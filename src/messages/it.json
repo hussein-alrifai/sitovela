@@ -52,9 +52,9 @@
     "status": "In sviluppo",
     "current": "Release attuale",
     "next": "Prossima release",
-    "nextTitle": "V0.07 — Galleria dei modelli e dimostrazioni",
-    "foundation": "V0.06 — Prezzi e configuratore dei servizi",
-    "completed": "Prezzi dedicati, confronto completo dei piani, configurazione ibrida, servizi opzionali e stime condivisibili.",
+    "nextTitle": "V0.08 — Contatti, lead e preventivi",
+    "foundation": "V0.07 — Galleria dei modelli e dimostrazioni",
+    "completed": "Otto dimostrazioni responsive, filtri per settore e selezione del modello collegata ai prezzi.",
     "pricingTitle": "Piani previsti",
     "pricingNote": "Prezzi di progetto, non acquistabili. Imposte applicabili, domini e servizi esterni esclusi. Le condizioni finali saranno validate prima del lancio.",
     "monthly": "al mese",
@@ -274,7 +274,8 @@
       "intro": "Tre direzioni visive degli otto modelli previsti. Ogni concept è un punto di partenza per un futuro sito responsive.",
       "concept": "Concept",
       "note": "Attività immaginarie e fotografie generate con IA; non sono siti di clienti reali.",
-      "try": "Prova la demo interattiva"
+      "try": "Prova la demo interattiva",
+      "gallery": "Esplora tutti gli otto modelli"
     },
     "pricing": {
       "title": "Piani semplici. Spazio per crescere.",
@@ -337,7 +338,8 @@
       "suggestedPlan": "Piano iniziale suggerito",
       "conceptNote": "La demo interattiva è illustrativa; il modello completo non è ancora disponibile.",
       "futureTemplate": "Questo modello è previsto per una tappa successiva. La homepage contiene altri concept interattivi.",
-      "photoNote": "Immagini illustrative generate con IA. Non rappresentano clienti o progetti del portfolio."
+      "photoNote": "Immagini illustrative generate con IA. Non rappresentano clienti o progetti del portfolio.",
+      "demoTemplate": "Dimostrazione interattiva fittizia; la creazione del sito operativo arriverà in seguito."
     },
     "actions": {
       "pricing": "Confronta i prezzi previsti",
@@ -345,7 +347,8 @@
       "service": "Esplora {name}",
       "solution": "Esplora {name}",
       "tryConcept": "Esplora la demo interattiva",
-      "exploreConcepts": "Esplora i concept disponibili"
+      "exploreConcepts": "Esplora i concept disponibili",
+      "previewTemplate": "Esplora la demo del modello"
     },
     "serviceIndex": {
       "title": "Una presenza digitale. Tutti gli strumenti giusti.",
@@ -941,6 +944,270 @@
       "custom": {
         "name": "Sviluppo personalizzato",
         "description": "Definisci i requisiti in un futuro preventivo; nessun prezzo incluso."
+      }
+    },
+    "selectedTemplate": "Modello selezionato",
+    "viewTemplate": "Vedi la demo",
+    "templatePlanWarning": "Questo piano è inferiore a quello consigliato per il modello; alcune funzionalità illustrate non sono incluse."
+  },
+  "gallery": {
+    "title": "Modelli di sito web",
+    "headline": "Trova un design che racconti la tua attività.",
+    "description": "Esplora otto concept originali per le attività italiane. Prova ogni design su desktop e mobile, poi configura il piano più adatto.",
+    "preview": "Dimostrazioni dei modelli · attività fittizie",
+    "filter": "Filtra per tipo di sito",
+    "all": "Tutti i modelli",
+    "appointments": "Appuntamenti e servizi",
+    "store": "Negozio online",
+    "showcase": "Vetrina e portfolio",
+    "search": "Cerca modelli",
+    "searchPlaceholder": "Nome o settore…",
+    "results": "{count, plural, one {# modello} other {# modelli}}",
+    "empty": "Nessun modello corrisponde alla ricerca.",
+    "clear": "Azzera filtri",
+    "view": "Anteprima {name}",
+    "recommended": "Piano consigliato: {plan}",
+    "gallery": "Tutti i modelli",
+    "back": "Torna alla galleria",
+    "configure": "Configura questo modello",
+    "planNote": "I piani consigliati includono le principali funzionalità illustrate. I design sono dimostrazioni, non siti di clienti pubblicati.",
+    "demoNote": "Esempio fittizio. Le selezioni restano in questa sessione del browser; non vengono creati prenotazioni, ordini, messaggi o pagamenti reali.",
+    "demo": "Dimostrazione interattiva",
+    "desktop": "Anteprima desktop",
+    "tablet": "Anteprima tablet",
+    "mobile": "Anteprima mobile",
+    "device": "Dispositivo di anteprima",
+    "reset": "Reimposta demo",
+    "demoNavigation": "Navigazione dimostrazione",
+    "about": "Chi siamo",
+    "explore": "Esplora",
+    "try": "Prova l’esempio",
+    "example": "Esplora l’esempio",
+    "option": "Seleziona un esempio",
+    "slot": "Orario di esempio",
+    "slotNote": "Questi sono orari di esempio, non disponibilità reali.",
+    "sampleSelection": "Selezione di esempio: {item} · {time}",
+    "add": "Aggiungi {item}",
+    "remove": "Rimuovi {item}",
+    "bag": "Carrello di esempio",
+    "bagCount": "{count, plural, one {# articolo} other {# articoli}}",
+    "bagTotal": "Totale di esempio",
+    "noCheckout": "Questo è solo un carrello dimostrativo. Il pagamento non è disponibile.",
+    "related": "Esplora altri modelli",
+    "industry": "Settore",
+    "features": "Funzionalità illustrate",
+    "nextStep": "Scegli il tuo piano",
+    "future": "L’editor visivo, la generazione dei siti dei clienti e i moduli operativi per settore sono previsti nelle prossime tappe.",
+    "samplePrice": "Prezzo di esempio",
+    "galleryStatic": "Sono mostrati tutti i modelli. Attiva JavaScript per i filtri.",
+    "items": {
+      "studio": {
+        "industry": "Barbieri e saloni",
+        "description": "Design caldo ed editoriale per saloni indipendenti, con menu servizi e anteprima appuntamenti.",
+        "tagline": "Studio indipendente di cura personale",
+        "hero": "Un taglio sopra la quotidianità.",
+        "sub": "Tagli curati, ambienti accoglienti e un momento per te.",
+        "cta": "Esplora i servizi",
+        "aboutTitle": "Cura in ogni dettaglio.",
+        "aboutText": "Concept di salone indipendente fittizio, dedicato allo stile personale, ai prezzi chiari e a un’esperienza rilassata.",
+        "section": "Il menu dei servizi",
+        "features": "Servizi · prezzi · anteprima appuntamenti",
+        "options": {
+          "0": {
+            "title": "Taglio classico",
+            "description": "Finitura personalizzata, 30 min."
+          },
+          "1": {
+            "title": "Taglio e barba",
+            "description": "Sessione completa, 45 min."
+          },
+          "2": {
+            "title": "Regolazione barba",
+            "description": "Una forma curata, 20 min."
+          }
+        }
+      },
+      "tavola": {
+        "industry": "Ristoranti e caffè",
+        "description": "Concept dedicato al cibo con menu editoriale e ospitalità calorosa.",
+        "tagline": "Un assaggio della tavola italiana",
+        "hero": "Buon cibo. Momenti lenti.",
+        "sub": "Una tavola stagionale ispirata ai sapori familiari e ai rituali quotidiani.",
+        "cta": "Sfoglia il menu",
+        "aboutTitle": "Fatto per stare a tavola.",
+        "aboutText": "Concept di trattoria fittizia con menu semplice, atmosfera e informazioni sul locale.",
+        "section": "Dal menu",
+        "features": "Menu · atmosfera · layout per prenotazioni",
+        "options": {
+          "0": {
+            "title": "Antipasti",
+            "description": "Bruschetta con pomodori di stagione e olio d’oliva."
+          },
+          "1": {
+            "title": "Primi",
+            "description": "Tagliatelle fatte a mano con sugo a lenta cottura."
+          },
+          "2": {
+            "title": "Dolci",
+            "description": "Un cucchiaio di tiramisù tradizionale."
+          }
+        }
+      },
+      "frame": {
+        "industry": "Fotografi e creativi",
+        "description": "Portfolio minimale incentrato sulle immagini, per narratori visivi e studi creativi.",
+        "tagline": "Uno studio visivo",
+        "hero": "Vedi la storia in ogni scatto.",
+        "sub": "Luce, composizione e dettagli silenziosi che raccontano una storia.",
+        "cta": "Guarda i lavori",
+        "aboutTitle": "Momenti da custodire.",
+        "aboutText": "Portfolio fotografico fittizio pensato per lavori visivi, progetti personali e richieste dei clienti.",
+        "section": "Collezioni selezionate",
+        "features": "Portfolio · collezioni · layout contatti",
+        "options": {
+          "0": {
+            "title": "Ritratti",
+            "description": "Luce naturale delicata e carattere individuale."
+          },
+          "1": {
+            "title": "Editoriale",
+            "description": "Oggetti, interni e composizione studiata."
+          },
+          "2": {
+            "title": "Storie di brand",
+            "description": "Direzione visiva per creatori indipendenti."
+          }
+        }
+      },
+      "forma": {
+        "industry": "Professionisti indipendenti",
+        "description": "Presenza elegante e strutturata per consulenze e studi professionali.",
+        "tagline": "Consulenza professionale consapevole",
+        "hero": "Chiarezza per ciò che viene dopo.",
+        "sub": "Un approccio ragionato alla pianificazione, ai progetti e alle decisioni.",
+        "cta": "Esplora le consulenze",
+        "aboutTitle": "Un percorso chiaro.",
+        "aboutText": "Concept di studio professionale fittizio che presenta competenze, servizi e opzioni di consulenza.",
+        "section": "Opzioni di consulenza",
+        "features": "Competenze · servizi · anteprima consulenza",
+        "options": {
+          "0": {
+            "title": "Primo colloquio",
+            "description": "Una breve introduzione, 20 min."
+          },
+          "1": {
+            "title": "Pianificazione progetto",
+            "description": "Una sessione mirata di pianificazione, 45 min."
+          },
+          "2": {
+            "title": "Follow-up",
+            "description": "Rivedi i prossimi passi, 30 min."
+          }
+        }
+      },
+      "atelier": {
+        "industry": "Negozi locali e artigiani",
+        "description": "Concept di negozio raffinato con prodotti selezionati e carrello dimostrativo interattivo.",
+        "tagline": "Oggetti per i rituali quotidiani",
+        "hero": "Belle cose, fatte per durare.",
+        "sub": "Una collezione di essenziali discreti, in materiali naturali e forme senza tempo.",
+        "cta": "Esplora la collezione",
+        "aboutTitle": "Un modo più tranquillo di acquistare.",
+        "aboutText": "Concept di negozio di oggetti per la casa fittizio, con collezione curata ed esperienza di acquisto semplice.",
+        "section": "La collezione",
+        "features": "Catalogo prodotti · carrello di esempio · vetrina",
+        "options": {
+          "0": {
+            "title": "Vaso in ceramica",
+            "description": "Toni caldi e finitura tattile."
+          },
+          "1": {
+            "title": "Tazza quotidiana",
+            "description": "Un oggetto discreto per il rituale del mattino."
+          },
+          "2": {
+            "title": "Ciotola da portata",
+            "description": "Un semplice centro tavola."
+          }
+        }
+      },
+      "terra": {
+        "industry": "Ospitalità e affitti",
+        "description": "Vetrina luminosa per B&B, case vacanza e piccole strutture ricettive.",
+        "tagline": "Soggiorna dove il tempo rallenta",
+        "hero": "Un luogo per respirare.",
+        "sub": "Mattine tranquille, una finestra aperta e il calore di una casa mediterranea.",
+        "cta": "Esplora il soggiorno",
+        "aboutTitle": "Spazio per una pausa.",
+        "aboutText": "Concept di struttura ricettiva fittizia con dettagli, servizi e spazio per richieste, non un motore di prenotazione.",
+        "section": "Il tuo soggiorno",
+        "features": "Vetrina struttura · servizi · layout richieste",
+        "options": {
+          "0": {
+            "title": "Camera vista mare",
+            "description": "Uno spazio luminoso con vista sulla costa."
+          },
+          "1": {
+            "title": "Terrazza",
+            "description": "Un angolo tranquillo per colazione e tramonto."
+          },
+          "2": {
+            "title": "Guida locale",
+            "description": "Idee per passeggiate e piccole scoperte nei dintorni."
+          }
+        }
+      },
+      "forge": {
+        "industry": "Artigiani e servizi locali",
+        "description": "Vetrina decisa e pratica per imprese artigiane e specialisti locali.",
+        "tagline": "Artigianato fatto bene",
+        "hero": "Fatto con mestiere. Costruito per durare.",
+        "sub": "Lavoro pratico, pianificazione attenta e cura dei dettagli che contano.",
+        "cta": "Esplora i progetti",
+        "aboutTitle": "Lavori che puoi comprendere.",
+        "aboutText": "Concept di laboratorio artigianale fittizio per mostrare servizi, esempi di progetto e passi verso un preventivo.",
+        "section": "Esempi di progetto",
+        "features": "Servizi · progetti · layout preventivi",
+        "options": {
+          "0": {
+            "title": "Mobili su misura",
+            "description": "Un progetto su misura, dal brief alla finitura."
+          },
+          "1": {
+            "title": "Riparazioni e restauro",
+            "description": "Riparazione accurata di elementi in legno esistenti."
+          },
+          "2": {
+            "title": "Installazione",
+            "description": "Pianificazione, preparazione e montaggio."
+          }
+        }
+      },
+      "pulse": {
+        "industry": "Fitness e benessere",
+        "description": "Concept energico per studi, corsi e orari di esempio.",
+        "tagline": "Muoviti con uno scopo",
+        "hero": "Trova il tuo ritmo.",
+        "sub": "Spazio per muoverti, ritrovarti e costruire una routine al tuo ritmo.",
+        "cta": "Esplora i corsi",
+        "aboutTitle": "Fai del movimento parte della tua giornata.",
+        "aboutText": "Concept di studio fitness fittizio con descrizioni dei corsi e selettore di orari dimostrativi.",
+        "section": "Orari dei corsi",
+        "features": "Vetrina corsi · orari · anteprima prenotazione",
+        "options": {
+          "0": {
+            "title": "Mobilità",
+            "description": "Movimento guidato dolce, 45 min."
+          },
+          "1": {
+            "title": "Forza",
+            "description": "Sessione di gruppo strutturata, 50 min."
+          },
+          "2": {
+            "title": "Recupero",
+            "description": "Una sessione più lenta per rilassarsi, 30 min."
+          }
+        }
       }
     }
   }

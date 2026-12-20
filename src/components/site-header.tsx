@@ -62,7 +62,7 @@ function HeaderContent({locale,path}:{locale:Locale;path:string}){
           </div>
         </div>
         <Link href="/how-it-works" className="nav-link" onClick={close} aria-current={active("/how-it-works")}>{t("how")}</Link>
-        <Link href="/#templates" className="nav-link" onClick={close}>{t("templates")}</Link>
+        <Link href="/templates" className="nav-link" onClick={close} aria-current={path==="/templates"||path.startsWith("/templates/")?"page":undefined}>{t("templates")}</Link>
         <Link href="/pricing" className="nav-link" onClick={close} aria-current={active("/pricing")}>{t("pricing")}</Link>
         <Link href="/about" className="nav-link" onClick={close} aria-current={active("/about")}>{t("about")}</Link>
         <Link href="/project" className="nav-project-link" onClick={close} aria-current={active("/project")}>{t("project")}</Link>

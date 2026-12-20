@@ -1,9 +1,9 @@
-# SitoVela — V0.06 · Pricing and service configurator
+# SitoVela — V0.07 · Template gallery and demonstrations
 
-**Private development milestone · 19 December 2026**  
+**Private development milestone · 20 December 2026**  
 Founder: Hussein AlRifai
 
-SitoVela is a hybrid managed/self-service website-as-a-service platform intended for Italian small businesses. This repository implements milestones V0.01–V0.06 of the approved Founder’s Business and Product Plan. It is not a finished website builder or public launch.
+SitoVela is a hybrid managed/self-service website-as-a-service platform intended for Italian small businesses. This repository implements milestones V0.01–V0.07 of the approved Founder’s Business and Product Plan. It is not a finished website builder or public launch.
 
 ## Start here (Windows, macOS or Linux)
 
@@ -22,7 +22,7 @@ SitoVela is a hybrid managed/self-service website-as-a-service platform intended
    npm run dev
    ```
 
-6. Open http://localhost:3000. You should land on the Italian home at `/it`. Try the interactive homepage preview. Switch to EN and select **The project** to inspect the approved planning prices and 52 milestones. Open **Pricing** to compare the plans and configure a shareable estimate. Open **Design system** from the footer to test the bilingual component library; change the appearance setting to compare System, Light and Dark.
+6. Open http://localhost:3000. You should land on the Italian home at `/it`. Try the interactive homepage preview. Switch to EN and select **The project** to inspect the approved planning prices and 52 milestones. Open **Templates** to explore all eight responsive demonstrations, then select **Configure this template** to take the template selection into Pricing. Open **Pricing** to compare the plans and configure a shareable estimate. Open **Design system** from the footer to test the bilingual component library; change the appearance setting to compare System, Light and Dark.
 
 ## Routes
 
@@ -34,6 +34,7 @@ SitoVela is a hybrid managed/self-service website-as-a-service platform intended
 | `/{locale}/solutions`, `/{locale}/solutions/{solution}` | Eight industry guides, planned template and plan recommendations |
 | `/{locale}/how-it-works`, `/{locale}/about` | Customer journey and founder-led project information |
 | `/{locale}/pricing` | Dedicated plan comparison, subscription/creation selections, optional services and live estimate |
+| `/{locale}/templates`, `/{locale}/templates/{id}` | Searchable gallery and eight interactive fictional previews |
 | `/it/project`, `/en/project` | Planning-only pricing, service divisions and roadmap |
 | `/it/design`, `/en/design` | Interactive design-system documentation and local form demo |
 | `/api/health` | Minimal JSON status, application version and launch flag |
@@ -64,6 +65,8 @@ For browser testing, run `npm run build`, then `npx playwright install chromium`
 ## Where to make changes
 
 - `src/config/brand.ts`: working brand, version and founder configuration.
+- `src/config/templates.ts`, `src/components/template-gallery.tsx`, `src/components/template-demo.tsx`, `src/styles/templates.css`: template catalog, gallery and interactive previews.
+- `docs/TEMPLATES.md`: demo behavior and future integration boundaries.
 - `src/config/pricing.ts`: add-on catalog, validated estimate configuration and integer-cent calculations.
 - `src/components/pricing-experience.tsx`, `src/styles/pricing.css`: pricing and estimator UI.
 - `docs/PRICING.md`: calculation rules, exclusions and future integration boundaries.
@@ -91,14 +94,14 @@ For browser testing, run `npm run build`, then `npx playwright install chromium`
 
 ## Important boundaries
 
-V0.06 does not collect personal data, authenticate users, create tenants, publish customer websites, collect payments or represent a legally ready commercial platform. No Supabase project, Stripe account or Resend credentials are needed today. The planning prices and roadmap are informational only. The configurator calculates estimates in the browser; it creates no order, quotation request or checkout. No indexing is permitted; **noindex and robots.txt are not access control**.
+V0.07 does not collect personal data, authenticate users, create tenants, publish customer websites, collect payments or represent a legally ready commercial platform. No Supabase project, Stripe account or Resend credentials are needed today. The planning prices and roadmap are informational only. The configurator calculates estimates in the browser; it creates no order, quotation request or checkout. No indexing is permitted; **noindex and robots.txt are not access control**.
 
 The code's marketing language should be read in the context of a development preview. We will not expose any real commercial onboarding until the complete release is validated.
 
 ## Next milestone
 
-V0.07 — Template gallery and demonstrations: build the eight-template gallery, filtering and dedicated concept previews. The public pages are private development previews, not a fully functional sales funnel.
+V0.08 — Contact, leads and quotation system: connect the public discovery and estimate journey to a real enquiry workflow. The public pages are private development previews, not a fully functional sales funnel.
 
-## Upgrading from V0.05
+## Upgrading from V0.06
 
 Keep the existing Git repository and protected Vercel project. Extract the full replacement source into the existing project directory, keeping the existing `.git` and private `.env.local` (if present). Commit the updated source and lockfile, then run `npm ci` and `npm run check`. No database migrations or new required environment variables. Optional `SITE_ORIGIN` sets absolute metadata URLs; leave it unset while the production hostname is undecided.

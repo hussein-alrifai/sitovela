@@ -20,7 +20,7 @@ describe("approved plan", () => {
     expect(templates).toHaveLength(8);
     expect(roadmap).toHaveLength(52);
     expect(roadmap[51].version).toBe("0.52");
-    expect(roadmap.filter(x => x.status === "included")).toHaveLength(6);
+    expect(roadmap.filter(x => x.status === "included")).toHaveLength(7);
     expect(brand.commercialLaunch).toBe(false);
   });
   it("formats euro prices", () => {

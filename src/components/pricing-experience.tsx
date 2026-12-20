@@ -3,6 +3,8 @@ import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { ArrowDown, ArrowRight, Check, Clipboard, Info, Layers, Minus, RotateCcw, Sparkles } from "lucide-react";
+import { templateDetails,templateHref,templatePlan } from "@/config/templates";
+import { Link } from "@/i18n/navigation";
 import { plans, type PlanId } from "@/config/catalog";
 import { calculateEstimate, defaultEstimate, extras, maxQuantity, readEstimate, writeEstimate, type EstimateConfig, type Extra } from "@/config/pricing";
 import { formatCurrency, formatNumber, formatStorageMb } from "@/i18n/format";
@@ -72,6 +74,7 @@ function PricingView({locale,config,change}:ViewProps){
        <label className="config-select-label"><span className="sr-only">{t("choosePlan")}</span><select data-testid="config-plan" value={config.plan} disabled={!interactive} onChange={e=>modify(c=>({...c,plan:e.target.value as PlanId}))}>{plans.map(plan=><option key={plan.id} value={plan.id}>{planLabels[plan.id]}</option>)}</select></label>
        <label className="config-select-label"><span className="sr-only">{t("billing")}</span><select data-testid="config-billing" value={config.billing} disabled={!interactive} onChange={e=>modify(c=>({...c,billing:e.target.value==="annual"?"annual":"monthly"}))}><option value="monthly">{t("monthly")}</option><option value="annual">{t("annual")}</option></select></label>
       </div>
+      {config.template&&<div className="pricing-template-context" data-testid="selected-template"><div><span className="muted">{t("selectedTemplate")}</span><strong>{templateDetails[config.template].name}</strong></div><Link href={templateHref(config.template)} className="public-text-link">{t("viewTemplate")} <ArrowRight size={15}/></Link>{plans.findIndex(p=>p.id===config.plan)<plans.findIndex(p=>p.id===templatePlan(config.template!))&&<p>{t("templatePlanWarning")}</p>}</div>}
       <fieldset className="creation-fieldset" disabled={!interactive}>
        <legend>{t("creationTitle")}</legend>
        <div className="creation-choices">{(["self","managed"] as const).map(mode=>{
@@ -93,7 +96,7 @@ function PricingView({locale,config,change}:ViewProps){
      </div>
      <aside className="estimate-aside" id="estimate-summary" aria-label={t("summary")}>
       <div className="estimate-card" data-testid="estimate">
-       <div className="estimate-heading"><h3>{t("summary")}</h3><span>{planLabels[config.plan]} · {t(config.billing)}</span></div>
+       <div className="estimate-heading"><h3>{t("summary")}</h3><span>{planLabels[config.plan]} · {t(config.billing)}{config.template&&` · ${templateDetails[config.template].name}`}</span></div>
        <div className="estimate-recurrence" aria-live="polite" aria-atomic="true">
         {estimate.annualCharge>0&&<div data-testid="estimate-annual"><span>{t("annualCharge")}</span><strong>{money(estimate.annualCharge)} <small>{t("perYear")}</small></strong></div>}
         <div data-testid="estimate-monthly"><span>{t("monthlyCharge")}</span><strong>{money(estimate.monthlyCharge)} <small>{t("perMonth")}</small></strong></div>

@@ -1,4 +1,5 @@
 import { plans, type PlanId } from "./catalog";
+import { isTemplateId, type TemplateId } from "./templates";
 
 /** Founder's specification 1.0, section Pricing and plan entitlements.
  * All prices are illustrative EUR integer cents; no billing or entitlement enforcement. */
@@ -22,7 +23,7 @@ export type ExtraId=typeof extras[number]["id"];
 export type Extra=typeof extras[number];
 export type Billing="monthly"|"annual";
 export type Creation="self"|"managed";
-export type EstimateConfig={plan:PlanId;billing:Billing;creation:Creation;quantities:Partial<Record<ExtraId,number>>};
+export type EstimateConfig={plan:PlanId;billing:Billing;creation:Creation;template?:TemplateId;quantities:Partial<Record<ExtraId,number>>};
 export const defaultEstimate:EstimateConfig={plan:"essential",billing:"monthly",creation:"self",quantities:{}};
 export function getPlan(id:PlanId){return plans.find(p=>p.id===id)!;}
 export function maxQuantity(extra:Extra,planId:PlanId){
@@ -44,20 +45,21 @@ export function normalizeEstimate(input:EstimateConfig):EstimateConfig {
  const creation=input.creation==="managed"?"managed":"self";
  const quantities:EstimateConfig["quantities"]={};
  for(const extra of extras){const n=boundedQuantity(input.quantities[extra.id],maxQuantity(extra,plan));if(n)quantities[extra.id]=n;}
- return {plan,billing,creation,quantities};
+ return {plan,billing,creation,...(isTemplateId(input.template)?{template:input.template}:{}),quantities};
 }
 export function readEstimate(params:Pick<URLSearchParams,"get">):EstimateConfig {
  const quantities:EstimateConfig["quantities"]={};
  for(const extra of extras)quantities[extra.id]=boundedQuantity(params.get("x-"+extra.id),extra.limit);
- return normalizeEstimate({plan:params.get("plan") as PlanId,billing:params.get("billing") as Billing,creation:params.get("creation") as Creation,quantities});
+ return normalizeEstimate({plan:params.get("plan") as PlanId,billing:params.get("billing") as Billing,creation:params.get("creation") as Creation,template:params.get("template") as TemplateId,quantities});
 }
 /** Keep unrelated search parameters; store only small, validated catalog IDs and counts. */
 export function writeEstimate(params:URLSearchParams,input:EstimateConfig):URLSearchParams{
  const config=normalizeEstimate(input),out=new URLSearchParams(params);
- for(const key of ["plan","billing","creation",...extras.map(x=>"x-"+x.id)])out.delete(key);
+ for(const key of ["plan","billing","creation","template",...extras.map(x=>"x-"+x.id)])out.delete(key);
  if(config.plan!==defaultEstimate.plan)out.set("plan",config.plan);
  if(config.billing!==defaultEstimate.billing)out.set("billing",config.billing);
  if(config.creation!==defaultEstimate.creation)out.set("creation",config.creation);
+ if(config.template)out.set("template",config.template);
  for(const extra of extras){const count=config.quantities[extra.id];if(count)out.set("x-"+extra.id,String(count));}
  return out;
 }

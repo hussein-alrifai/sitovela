@@ -1,5 +1,12 @@
 # Changelog
 
+## V0.07 — Template gallery and demonstrations · 2026-12-20
+
+- Added all eight approved template concepts, with a searchable, filterable bilingual gallery and dedicated interactive demo pages.
+- Added responsive desktop/tablet/mobile simulation, fictional appointment/class selections, menu and portfolio/project/property examples and sample shopping bag.
+- Reused local original concept imagery; selected template and recommended plan pass into the pricing configurator without changing subscription values.
+- Seven of 52 milestones are included; 62 localized content URLs remain noindex. No live bookings, orders, backend, or publishing. Next: V0.08 — Contact, leads and quotation system.
+
 ## V0.06 — Pricing and service configurator · 2026-12-19
 
 - Added /it/pricing and /en/pricing with monthly/annual base plan choices, complete plan comparison, self-service/managed paths, and all 14 approved priced or quotation-only extras.

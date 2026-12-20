@@ -54,3 +54,7 @@ State derives from the URL (`plan`, `billing`, `creation`, `x-<extra-id>` counts
 ## Future integrations
 
 No Supabase, Stripe, Resend, payment token, account, lead submission, actual quotation, digital invoice, discount campaign or publishing is included. In V0.08, an estimate may populate a quotation request only after the user deliberately submits it. Before real billing in V0.27, revalidate all quantities, price IDs, tax and scoped quote conditions server-side. The client estimate is neither a contract nor an entitlement or billing authorization. Keep private preview/noindex and obtain brand/accounting/legal clearance before selling.
+
+## V0.07 template hand-off
+
+A demonstration can open Pricing with `template={validated-id}&plan={recommended-plan}#configure`. The selection appears in the configuration and summary; the ID survives other estimate changes, language switching and share links. The user can choose another plan; choosing a lower tier shows a non-blocking recommendation warning. Reset clears the template. The template ID never changes price calculations or creates an entitlement.

@@ -1,19 +1,14 @@
-# V0.06 verification — 20 December 2026
-
-Fresh installation and production regression verification of the finalized 19 December implementation.
+# V0.07 verification — 20 December 2026
 
 | Check | Result |
 |---|---|
-| Clean ZIP extraction and npm ci | Passed |
 | ESLint and TypeScript | Passed |
-| Unit suite | 31/31 passed |
+| Unit suite | 36/36 passed |
 | Optimized production build | Passed |
-| Chromium browser regression suite | 29/29 passed |
-| All localized content URLs | 44/44 checked, noindex retained |
+| Chromium browser regression suite | 35/35 passed |
+| All localized content URLs | 62/62 checked, noindex retained |
 | Production dependency audit | No known vulnerabilities at the time checked |
 
-Pricing-specific coverage includes all approved amount and cadence values, integer-cent totals, limits, URL validation, mixed cadence, managed setup, locale switching, copy link scoping, mobile/keyboard and no-JavaScript fallback. The full public route suite checks all 44 localized content URLs and noindex.
+Gallery tests cover filter/search and language switching, all eight previews and pricing links, example selections, time and bag behavior, responsive device settings, reset, invalid template IDs, no-JavaScript gallery navigation, and narrow-screen overflow. The desktop gallery and all eight desktop heroes were visually inspected, along with a mobile shopping demonstration and Italian mobile gallery.
 
-The website remains a protected development preview. No commercial launch, backend or external payment/invoicing services are configured. No full WCAG audit, cross-browser certification or independent security audit has been performed.
-
-The final ZIP contains the independently tested source with this updated verification note.
+The site remains a protected development preview. No commercial launch, real booking/payment or customer site generation is present. No full WCAG audit, cross-browser certification or independent security audit has been performed.
