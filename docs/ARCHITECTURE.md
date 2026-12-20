@@ -1,4 +1,4 @@
-# V0.05 Architecture decisions
+# V0.06 Architecture decisions
 
 ## Approved specification
 
@@ -8,7 +8,7 @@ The founder's specification (version 1.0, 11 December 2026) defines hybrid creat
 
 The App Router uses a locale-specific root layout. The root proxy redirects to the remembered language or Italian; known unlocalized content routes use the same policy. Explicit localized routes are authoritative. Unsupported routes return real localized 404s or a bilingual global fallback. next-intl loads typed translation dictionaries by locale; ICU contracts and key parity are tested. Licensed, self-hosted Manrope and Inter variable fonts are bundled through Fontsource, with system font fallbacks.
 
-The project overview is a **read-only planning catalog**, not an entitlement engine. Money is represented in integer cents. The 52 roadmap milestones are kept in a central typed data module; the first five milestones are marked included, all later milestones planned.
+The project overview is a **read-only planning catalog**, not an entitlement engine. Money is represented in integer cents. The 52 roadmap milestones are kept in a central typed data module; the first six milestones are marked included, all later milestones planned.
 
 Public and private customer apps will eventually be separate route groups with authorization. No customer-facing workspace or privileged admin endpoint is exposed yet. Future Supabase tenant IDs, database policies, domain routing, cache isolation, Stripe Billing and Connect, file access, and publication states must be designed independently of this planning display. Client-side catalog information is not proof of a subscription.
 
@@ -30,9 +30,13 @@ V0.04 adds fixed static localized routes and generated service and solution deta
 
 V0.05 introduces centralized allowed locale paths, locale-aware metadata, the language switch with query/hash preservation, a 365-day functional preference cookie, and locale-aware formatting. Server-rendered translations use full typed dictionaries; Client Component providers receive only the namespaces needed by their UI. See [LOCALIZATION.md](LOCALIZATION.md).
 
+## Pricing estimate architecture
+
+V0.06 adds a dedicated bilingual pricing route. The pure planning catalog and validated calculation functions live in src/config/pricing.ts and use integer cents. Browser configuration is encoded as supported query parameters, not a stored customer record. The selected plan, creation path and extras are deliberately not entitlements; prices, tax, scope and permissions must be validated server-side in commercial billing and quotation milestones. See [PRICING.md](PRICING.md).
+
 ## Future implementation order
 
-- V0.06–0.08: pricing/configurator, templates and leads.
+- V0.07–0.08: templates and leads.
 - V0.09–0.19: authentication, tenant model, permissions and actual builder engine.
 - V0.20–0.26: templates, onboarding and domains.
 - V0.27–0.46: commercial billing, business modules, notifications, legal and data tools.

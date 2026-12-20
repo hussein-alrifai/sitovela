@@ -64,7 +64,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
         <div className="landing-heading"><h2>{t("modelTitle")}</h2><p>{t("modelIntro")}</p></div>
         <div id="model" className="path-grid">
           <Card className="path-card"><LayoutTemplate size={32} aria-hidden="true"/><h3>{t("selfTitle")}</h3><p>{t("selfDescription")}</p><a href="#templates">{l("paths.self")} <ArrowRight size={17} aria-hidden="true"/></a></Card>
-          <Card className="path-card path-managed"><WandSparkles size={32} aria-hidden="true"/><h3>{t("managedTitle")}</h3><p>{t("managedDescription")}</p><a href="#pricing">{l("paths.managed")} <ArrowRight size={17} aria-hidden="true"/></a></Card>
+          <Card className="path-card path-managed"><WandSparkles size={32} aria-hidden="true"/><h3>{t("managedTitle")}</h3><p>{t("managedDescription")}</p><Link href="/pricing?creation=managed#configure">{l("paths.managed")} <ArrowRight size={17} aria-hidden="true"/></Link></Card>
         </div>
         <ol className="workflow">{workflowIds.map((id,i)=><li key={id}><span className="workflow-number">{i+1}</span><div><h3>{l(`workflow.${id}.title`)}</h3><p>{l(`workflow.${id}.description`)}</p></div></li>)}</ol>
         <div className="care-strip"><ShieldCheck size={27} aria-hidden="true"/><div><h3>{t("careTitle")}</h3><p>{t("careDescription")}</p><Link className="public-text-link more-link" href="/services/care">{pub("actions.service",{name:pub("services.care.name")})} <ArrowRight size={16} aria-hidden="true"/></Link></div></div>
@@ -83,7 +83,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
           <p className="annual-price">{formatEuro(plan.annualCents,locale)} {p("annual")}</p>
           <ul>{[p("pages",{count:plan.pages}),p("languages",{count:plan.siteLanguages}),p("team",{count:plan.teamMembers}), ...(plan.booking?[l("pricing.booking")]:[]),...(plan.commerce?[l("pricing.commerce",{count:plan.productLimit})]:[])].map(feature=><li key={feature}><Check size={16} aria-hidden="true"/>{feature}</li>)}</ul>
           <p className="managed-price">{formatEuro(plan.managedSetupCents,locale)} · {p("setup")}<br/>{p("self")}</p>
-          <Link className={buttonClass(i===1?"primary":"secondary")} href="/project">{l("pricing.details")} <ArrowRight size={16} aria-hidden="true"/></Link>
+          <Link className={buttonClass(i===1?"primary":"secondary")} href={`/pricing?plan=${plan.id}#configure`}>{l("pricing.details")} <ArrowRight size={16} aria-hidden="true"/></Link>
         </Card>)}</div>
         <p className="price-note">{p("pricingNote")}</p>
       </section>

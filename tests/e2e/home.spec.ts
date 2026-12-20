@@ -12,7 +12,7 @@ test("homepage anchors, concept preview, and approved prices", async({page})=>{
   await expect(page.getByTestId("home-plan-business")).toContainText("€69");
   await expect(page.getByTestId("home-plan-business")).toContainText("100 products");
   await page.getByTestId("home-plan-business").getByRole("link").click();
-  await expect(page).toHaveURL(/\/en\/project$/);
+  await expect(page).toHaveURL(/\/en\/pricing\?plan=business#configure$/);
 });
 test("homepage interactive demo edits, device mode and reset are local",async({page})=>{
   await page.goto("/en");

@@ -52,9 +52,9 @@
     "status": "In development",
     "current": "Current release",
     "next": "Next release",
-    "nextTitle": "V0.06 — Pricing and service configurator",
-    "foundation": "V0.05 — Italian and English localization",
-    "completed": "Persistent language preference, route-aware switching, bilingual metadata, shared locale formatting and translation validation.",
+    "nextTitle": "V0.07 — Template gallery and demonstrations",
+    "foundation": "V0.06 — Pricing and service configurator",
+    "completed": "Dedicated pricing, complete plan comparison, hybrid setup, optional services and shareable cost estimates.",
     "pricingTitle": "Planned subscriptions",
     "pricingNote": "Planning prices only, not available for purchase. Applicable taxes, domains and external services excluded. Final conditions will be validated before launch.",
     "monthly": "per month",
@@ -74,7 +74,8 @@
     "return": "Back to home",
     "gates": "Before launch: brand clearance, Partita IVA and invoicing, contracts, tenant isolation, payments, publication, backups and pilot tests.",
     "releaseDate": "Release date: {date}",
-    "storage": "{amount} media storage"
+    "storage": "{amount} media storage",
+    "configurator": "Explore pricing and configure an estimate"
   },
   "divisions": {
     "websites": "Websites",
@@ -785,6 +786,162 @@
       },
       "founderTitle": "Founder-led development",
       "founderDescription": "Founded and developed by {name}. This is a private development milestone, not a statement that the commercial service is already operational."
+    }
+  },
+  "pricing": {
+    "title": "Pricing",
+    "headline": "The right website. The right plan.",
+    "description": "Compare the planned subscriptions, choose how your site will be built and estimate the cost of the services you need.",
+    "preview": "Development preview · prices are estimates, not an offer.",
+    "compare": "Compare all features",
+    "configure": "Configure your estimate",
+    "choosePlan": "Choose your subscription",
+    "billing": "Billing frequency",
+    "monthly": "Monthly",
+    "annual": "Annual",
+    "annualNote": "Pay for 10 months and get 12 months of base subscription.",
+    "annualSave": "Save {amount} per year on the base plan",
+    "perMonth": "/ month",
+    "perYear": "/ year",
+    "once": "one-time",
+    "billedAnnual": "Billed annually",
+    "billedMonthly": "Billed monthly",
+    "managedFrom": "Managed setup: {amount}",
+    "selfFree": "Self-service setup: {amount}",
+    "select": "Select {plan}",
+    "selected": "Selected",
+    "selectedPlan": "Selected plan: {plan}",
+    "compareTitle": "Every plan, side by side",
+    "compareDescription": "Compare the included features and resource limits. Additional services are separate.",
+    "compareScroll": "Scroll the comparison horizontally on smaller screens.",
+    "features": "Features",
+    "yes": "Included",
+    "no": "Not included",
+    "basic": "Basic",
+    "advanced": "Advanced",
+    "standard": "Standard",
+    "priority": "Priority",
+    "website": "Published website",
+    "pages": "Site pages",
+    "languages": "Published website languages",
+    "storage": "Media storage",
+    "team": "Team members",
+    "template": "Templates, visual editor, SSL",
+    "domain": "Domain connection, contact forms",
+    "maintenance": "Brand removal, maintenance",
+    "seo": "SEO and analytics",
+    "blog": "Blog and CRM",
+    "booking": "Booking, staff and reminders",
+    "commerce": "E-commerce, inventory and discounts",
+    "products": "Product limit",
+    "support": "Technical support",
+    "languageNote": "The SitoVela interface is always available in Italian and English. Website language limits apply to your own published site.",
+    "configTitle": "Make it yours",
+    "configDescription": "Choose your creation path, then add only the services you need.",
+    "creationTitle": "Website creation",
+    "self": "Self-service",
+    "selfDescription": "Create your draft and edit it yourself. No setup fee; subscription starts when your site is published.",
+    "managed": "Managed by SitoVela",
+    "managedDescription": "Separate setup fee before work begins, including the agreed brief and up to two scoped revisions. Recurring billing starts at publication.",
+    "extras": "Additional services",
+    "extrasDescription": "Starting prices for additional, separately scoped work. Choose quantities to include them in your estimate.",
+    "onceGroup": "One-time services",
+    "monthGroup": "Monthly additions",
+    "quoteGroup": "Custom work",
+    "starting": "From {amount}",
+    "quote": "By quotation",
+    "add": "Add {service}",
+    "remove": "Remove {service}",
+    "quantity": "{service} quantity",
+    "unavailable": "Not available with this plan",
+    "quantityHint": "Quantities of pages and language setup are manual work within plan limits, not increased publishing allowances. Larger requests require a separate quotation.",
+    "recurringHint": "Monthly additions are estimated at their monthly price even with annual base billing; no annual discount is assumed for extras.",
+    "summary": "Your estimate",
+    "base": "Base subscription",
+    "setup": "Setup fee",
+    "onceExtras": "One-time extras",
+    "monthlyExtras": "Monthly extras",
+    "oneTimeTotal": "Total one-time charges",
+    "monthlyCharge": "Recurring monthly charges",
+    "annualCharge": "Recurring annual base charge",
+    "firstYear": "Estimated first 12 months",
+    "laterYear": "Estimated next 12 months",
+    "yearHint": "Assumes 12 months of service after publication and no changes; includes setup and selected priced extras in the first year only.",
+    "quoteHint": "Custom work is selected but not priced. The total excludes this work until a quotation is agreed.",
+    "exclusions": "Applicable taxes, domain registration and renewal, payment processing, third-party subscriptions and unquoted work are excluded. No payment or order is created.",
+    "effectiveLimits": "Estimated resource allowance",
+    "reset": "Reset estimate",
+    "share": "Copy estimate link",
+    "copied": "Estimate link copied.",
+    "copyFailed": "Could not copy the link. Copy the address from your browser instead.",
+    "shareHint": "This link only contains your selected options and quantities. It does not contain customer details.",
+    "staticHint": "Enable JavaScript to change the estimate. The comparison remains available.",
+    "qaTitle": "Before you choose",
+    "qa1": "When would recurring charges start?",
+    "qa1a": "At publication. In the managed path, the agreed setup fee would be paid before work begins. This preview does not accept payment.",
+    "qa2": "Is a domain included?",
+    "qa2a": "Domain connection and SSL are included in the planned subscription. Registration and renewal of the domain itself are separate.",
+    "qa3": "Do these estimates include taxes?",
+    "qa3a": "No. The values reproduce the founder’s planning catalog. Applicable taxes and final commercial conditions must be confirmed before launch.",
+    "qa4": "Can I buy extra pages and languages?",
+    "qa4a": "The listed setup services are labour within your plan’s publishing limits. To exceed those limits, choose a larger plan or request an explicitly agreed entitlement extension when that option becomes available.",
+    "extra": {
+      "page": {
+        "name": "Extra page",
+        "description": "Manual page creation within your plan allowance."
+      },
+      "logo": {
+        "name": "Logo design",
+        "description": "A scoped logo design project."
+      },
+      "migration": {
+        "name": "Website migration",
+        "description": "Move agreed existing content."
+      },
+      "language": {
+        "name": "Language setup",
+        "description": "Additional language setup within your plan; translation quoted separately."
+      },
+      "google": {
+        "name": "Google Business setup",
+        "description": "Help configuring a business profile."
+      },
+      "photography": {
+        "name": "Photography session",
+        "description": "One scoped session; travel quoted separately."
+      },
+      "seo": {
+        "name": "Advanced SEO setup",
+        "description": "Scoped technical and on-page setup."
+      },
+      "redesign": {
+        "name": "Redesign",
+        "description": "A scoped design refresh."
+      },
+      "storage": {
+        "name": "Additional storage (5 GB)",
+        "description": "Add 5 GB of media storage per unit."
+      },
+      "team": {
+        "name": "Extra team member",
+        "description": "Add one team member per unit."
+      },
+      "email": {
+        "name": "Email configuration",
+        "description": "Configuration service; mailbox subscription excluded."
+      },
+      "editing": {
+        "name": "Assisted editing (30 min)",
+        "description": "30 minutes of manual editing per unit."
+      },
+      "content": {
+        "name": "Content management",
+        "description": "Monthly service with separately agreed scope."
+      },
+      "custom": {
+        "name": "Custom development",
+        "description": "Specify requirements in a future quotation; no price included."
+      }
     }
   }
 }

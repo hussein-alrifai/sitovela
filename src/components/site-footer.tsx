@@ -12,7 +12,7 @@ export async function SiteFooter(){
       </div>
       <nav aria-label={n("footerServices")} className="footer-column"><h2><Link href="/services">{n("services")}</Link></h2>{serviceIds.map(id=><Link key={id} href={serviceHref(id)}>{p(`services.${id}.name`)}</Link>)}</nav>
       <nav aria-label={n("footerSolutions")} className="footer-column"><h2><Link href="/solutions">{n("solutions")}</Link></h2>{solutionIds.map(id=><Link key={id} href={solutionHref(id)}>{p(`solutions.${id}.name`)}</Link>)}</nav>
-      <nav aria-label={n("footerExplore")} className="footer-column"><h2>{n("explore")}</h2><Link href="/how-it-works">{n("how")}</Link><Link href="/#templates">{n("templates")}</Link><Link href="/#demo">{n("demo")}</Link><Link href="/#pricing">{n("pricing")}</Link><Link href="/#faq">{n("faq")}</Link><Link href="/about">{n("about")}</Link><Link href="/project">{n("project")}</Link><Link href="/design">{n("design")}</Link></nav>
+      <nav aria-label={n("footerExplore")} className="footer-column"><h2>{n("explore")}</h2><Link href="/how-it-works">{n("how")}</Link><Link href="/#templates">{n("templates")}</Link><Link href="/#demo">{n("demo")}</Link><Link href="/pricing">{n("pricing")}</Link><Link href="/#faq">{n("faq")}</Link><Link href="/about">{n("about")}</Link><Link href="/project">{n("project")}</Link><Link href="/design">{n("design")}</Link></nav>
     </div>
     <div className="shell footer-bottom"><span>{t("footer")}</span><span>V{brand.version}</span></div>
   </footer>;

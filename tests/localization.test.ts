@@ -64,9 +64,9 @@ describe("preference and localized paths",()=>{
   expect(languageCookieValue("it",false)).not.toContain("Secure");
   const browserDoc={cookie:""};writeLanguagePreference("en",browserDoc,false);expect(browserDoc.cookie).toContain("sitovela-locale=en");
  });
- it("resolves exactly 21 implemented content paths and safe localized counterparts",()=>{
-  expect(publicPaths).toHaveLength(21);
-  expect(new Set(publicPaths).size).toBe(21);
+ it("resolves exactly 22 implemented content paths and safe localized counterparts",()=>{
+  expect(publicPaths).toHaveLength(22);
+  expect(new Set(publicPaths).size).toBe(22);
   for(const path of publicPaths){expect(isPublicPath(path)).toBe(true);expect(stripLocale(localizedPath("en",path))).toBe(path);expect(counterpartPath(localizedPath("it",path),"en")).toBe(localizedPath("en",path));}
   expect(isPublicPath("/api/health")).toBe(false);expect(isPublicPath("/services/no-such")).toBe(false);
   expect(()=>localizedPath("it","//external.example")).toThrow();

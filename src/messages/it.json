@@ -52,9 +52,9 @@
     "status": "In sviluppo",
     "current": "Release attuale",
     "next": "Prossima release",
-    "nextTitle": "V0.06 — Prezzi e configuratore dei servizi",
-    "foundation": "V0.05 — Localizzazione italiana e inglese",
-    "completed": "Preferenza linguistica persistente, cambio lingua con mantenimento del percorso, metadati bilingui, formattazione condivisa e verifica delle traduzioni.",
+    "nextTitle": "V0.07 — Galleria dei modelli e dimostrazioni",
+    "foundation": "V0.06 — Prezzi e configuratore dei servizi",
+    "completed": "Prezzi dedicati, confronto completo dei piani, configurazione ibrida, servizi opzionali e stime condivisibili.",
     "pricingTitle": "Piani previsti",
     "pricingNote": "Prezzi di progetto, non acquistabili. Imposte applicabili, domini e servizi esterni esclusi. Le condizioni finali saranno validate prima del lancio.",
     "monthly": "al mese",
@@ -74,7 +74,8 @@
     "return": "Torna alla home",
     "gates": "Prima del lancio: verifica del nome, Partita IVA e fatturazione, contratti, isolamento dei clienti, pagamenti, pubblicazione, backup e test pilota.",
     "releaseDate": "Data di rilascio: {date}",
-    "storage": "{amount} spazio media"
+    "storage": "{amount} spazio media",
+    "configurator": "Esplora prezzi e configura una stima"
   },
   "divisions": {
     "websites": "Siti web",
@@ -785,6 +786,162 @@
       },
       "founderTitle": "Sviluppo guidato dal fondatore",
       "founderDescription": "Fondato e sviluppato da {name}. Questa è una tappa privata di sviluppo, non una dichiarazione che il servizio commerciale sia già operativo."
+    }
+  },
+  "pricing": {
+    "title": "Prezzi",
+    "headline": "Il sito giusto. Il piano giusto.",
+    "description": "Confronta gli abbonamenti previsti, scegli come realizzare il sito e stima il costo dei servizi di cui hai bisogno.",
+    "preview": "Anteprima di sviluppo · prezzi indicativi, non un’offerta.",
+    "compare": "Confronta tutte le funzionalità",
+    "configure": "Configura la tua stima",
+    "choosePlan": "Scegli il tuo abbonamento",
+    "billing": "Frequenza di pagamento",
+    "monthly": "Mensile",
+    "annual": "Annuale",
+    "annualNote": "Paga 10 mesi per 12 mesi di abbonamento base.",
+    "annualSave": "Risparmia {amount} all’anno sul piano base",
+    "perMonth": "/ mese",
+    "perYear": "/ anno",
+    "once": "una tantum",
+    "billedAnnual": "Addebito annuale",
+    "billedMonthly": "Addebito mensile",
+    "managedFrom": "Configurazione assistita: {amount}",
+    "selfFree": "Configurazione autonoma: {amount}",
+    "select": "Seleziona {plan}",
+    "selected": "Selezionato",
+    "selectedPlan": "Piano selezionato: {plan}",
+    "compareTitle": "Tutti i piani a confronto",
+    "compareDescription": "Confronta funzionalità incluse e limiti delle risorse. I servizi aggiuntivi sono separati.",
+    "compareScroll": "Scorri orizzontalmente la tabella sugli schermi più piccoli.",
+    "features": "Funzionalità",
+    "yes": "Incluso",
+    "no": "Non incluso",
+    "basic": "Base",
+    "advanced": "Avanzato",
+    "standard": "Standard",
+    "priority": "Prioritaria",
+    "website": "Sito pubblicato",
+    "pages": "Pagine del sito",
+    "languages": "Lingue del sito pubblicato",
+    "storage": "Spazio media",
+    "team": "Membri del team",
+    "template": "Modelli, editor visuale, SSL",
+    "domain": "Collegamento dominio, moduli contatto",
+    "maintenance": "Rimozione marchio, manutenzione",
+    "seo": "SEO e analytics",
+    "blog": "Blog e CRM",
+    "booking": "Prenotazioni, personale e promemoria",
+    "commerce": "E-commerce, inventario e sconti",
+    "products": "Limite prodotti",
+    "support": "Assistenza tecnica",
+    "languageNote": "L’interfaccia SitoVela è sempre disponibile in italiano e inglese. I limiti linguistici si applicano al tuo sito pubblicato.",
+    "configTitle": "Personalizza il tuo progetto",
+    "configDescription": "Scegli come realizzare il sito e aggiungi solo i servizi necessari.",
+    "creationTitle": "Creazione del sito",
+    "self": "Autonoma",
+    "selfDescription": "Crea e modifica la tua bozza in autonomia. Nessun costo di configurazione; l’abbonamento inizia alla pubblicazione.",
+    "managed": "Assistita da SitoVela",
+    "managedDescription": "Costo di configurazione separato prima dell’inizio del lavoro, con brief concordato e fino a due revisioni definite. L’abbonamento inizia alla pubblicazione.",
+    "extras": "Servizi aggiuntivi",
+    "extrasDescription": "Prezzi a partire da per lavori aggiuntivi con perimetro separato. Scegli le quantità da includere nella stima.",
+    "onceGroup": "Servizi una tantum",
+    "monthGroup": "Servizi aggiuntivi mensili",
+    "quoteGroup": "Lavori su misura",
+    "starting": "Da {amount}",
+    "quote": "Su preventivo",
+    "add": "Aggiungi {service}",
+    "remove": "Rimuovi {service}",
+    "quantity": "Quantità: {service}",
+    "unavailable": "Non disponibile con questo piano",
+    "quantityHint": "Le quantità di pagine e configurazioni linguistiche indicano lavoro manuale entro i limiti del piano, non aumenti dei limiti di pubblicazione. Richieste maggiori richiedono un preventivo separato.",
+    "recurringHint": "I servizi mensili aggiuntivi sono stimati al prezzo mensile anche con abbonamento base annuale; non si presume uno sconto annuale sugli extra.",
+    "summary": "La tua stima",
+    "base": "Abbonamento base",
+    "setup": "Configurazione",
+    "onceExtras": "Extra una tantum",
+    "monthlyExtras": "Extra mensili",
+    "oneTimeTotal": "Totale una tantum",
+    "monthlyCharge": "Costi ricorrenti mensili",
+    "annualCharge": "Costo ricorrente annuale base",
+    "firstYear": "Stima dei primi 12 mesi",
+    "laterYear": "Stima dei successivi 12 mesi",
+    "yearHint": "Presuppone 12 mesi di servizio dopo la pubblicazione, senza modifiche; include configurazione ed extra con prezzo solo nel primo anno.",
+    "quoteHint": "Il lavoro su misura è selezionato ma non valorizzato. Il totale lo esclude finché il preventivo non è concordato.",
+    "exclusions": "Imposte applicabili, registrazione e rinnovo domini, elaborazione pagamenti, abbonamenti di terze parti e lavori non preventivati sono esclusi. Non viene creato alcun pagamento o ordine.",
+    "effectiveLimits": "Risorse stimate",
+    "reset": "Reimposta la stima",
+    "share": "Copia link alla stima",
+    "copied": "Link alla stima copiato.",
+    "copyFailed": "Impossibile copiare il link. Copia l’indirizzo dal browser.",
+    "shareHint": "Il link contiene solo opzioni e quantità selezionate. Non contiene dati del cliente.",
+    "staticHint": "Attiva JavaScript per modificare la stima. Il confronto rimane disponibile.",
+    "qaTitle": "Prima di scegliere",
+    "qa1": "Quando inizierebbero i costi ricorrenti?",
+    "qa1a": "Alla pubblicazione. Nel percorso assistito, il costo concordato di configurazione sarebbe pagato prima dell’inizio del lavoro. Questa anteprima non accetta pagamenti.",
+    "qa2": "Il dominio è incluso?",
+    "qa2a": "Collegamento dominio e SSL sono inclusi nell’abbonamento previsto. Registrazione e rinnovo del dominio sono separati.",
+    "qa3": "Le stime includono le imposte?",
+    "qa3a": "No. I valori riproducono il catalogo di progetto del fondatore. Imposte applicabili e condizioni commerciali finali dovranno essere confermate prima del lancio.",
+    "qa4": "Posso acquistare pagine e lingue aggiuntive?",
+    "qa4a": "I servizi di configurazione indicati sono lavoro entro i limiti di pubblicazione del piano. Per superarli, scegli un piano superiore o richiedi un’estensione concordata dei limiti quando disponibile.",
+    "extra": {
+      "page": {
+        "name": "Pagina aggiuntiva",
+        "description": "Creazione manuale di una pagina entro i limiti del piano."
+      },
+      "logo": {
+        "name": "Design del logo",
+        "description": "Progetto di design del logo con perimetro definito."
+      },
+      "migration": {
+        "name": "Migrazione del sito",
+        "description": "Trasferimento dei contenuti concordati."
+      },
+      "language": {
+        "name": "Configurazione lingua",
+        "description": "Configurazione di una lingua aggiuntiva entro il piano; traduzioni su preventivo separato."
+      },
+      "google": {
+        "name": "Configurazione Google Business",
+        "description": "Supporto alla configurazione del profilo attività."
+      },
+      "photography": {
+        "name": "Sessione fotografica",
+        "description": "Una sessione definita; trasferta su preventivo separato."
+      },
+      "seo": {
+        "name": "Configurazione SEO avanzata",
+        "description": "Configurazione tecnica e on-page con perimetro definito."
+      },
+      "redesign": {
+        "name": "Restyling",
+        "description": "Aggiornamento grafico con perimetro definito."
+      },
+      "storage": {
+        "name": "Spazio aggiuntivo (5 GB)",
+        "description": "Aggiunge 5 GB di spazio media per unità."
+      },
+      "team": {
+        "name": "Membro del team aggiuntivo",
+        "description": "Aggiunge un membro del team per unità."
+      },
+      "email": {
+        "name": "Configurazione email",
+        "description": "Servizio di configurazione; abbonamento casella escluso."
+      },
+      "editing": {
+        "name": "Modifica assistita (30 min)",
+        "description": "30 minuti di modifica manuale per unità."
+      },
+      "content": {
+        "name": "Gestione contenuti",
+        "description": "Servizio mensile con perimetro concordato separatamente."
+      },
+      "custom": {
+        "name": "Sviluppo personalizzato",
+        "description": "Definisci i requisiti in un futuro preventivo; nessun prezzo incluso."
+      }
     }
   }
 }

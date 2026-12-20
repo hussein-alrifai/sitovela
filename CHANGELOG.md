@@ -1,5 +1,13 @@
 # Changelog
 
+## V0.06 — Pricing and service configurator · 2026-12-19
+
+- Added /it/pricing and /en/pricing with monthly/annual base plan choices, complete plan comparison, self-service/managed paths, and all 14 approved priced or quotation-only extras.
+- Single integer-cent estimate engine separates annual, monthly and one-time amounts; calculates first/subsequent 12 months and estimated resource allowances. Manual page/language work is capped within publishing limits.
+- Added URL-backed normalized selections, language-preserving estimates, reset and configuration-only copy links. No customer information or purchase submitted.
+- Connected existing public pricing actions and plan/industry details; retained home pricing overview and previous milestones. All 44 localized URLs remain noindex.
+- Six of 52 milestones are included. Next: V0.07 — Template gallery and demonstrations.
+
 ## V0.05 — Italian and English localization · 2026-12-19
 
 - Persist deliberate language choice in a functional locale cookie; root and known unlocalized routes use that preference, with Italian fallback. Explicit localized URLs stay authoritative.

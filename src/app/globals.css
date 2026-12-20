@@ -5,6 +5,7 @@
 @import "../styles/design.css";
 @import "../styles/home.css";
 @import "../styles/public.css";
+@import "../styles/pricing.css";
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 85px; }

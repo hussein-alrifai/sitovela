@@ -20,7 +20,7 @@ test("desktop disclosure menus support keyboard navigation, Escape, outside clic
  await expect(page.getByRole("heading",{level:1})).toContainText("Fai lavorare il tempo");
  await expect(page).toHaveTitle(/Prenotazioni/);
 });
-test("mobile menu, nested solution links, theme switch, and localized pricing anchor",async({page})=>{
+test("mobile menu, nested solution links, theme switch, and localized pricing route",async({page})=>{
  await page.setViewportSize({width:320,height:780});
  await page.goto("/it");
  const nav=page.getByRole("navigation",{name:"Navigazione principale"});
@@ -37,7 +37,7 @@ test("mobile menu, nested solution links, theme switch, and localized pricing an
  await page.getByRole("combobox",{name:"Aspetto"}).selectOption("light");await expect(page.locator("html")).toHaveAttribute("data-theme","light");
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
  await page.getByRole("main").getByRole("link",{name:"Confronta i prezzi previsti",exact:true}).first().click();
- await expect(page).toHaveURL(/\/it#pricing$/);await expect(page.getByTestId("home-plan-business")).toContainText("69");
+ await expect(page).toHaveURL(/\/it\/pricing\?plan=business#configure$/);await expect(page.getByTestId("pricing-plan-business")).toContainText("69");
 });
 test("every new route is served in both locales with preview indexing controls",async({request})=>{
  const paths=["/services","/solutions","/how-it-works","/about",...serviceIds.map(id=>"/services/"+id),...solutionIds.map(id=>"/solutions/"+id)];

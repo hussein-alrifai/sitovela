@@ -1,8 +1,8 @@
 {
   "name": "sitovela",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "private": true,
-  "description": "SitoVela V0.05 — Italian and English localization",
+  "description": "SitoVela V0.06 \u2014 Pricing and service configurator",
   "engines": {
     "node": "24.x"
   },

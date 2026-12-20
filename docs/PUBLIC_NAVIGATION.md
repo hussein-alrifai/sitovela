@@ -27,6 +27,7 @@ Replace {locale} with it or en.
 | /{locale}/solutions/fitness | Pulse template |
 | /{locale}/how-it-works | Hybrid creation paths and seven-step planned customer journey |
 | /{locale}/about | Mission, principles, founder and project status |
+| /{locale}/pricing | V0.06 pricing comparison, plan selection and estimate |
 | /{locale}/project | Approved planning prices and development roadmap |
 | /{locale}/design | Internal interactive design system |
 | /{locale}/#templates | Existing visual template concepts |
@@ -34,7 +35,7 @@ Replace {locale} with it or en.
 | /{locale}/#pricing | Existing read-only pricing overview |
 | /{locale}/#faq | Existing frequently asked questions |
 
-There are 18 new content pages per language (36 localized URLs). The 3 existing content routes per language remain (42 localized URLs in total). The minimal health API and robots route remain unlocalized. Invalid slugs and locales return 404.
+There are 18 new content pages per language (36 localized URLs). The 3 existing content routes per language remain (44 localized URLs in total after V0.06 pricing). The minimal health API and robots route remain unlocalized. Invalid slugs and locales return 404.
 
 ## Navigation
 
@@ -50,7 +51,7 @@ The logo returns home. Desktop services and solutions use disclosure buttons wit
 
 ## Deliberate boundaries
 
-The plan's dedicated pricing/configurator (V0.06), full template gallery and demos (V0.07), contact/lead/demo request/quotation (V0.08), registration/login/password recovery (V0.09), journal/blog (V0.38), help centre (V0.43), legal workflow (V0.45), operational status/monitoring (V0.44 and later), and verified portfolio/testimonials (after genuine pilots) are not implemented here. No dead links to nonexistent routes, pretend storefront, enrollment flow or placeholder purchase actions are added. Public nav exposes working pages or real existing homepage anchors. No new environment variables, secrets, database migration or external integrations are needed.
+The plan has a dedicated pricing/configurator from V0.06; see [PRICING.md](PRICING.md). The full template gallery and demos (V0.07), contact/lead/demo request/quotation (V0.08), registration/login/password recovery (V0.09), journal/blog (V0.38), help centre (V0.43), legal workflow (V0.45), operational status/monitoring (V0.44 and later), and verified portfolio/testimonials (after genuine pilots) are not implemented here. No dead links to nonexistent routes, pretend storefront, enrollment flow or placeholder purchase actions are added. Public nav exposes working pages or real existing homepage anchors. No new environment variables, secrets, database migration or external integrations are needed.
 
 ## Source
 

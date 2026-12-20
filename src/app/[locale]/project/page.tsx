@@ -35,6 +35,7 @@ export default async function ProjectPage({params}: {params: Promise<{locale: st
       <section className="project-section">
         <h2>{t("pricingTitle")}</h2>
         <p className="section-lead">{t("pricingNote")}</p>
+        <Link className={buttonClass("secondary")} href="/pricing">{t("configurator")}</Link>
         <div className="plan-grid">
           {plans.map(plan => <Card className="plan-card" key={plan.id} data-testid={`plan-${plan.id}`}>
             <h3>{plan.id}</h3>
