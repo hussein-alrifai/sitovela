@@ -1,0 +1,10 @@
+"use client";
+import {useState,useRef} from "react";
+type Slot={id:string;start_at:string;end_at:string;service:string;staff:string};
+export function PublicBookingForm({site,slots,it}:{site:string;slots:Slot[];it:boolean}){
+ const [status,setStatus]=useState(""),[busy,setBusy]=useState(false),req=useRef<{key:string;id:string}|null>(null);
+ async function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();if(busy)return;setBusy(true);try{const f=new FormData(e.currentTarget),v={site,slot:String(f.get("slot")),name:String(f.get("name")),email:String(f.get("email")),ack:f.get("ack")==="on"},key=JSON.stringify(v);if(req.current?.key!==key)req.current={key,id:crypto.randomUUID()};
+ const r=await fetch("/api/public-booking",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...v,request:req.current.id})}),b=await r.json();setStatus(b.status==="requested"?"requested":"error");if(b.status==="requested")req.current=null
+ }catch{setStatus("error")}finally{setBusy(false)}}
+ return <form className="ops-form" onSubmit={submit}><fieldset disabled={busy||status==="requested"||slots.length===0}><label className="auth-field">{it?"Disponibilità":"Availability"}<select name="slot" required>{slots.map(x=><option key={x.id} value={x.id}>{x.service} · {x.staff} · {new Date(x.start_at).toLocaleString(it?"it":"en",{timeZone:"Europe/Rome"})}</option>)}</select></label><label className="auth-field">{it?"Nome fittizio":"Fictional name"}<input name="name" required maxLength={120}/></label><label className="auth-field">{it?"Email di prova":"Test email"}<input name="email" type="email" required maxLength={254}/></label><label><input type="checkbox" name="ack" required/> {it?"È solo un test; ho letto l'informativa.":"This is only a test; I have read the notice."}</label><button className="button button-primary">{it?"Invia richiesta":"Request appointment"}</button></fieldset><p role="status">{status==="requested"?(it?"Richiesta inviata per revisione. Nessuna prenotazione confermata.":"Request sent for review. No appointment confirmed."):status==="error"?(it?"Richiesta non disponibile.":"Request unavailable."):""}</p></form>
+}

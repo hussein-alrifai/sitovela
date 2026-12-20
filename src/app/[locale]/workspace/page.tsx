@@ -5,6 +5,7 @@ import {isLocale} from "@/i18n/routing";
 import {getAccountProfile} from "@/server/account-session";
 import {getWorkspaceSnapshot} from "@/server/workspace-session";
 import {getAuthSettings} from "@/server/auth-settings";
+import {operationsEnabled} from "@/server/operations-settings";
 import {builderOptions} from "@/server/builder-settings";
 import {CustomerWorkspace} from "@/components/customer-workspace";
 import {Link} from "@/i18n/navigation";
@@ -16,5 +17,5 @@ export default async function WorkspacePage({params}:{params:Promise<{locale:str
  if(!builderOptions(getAuthSettings()).enabled)notFound();
  const profile=await getAccountProfile();if(!profile)redirect("/"+locale+"/login?reason=account");
  const snapshot=await getWorkspaceSnapshot(),t=await getTranslations("builder"),messages=await getMessages({locale});
- return <main id="main-content" className="customer-area"><header className="admin-stage"><div className="shell admin-stage-inner"><div><h1>{t("workspaceTitle")}</h1><p>{t("workspaceSubtitle")}</p></div><Link className="button admin-back" href="/account">{t("account")}</Link></div></header><section className="shell customer-shell"><NextIntlClientProvider locale={locale} messages={{builder:messages.builder}}><CustomerWorkspace snapshot={snapshot} locale={locale}/></NextIntlClientProvider></section></main>;
+ return <main id="main-content" className="customer-area"><header className="admin-stage"><div className="shell admin-stage-inner"><div><h1>{t("workspaceTitle")}</h1><p>{t("workspaceSubtitle")}</p></div><Link className="button admin-back" href="/account">{t("account")}</Link></div></header><section className="shell customer-shell"><NextIntlClientProvider locale={locale} messages={{builder:messages.builder}}><CustomerWorkspace snapshot={snapshot} locale={locale} operations={operationsEnabled(getAuthSettings())}/></NextIntlClientProvider></section></main>;
 }

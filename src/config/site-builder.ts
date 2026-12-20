@@ -1,7 +1,7 @@
 import {z} from "zod";
 import {plans} from "./catalog";
 import {planIds} from "./workspaces";
-export const builderTemplates=["studio","tavola","frame","forma","atelier","terra"] as const;
+export const builderTemplates=["studio","tavola","frame","forma","atelier","terra","forge","pulse"] as const;
 export type BuilderTemplate=typeof builderTemplates[number];
 export const siteLocales=["it","en","fr","de","es"] as const;
 export type SiteLocale=typeof siteLocales[number];
@@ -64,7 +64,9 @@ export const templatePresets:Record<BuilderTemplate,{accent:string;palette:SiteB
  frame:{accent:"#32363d",palette:"light",font:"sans",radius:"sharp",kinds:["hero","gallery","services","text","contact"],layout:"stack"},
  forma:{accent:"#446455",palette:"light",font:"serif",radius:"soft",kinds:["hero","services","text","team","faq","contact"],layout:"split"},
  atelier:{accent:"#96684c",palette:"warm",font:"serif",radius:"sharp",kinds:["hero","products","gallery","services","contact"],layout:"split"},
- terra:{accent:"#386c67",palette:"warm",font:"serif",radius:"round",kinds:["hero","gallery","services","map","hours","contact"],layout:"stack"}
+ terra:{accent:"#386c67",palette:"warm",font:"serif",radius:"round",kinds:["hero","gallery","services","map","hours","contact"],layout:"stack"},
+ forge:{accent:"#c97c35",palette:"dark",font:"sans",radius:"sharp",kinds:["hero","services","gallery","team","faq","contact"],layout:"split"},
+ pulse:{accent:"#b9e445",palette:"dark",font:"sans",radius:"round",kinds:["hero","services","prices","team","booking","contact"],layout:"stack"}
 };
 const headings:Record<SiteLocale,Record<BlockKind,string>>={
  it:{hero:"Benvenuti",gallery:"Galleria",services:"Servizi",prices:"Prezzi",testimonials:"Testimonianze",team:"Il team",faq:"Domande frequenti",map:"Dove siamo",hours:"Orari",contact:"Contatti",products:"Collezione",booking:"Richiedi disponibilità",menu:"Menu",cta:"Scopri di più",text:"Chi siamo"},

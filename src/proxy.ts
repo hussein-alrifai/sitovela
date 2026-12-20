@@ -3,6 +3,9 @@ import { languageCookie,preferredLocale } from "./i18n/preference";
 import { isPublicPath,localizedPath,localeFromPath,stripLocale } from "./i18n/paths";
 import {getAuthSettings} from "./server/auth-settings";
 import {browserSessionClient,type AuthCookie} from "./server/auth-clients";
+import {publicSiteClient} from "./server/builder-clients";
+import {hostnameSchema} from "./config/operations";
+import {uid,siteLocales,slugSchema} from "./config/site-builder";
 import {authCookiePrefix} from "./config/auth";
 
 async function accountResponse(request:NextRequest){
@@ -29,8 +32,30 @@ async function accountResponse(request:NextRequest){
 }
 export async function proxy(request: NextRequest) {
   const path=request.nextUrl.pathname;
+  // Host routing stays off until the operator verifies DNS, Vercel attachment and HTTPS.
+  const settings=getAuthSettings();
+  if(process.env.CUSTOM_DOMAIN_ROUTING==="live"&&settings.mode==="live"&&process.env.PUBLISH_MODE==="live"){
+    const host=(request.headers.get("host")??"").toLowerCase();
+    if(host!==new URL(settings.origin).host){
+      try{
+        if(!hostnameSchema.safeParse(host).success)return new NextResponse("Not found",{status:404,headers:{"Cache-Control":"no-store"}});
+        const r=await publicSiteClient(settings).rpc("sitovela_resolve_domain",{p_host:host});
+        const d=r.data as {site?:string;locale?:string}|null;
+        if(r.error||!d||!uid.safeParse(d.site).success||!["it","en"].includes(d.locale??""))return new NextResponse("Not found",{status:404,headers:{"Cache-Control":"no-store"}});
+        const parts=path.split("/").filter(Boolean);
+        let lang=d.locale!,slug="home";
+        if(parts.length===4&&parts[0]==="s"&&parts[1]===d.site){lang=parts[2];slug=parts[3]}
+        else if(parts.length===2){lang=parts[0];slug=parts[1]}
+        else if(parts.length!==0)return new NextResponse("Not found",{status:404,headers:{"Cache-Control":"no-store"}});
+        if(!(siteLocales as readonly string[]).includes(lang)||!slugSchema.safeParse(slug).success)return new NextResponse("Not found",{status:404,headers:{"Cache-Control":"no-store"}});
+        const url=request.nextUrl.clone();url.pathname="/s/"+d.site+"/"+lang+"/"+slug;
+        const response=path===url.pathname?NextResponse.next():NextResponse.rewrite(url);
+        response.headers.set("Cache-Control","private, no-store");response.headers.set("Referrer-Policy","no-referrer");return response;
+      }catch{return new NextResponse("Not found",{status:404,headers:{"Cache-Control":"no-store"}})}
+    }
+  }
   if(path.startsWith("/s/")){const response=NextResponse.next();response.headers.set("Cache-Control","private, no-store");response.headers.set("Referrer-Policy","no-referrer");return response;}
-  if(localeFromPath(path)&&(["/account","/admin","/workspace"].includes(stripLocale(path))||stripLocale(path).startsWith("/workspace/")))return accountResponse(request);
+  if(localeFromPath(path)&&(["/account","/admin","/workspace"].includes(stripLocale(path))||(stripLocale(path).startsWith("/workspace/")||stripLocale(path).startsWith("/admin/"))))return accountResponse(request);
   if(!isPublicPath(path)){
     // A nested path with an unsupported locale can bypass the global fallback
     // under locale-specific root layouts. Route it internally to the same neutral 404.

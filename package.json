@@ -1,8 +1,8 @@
 {
   "name": "sitovela",
-  "version": "0.0.22",
+  "version": "0.0.33",
   "private": true,
-  "description": "SitoVela V0.22 \u2014 Customer workspace, visual editor, media, publishing and six templates",
+  "description": "SitoVela V0.33 — Website builder and business operations preview",
   "engines": {
     "node": "24.x"
   },
@@ -17,7 +17,8 @@
     "check": "npm run lint && npm run typecheck && npm test && npm run build",
     "test:translations": "vitest run tests/localization.test.ts",
     "test:auth-live": "playwright test -c playwright.auth-live.config.ts",
-    "test:database": "node tests/database/tenant-isolation.mjs && node tests/database/access-control.mjs && node tests/database/super-admin.mjs && node tests/database/site-builder.mjs"
+    "test:database": "node tests/database/tenant-isolation.mjs && node tests/database/access-control.mjs && node tests/database/super-admin.mjs && node tests/database/site-builder.mjs && node tests/database/business-operations.mjs",
+    "test:operations-live": "playwright test -c playwright.operations.config.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.2",

@@ -1,9 +1,9 @@
-# SitoVela — V0.22 · Customer workspace and website editor
+# SitoVela — V0.33 · Website builder and business operations
 
 **Private development milestone · 20 December 2026**  
 Founder: Hussein AlRifai
 
-SitoVela is a hybrid managed/self-service website-as-a-service platform intended for Italian small businesses. This repository implements milestones V0.01–V0.22 of the approved Founder’s Business and Product Plan. It is a private development release with a working scoped website editor and snapshot-based preview publication, not a commercial launch.
+SitoVela is a hybrid managed/self-service website-as-a-service platform intended for Italian small businesses. This repository implements development milestones V0.01–V0.33 of the approved Founder’s Business and Product Plan. It is a private development release with a working scoped website editor and snapshot-based preview publication, not a commercial launch.
 
 ## Start here (Windows, macOS or Linux)
 
@@ -108,7 +108,7 @@ For browser testing, run `npm run build`, then `npx playwright install chromium`
 
 ## Important boundaries
 
-V0.22 defaults to read-only authentication (no accounts created) and a test-only enquiry workflow: no submission data is stored or emailed. Optional live intake requires the isolated Supabase migration, server-only environment variables, a reviewed privacy notice and protected deployment; see [docs/LEADS.md](docs/LEADS.md). Live mode saves enquiries, not binding quotations, payments or subscriptions. Optional protected live Auth supports email verification and password recovery; optional workspaces, team access and entitlements require V0.10 and V0.11 migrations and WORKSPACE_MODE=live. See docs/ACCESS.md. Founder-only administration requires the V0.12 migration, explicit verified role bootstrap, ADMIN_MODE=live and authenticator verification. See [docs/ADMIN.md](docs/ADMIN.md). Publishing is opt-in for authorized protected previews; there is no commercial readiness. No Stripe account is needed. The planning prices and roadmap are informational only. No indexing is permitted; **noindex and robots.txt are not access control**.
+V0.33 defaults to read-only authentication (no accounts created) and a test-only enquiry workflow: no submission data is stored or emailed. Optional live intake requires the isolated Supabase migration, server-only environment variables, a reviewed privacy notice and protected deployment; see [docs/LEADS.md](docs/LEADS.md). Live mode saves enquiries, not binding quotations, payments or subscriptions. Optional protected live Auth supports email verification and password recovery; optional workspaces, team access and entitlements require V0.10 and V0.11 migrations and WORKSPACE_MODE=live. See docs/ACCESS.md. Founder-only administration requires the V0.12 migration, explicit verified role bootstrap, ADMIN_MODE=live and authenticator verification. See [docs/ADMIN.md](docs/ADMIN.md). Publishing is opt-in for authorized protected previews; there is no commercial readiness. No Stripe account is needed for demo or non-billing development. V0.33 adds optional test-only Stripe checkout and portal, managed project requests, CRM, appointments, fiscal preparation and inventory. No live payments. The planning prices and roadmap are informational only. No indexing is permitted; **noindex and robots.txt are not access control**.
 
 The code's marketing language should be read in the context of a development preview. We will not expose any real commercial onboarding until the complete release is validated.
 
@@ -126,4 +126,4 @@ V0.23 — Forge and Pulse templates. The public pages are private development pr
 
 ## Upgrading from V0.11
 
-Keep the existing Git repository and protected Vercel project. Extract the full replacement source into the existing project directory, keeping the existing `.git` and private `.env.local` (if present). Commit the updated source and lockfile, then run `npm ci` and `npm run check`. No migration or new environment variables are required for default demo mode. For the live development workspace, apply the V0.12–V0.22 upgrade and follow [docs/BUILDER.md](docs/BUILDER.md). See [docs/AUTH.md](docs/AUTH.md) for optional protected auth setup and the email templates. For opt-in live enquiry intake, follow [docs/LEADS.md](docs/LEADS.md). Optional `SITE_ORIGIN` sets absolute metadata URLs; leave it unset while the production hostname is undecided.
+Keep the existing Git repository and protected Vercel project. Extract the full replacement source into the existing project directory, keeping the existing `.git` and private `.env.local` (if present). Commit the updated source and lockfile, then run `npm ci` and `npm run check`. No migration or new environment variables are required for default demo mode. For upgrading the live development workspace already at V0.22, apply the V0.23–V0.33 migration and follow [docs/OPERATIONS.md](docs/OPERATIONS.md). See [docs/BUILDER.md](docs/BUILDER.md) for the historical V0.12–V0.22 prerequisite. See [docs/AUTH.md](docs/AUTH.md) for optional protected auth setup and the email templates. For opt-in live enquiry intake, follow [docs/LEADS.md](docs/LEADS.md). Optional `SITE_ORIGIN` sets absolute metadata URLs; leave it unset while the production hostname is undecided.

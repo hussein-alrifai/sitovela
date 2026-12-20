@@ -19,6 +19,8 @@ export async function AuthPage({locale,page,required=false,localLogout=false}:{l
  if(!isLocale(locale))notFound();setRequestLocale(locale);
  const t=await getTranslations("auth"),pub=await getTranslations("public"),nav=await getTranslations("nav");
  const settings=getAuthSettings(),messages=await getMessages({locale});
+ let privacyUrl=settings.mode==="live"?settings.privacyUrl:undefined;
+ if(settings.mode==="live"&&privacyUrl){const p=new URL(privacyUrl);if(p.origin===settings.origin&&/^\/(it|en)\/privacy\/?$/.test(p.pathname))privacyUrl=settings.origin+"/"+locale+"/privacy";}
  return <><main id="main-content" className="auth-page">
   <Breadcrumbs label={pub("labels.breadcrumb")} items={[{label:nav("home"),href:"/"},{label:t(`pages.${page}.title`)}]}/>
   <div className="shell auth-layout">
@@ -32,7 +34,7 @@ export async function AuthPage({locale,page,required=false,localLogout=false}:{l
     <div className="auth-aside-note"><ShieldCheck size={22}/><span>{t("scope")}</span></div>
    </aside>
    <div className="auth-panel">
-    <NextIntlClientProvider locale={locale} messages={{auth:messages.auth}}><AuthForm key={locale+":"+page} locale={locale} page={page} mode={settings.mode} required={required} localLogout={localLogout} privacyUrl={settings.mode==="live"?settings.privacyUrl:undefined}/></NextIntlClientProvider>
+    <NextIntlClientProvider locale={locale} messages={{auth:messages.auth}}><AuthForm key={locale+":"+page} locale={locale} page={page} mode={settings.mode} required={required} localLogout={localLogout} privacyUrl={privacyUrl}/></NextIntlClientProvider>
    </div>
   </div>
  </main><SiteFooter/></>;

@@ -9,6 +9,7 @@ import {authCookiePrefix} from "@/config/auth";
 import {browserDataClient} from "@/server/auth-clients";
 import {adminEnabled,adminGate,adminPorts,readAdminOverview} from "@/server/admin-intake";
 import {Link} from "@/i18n/navigation";
+import {operationsEnabled} from "@/server/operations-settings";
 import {AdminPanel} from "@/components/admin-panel";
 import type {Metadata} from "next";
 export const dynamic="force-dynamic";
@@ -26,6 +27,6 @@ export default async function AdminPage({params}:Props){
  const initial=await readAdminOverview(ports),messages=await getMessages({locale});
  return <main id="main-content" className="admin-console">
   <header className="admin-stage"><div className="shell admin-stage-inner"><div><p className="auth-kicker"><ShieldCheck size={18}/>{t("verified")}</p><h1>{t("title")}</h1><p>{t("subtitle")}</p></div><Link prefetch={false} href="/account" className="button admin-back">{t("account")}</Link></div></header>
-  <NextIntlClientProvider locale={locale} messages={{admin:messages.admin}}><AdminPanel initial={initial} locale={locale}/></NextIntlClientProvider>
+  {operationsEnabled(settings)&&<div className="shell" style={{paddingBlock:12}}><Link className="button button-secondary" href="/admin/operations">{locale==="it"?"Operazioni fondatore":"Founder operations"}</Link></div>}<NextIntlClientProvider locale={locale} messages={{admin:messages.admin}}><AdminPanel initial={initial} locale={locale}/></NextIntlClientProvider>
  </main>;
 }

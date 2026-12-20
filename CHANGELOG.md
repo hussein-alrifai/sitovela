@@ -1,5 +1,10 @@
 # Changelog
 
+## V0.33 — 21 December 2026
+
+Cumulative development release (V0.22.1, V0.23–V0.33). Privacy/cookie/development terms in Italian and English; final Forge/Pulse templates; atomic starter drafts; managed onboarding and founder queue; verified-domain request workflow; Stripe test checkout/webhook/portal; non-fiscal draft preparation; CRM, staff availability, appointments and test booking requests; inventory and opt-in public catalogue. Added 15 private tables without direct app-role table access. External integrations remain separately disabled unless configured and tested. No real payment, fiscal submission, order checkout or commercial launch. See docs/OPERATIONS.md.
+
+
 ## V0.13–V0.22 — Customer workspace, rendering, editor, media, publication and six templates · 2026-12-20
 
 - V0.13: dedicated role-aware customer workspace for owned/assigned business sites, creation and links to account/team controls.

@@ -35,7 +35,7 @@ test("switch retains repeated query keys and hash on home and nested page; no de
  await page.getByRole("link",{name:"Italiano",exact:true}).click();
  await expect(page.getByTestId("home-demo").getByLabel("Titolo di esempio")).toHaveValue("");
 });
-test("all 74 localized content pages contain correct self-canonical, alternates, titles and noindex",async({request})=>{
+test("all 80 localized content pages contain correct self-canonical, alternates, titles and noindex",async({request})=>{
  for(const locale of ["it","en"] as const){
   const responses=await Promise.all(publicPaths.map(path=>request.get(localizedPath(locale,path))));
   for(let i=0;i<responses.length;i++){
@@ -72,10 +72,10 @@ test("localized 404s retain true status and appropriate language; unsupported lo
 });
 test("localized project dates, currency, storage and plural values display correctly",async({page})=>{
  await page.goto("/en/project");
- await expect(page.getByText("Release date: 20 December 2026")).toBeVisible();
+ await expect(page.getByText("Release date: 21 December 2026")).toBeVisible();
  await expect(page.getByTestId("plan-essential")).toContainText("5 pages");await expect(page.getByTestId("plan-essential")).toContainText("1 website language");await expect(page.getByTestId("plan-professional")).toContainText("2 GB media storage");
  await page.getByRole("link",{name:"Italiano",exact:true}).click();
- await expect(page.getByText("Data di rilascio: 20 dicembre 2026")).toBeVisible();await expect(page.getByTestId("plan-professional")).toContainText("2 GB spazio media");
+ await expect(page.getByText("Data di rilascio: 21 dicembre 2026")).toBeVisible();await expect(page.getByTestId("plan-professional")).toContainText("2 GB spazio media");
 });
 test("language links still work without JavaScript",async({browser})=>{
  const context=await browser.newContext({javaScriptEnabled:false,baseURL:"http://127.0.0.1:3100"});

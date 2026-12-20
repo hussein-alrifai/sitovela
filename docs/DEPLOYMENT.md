@@ -69,3 +69,7 @@ Extract the contents of the V0.12 archive directly into the repository directory
 ### V0.22 cumulative upgrade
 
 Follow [BUILDER.md](BUILDER.md) for the combined V0.12–22 SQL, verifier, optional founder bootstrap, mode flags, private media storage, publication and protected rollout. The project root package.json version is 0.0.22. No src/src nesting. Do not copy secrets into Git.
+
+### V0.33 cumulative upgrade
+
+Follow [OPERATIONS.md](OPERATIONS.md) for the V0.22 → V0.33 SQL, read-only verifier, controlled test flags and existing Vercel hostname. Root package version 0.0.33. Do not rerun old migrations.
