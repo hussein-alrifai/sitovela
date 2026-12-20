@@ -1,5 +1,13 @@
 # Changelog
 
+## V0.08 — Contact, leads and quotation system · 2026-12-20
+
+- Added bilingual contact, guided demo and quotation request forms with explicit test mode, localized feedback and reference receipts.
+- Connected template demonstrations and the pricing estimate to contact, with voluntary estimate inclusion and server-side price recalculation.
+- Optional live intake uses an isolated Supabase migration, service-role-only RPC, durable idempotency and transactional submission limits; optional founder-only Resend notification.
+- Default demo mode requires no setup and stores no enquiry data. Live intake must be deliberately enabled in a protected environment; no formal quotation, customer accounts or payments are implemented.
+- Eight of 52 milestones are included; 64 localized content URLs remain noindex. Next: V0.09 — Authentication and account management.
+
 ## V0.07 — Template gallery and demonstrations · 2026-12-20
 
 - Added all eight approved template concepts, with a searchable, filterable bilingual gallery and dedicated interactive demo pages.

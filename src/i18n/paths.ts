@@ -3,7 +3,7 @@ import { serviceIds, serviceHref, solutionIds, solutionHref } from "../config/pu
 import { defaultLocale, isLocale, locales, type Locale } from "./routing";
 
 /** Public routes that already exist. Never redirect unknown paths or API/static assets. */
-export const publicPaths = ["/","/services","/solutions","/how-it-works","/about","/project","/pricing","/templates","/design",
+export const publicPaths = ["/","/services","/solutions","/how-it-works","/about","/project","/pricing","/templates","/contact","/design",
   ...serviceIds.map(serviceHref),...solutionIds.map(solutionHref),...templateIds.map(templateHref)] as const;
 const publicPathSet = new Set<string>(publicPaths);
 export function normalizePublicPath(path:string):string {

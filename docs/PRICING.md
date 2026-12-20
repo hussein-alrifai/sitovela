@@ -58,3 +58,7 @@ No Supabase, Stripe, Resend, payment token, account, lead submission, actual quo
 ## V0.07 template hand-off
 
 A demonstration can open Pricing with `template={validated-id}&plan={recommended-plan}#configure`. The selection appears in the configuration and summary; the ID survives other estimate changes, language switching and share links. The user can choose another plan; choosing a lower tier shows a non-blocking recommendation warning. Reset clears the template. The template ID never changes price calculations or creates an entitlement.
+
+## V0.08 quote request
+
+The enquiry link passes the validated estimate config (not an amount or personal details) to Contact. The visitor can omit it. In live mode the server recalculates and stores a catalog-versioned snapshot from the current pricing configuration. This is a request for review, not a binding quotation or order.

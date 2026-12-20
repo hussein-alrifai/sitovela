@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { ArrowDown, ArrowRight, Check, Clipboard, Info, Layers, Minus, RotateCcw, Sparkles } from "lucide-react";
+import { leadHref } from "@/config/leads";
 import { templateDetails,templateHref,templatePlan } from "@/config/templates";
 import { Link } from "@/i18n/navigation";
 import { plans, type PlanId } from "@/config/catalog";
@@ -112,6 +113,7 @@ function PricingView({locale,config,change}:ViewProps){
        {estimate.quoteRequested&&<p className="quote-notice" data-testid="quote-notice"><Info size={15}/>{t("quoteHint")}</p>}
        <div className="estimate-resources"><h4>{t("effectiveLimits")}</h4><ul><li>{p("pages",{count:estimate.plan.pages})}</li><li>{p("languages",{count:estimate.plan.siteLanguages})}</li><li data-testid="estimate-storage">{p("storage",{amount:formatStorageMb(estimate.storageMb,locale)})}</li><li data-testid="estimate-team">{p("team",{count:estimate.teamMembers})}</li></ul></div>
        <p className="estimate-fineprint">{t("yearHint")}</p><p className="estimate-exclusions">{t("exclusions")}</p>
+       <Link href={leadHref("quote",config)} className="button button-primary estimate-quote-link">{t("requestQuote")} <ArrowRight size={17}/></Link>
        <div className="estimate-actions"><button type="button" className="button button-primary" disabled={!interactive} onClick={copy}><Clipboard size={16}/>{t("share")}</button><button type="button" className="button button-ghost" disabled={!interactive} onClick={()=>modify(()=>defaultEstimate)}><RotateCcw size={15}/>{t("reset")}</button></div>
        <p className="estimate-share-note">{t("shareHint")}</p>
        <p role="status" className="estimate-copy-status">{copyState==="success"?t("copied"):copyState==="error"?t("copyFailed"):""}</p>

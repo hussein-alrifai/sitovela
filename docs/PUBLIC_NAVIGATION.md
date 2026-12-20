@@ -30,6 +30,7 @@ Replace {locale} with it or en.
 | /{locale}/pricing | V0.06 pricing comparison, plan selection and estimate |
 | /{locale}/templates | V0.07 searchable, filterable gallery |
 | /{locale}/templates/{id} | Studio, Tavola, Frame, Forma, Atelier, Terra, Forge, Pulse (lowercase slugs) |
+| /{locale}/contact | V0.08 enquiries, guided demo requests and quote requests |
 | /{locale}/project | Approved planning prices and development roadmap |
 | /{locale}/design | Internal interactive design system |
 | /{locale}/#templates | Existing visual template concepts |
@@ -37,7 +38,7 @@ Replace {locale} with it or en.
 | /{locale}/#pricing | Existing read-only pricing overview |
 | /{locale}/#faq | Existing frequently asked questions |
 
-There are 31 content routes per language (62 localized URLs in total after V0.07 gallery and demonstrations). The minimal health API and robots route remain unlocalized. Invalid slugs and locales return 404.
+There are 32 content routes per language (64 localized URLs in total after V0.08 contact intake). The minimal health API and robots route remain unlocalized. Invalid slugs and locales return 404.
 
 ## Navigation
 
@@ -53,7 +54,7 @@ The logo returns home. Desktop services and solutions use disclosure buttons wit
 
 ## Deliberate boundaries
 
-The plan has a dedicated pricing/configurator from V0.06; see [PRICING.md](PRICING.md). The template gallery and demonstrations are included from V0.07; see [TEMPLATES.md](TEMPLATES.md). Contact/lead/demo request/quotation (V0.08), registration/login/password recovery (V0.09), journal/blog (V0.38), help centre (V0.43), legal workflow (V0.45), operational status/monitoring (V0.44 and later), and verified portfolio/testimonials (after genuine pilots) are not implemented here. No dead links to nonexistent routes, pretend storefront, enrollment flow or placeholder purchase actions are added. Public nav exposes working pages or real existing homepage anchors. No new environment variables, secrets, database migration or external integrations are needed.
+The plan has a dedicated pricing/configurator from V0.06; see [PRICING.md](PRICING.md). The template gallery and demonstrations are included from V0.07; see [TEMPLATES.md](TEMPLATES.md). Contact/lead/demo/quote requests are included in V0.08, demo by default; see [LEADS.md](LEADS.md). Registration/login/password recovery (V0.09), journal/blog (V0.38), help centre (V0.43), legal workflow (V0.45), operational status/monitoring (V0.44 and later), and verified portfolio/testimonials (after genuine pilots) are not implemented here. No dead links to nonexistent routes, pretend storefront, enrollment flow or placeholder purchase actions are added. Public nav exposes working pages or real existing homepage anchors. No new configuration is needed in default demo mode. Optional live intake has a separate migration and server-only configuration.
 
 ## Source
 

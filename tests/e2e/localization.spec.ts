@@ -28,14 +28,14 @@ test("switch retains repeated query keys and hash on home and nested page; no de
  await page.getByRole("link",{name:"Italiano",exact:true}).click();
  await expect(page).toHaveURL(/\/it\/project\?view=roadmap#roadmap$/);
  await expect(page.locator("html")).toHaveAttribute("lang","it");
- await page.goto("/it");await page.goto("/it#pricing");
+ await page.goto("/it");await page.waitForLoadState("networkidle");await page.goto("/it#pricing");
  await expect(page).toHaveURL(/\/it#pricing$/);
  await page.getByRole("link",{name:"English",exact:true}).click();await expect(page).toHaveURL(/\/en#pricing$/);
  await page.getByTestId("home-demo").getByLabel("Example headline").fill("Temporary demo text");
  await page.getByRole("link",{name:"Italiano",exact:true}).click();
  await expect(page.getByTestId("home-demo").getByLabel("Titolo di esempio")).toHaveValue("");
 });
-test("all 62 localized content pages contain correct self-canonical, alternates, titles and noindex",async({request})=>{
+test("all 64 localized content pages contain correct self-canonical, alternates, titles and noindex",async({request})=>{
  for(const locale of ["it","en"] as const){
   const responses=await Promise.all(publicPaths.map(path=>request.get(localizedPath(locale,path))));
   for(let i=0;i<responses.length;i++){

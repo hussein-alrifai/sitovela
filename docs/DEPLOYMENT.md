@@ -13,7 +13,7 @@ Or use Git from the project directory (replace YOUR_USERNAME):
 ```bash
 git init
 git add .
-git commit -m "SitoVela V0.07 template gallery and demonstrations"
+git commit -m "SitoVela V0.08 contact leads and quotation requests"
 git branch -M main
 git remote add origin https://github.com/YOUR_USERNAME/sitovela.git
 git push -u origin main
@@ -44,6 +44,10 @@ A public brand variable is embedded at build time; rebuild after changing it. Ne
 
 ## Rollback
 
-A V0.07 deployment has no database or externally stored customer data. Revert to a previous Git commit and redeploy if necessary. Later releases must include non-destructive migrations and a dedicated data recovery strategy.
+The default V0.08 demo mode stores no enquiry data. If live intake is enabled, disable it before rolling back application code; keep the lead table and its records intact. Never drop or truncate it as a routine rollback. See [LEADS.md](LEADS.md) for setup, verification and operating instructions.
 
 Node version reference: https://vercel.com/docs/functions/runtimes/node-js/node-js-versions
+
+### V0.08 installation and root checks
+
+In GitHub Desktop choose Repository → Show in Explorer. Copy the contents of the extracted ZIP directly into that directory, not into src. Keep .git and private environment files. The root package.json version must be 0.0.8; src/config/leads.ts and src/app/api/leads/route.ts must be direct descendants of src, never src/src. Default demo works after deployment with no extra setup. Enable live mode only by following LEADS.md.

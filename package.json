@@ -1,8 +1,8 @@
 {
   "name": "sitovela",
-  "version": "0.0.7",
+  "version": "0.0.8",
   "private": true,
-  "description": "SitoVela V0.07 \u2014 Template gallery and demonstrations",
+  "description": "SitoVela V0.08 — Contact, leads and quotation system",
   "engines": {
     "node": "24.x"
   },

@@ -93,7 +93,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
         <div className="landing-heading"><h2>{l("faq.title")}</h2><p>{l("faq.intro")}</p></div>
         <div className="faq-list">{faqIds.map(id=><details key={id}><summary>{l(`faq.${id}.q`)}<Plus size={19} aria-hidden="true"/></summary><p>{l(`faq.${id}.a`)}</p></details>)}</div>
       </section>
-      <section className="landing-final"><div className="shell"><h2>{l("final.title")}</h2><p>{l("final.description")}</p><Link className={buttonClass("primary","lg")} href="/project">{l("final.cta")} <ArrowUpRight size={18} aria-hidden="true"/></Link></div></section>
+      <section className="landing-final"><div className="shell"><h2>{l("final.title")}</h2><p>{l("final.description")}</p><Link className={buttonClass("primary","lg")} href="/contact">{n("contact")} <ArrowUpRight size={18} aria-hidden="true"/></Link></div></section>
     </main>
     <SiteFooter/>
   </>;

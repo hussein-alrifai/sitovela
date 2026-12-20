@@ -1,14 +1,16 @@
-# V0.07 verification — 20 December 2026
+# V0.08 verification — 20 December 2026
+
+The verification covers the public UI, bilingual route catalog, validated intake, pricing snapshot, and optional persistence/notification adapter.
 
 | Check | Result |
 |---|---|
-| ESLint and TypeScript | Passed |
-| Unit suite | 36/36 passed |
-| Optimized production build | Passed |
-| Chromium browser regression suite | 35/35 passed |
-| All localized content URLs | 62/62 checked, noindex retained |
-| Production dependency audit | No known vulnerabilities at the time checked |
+| ESLint and TypeScript | Passed on release source |
+| Unit suite | 44/44 passed on release source |
+| Production build | Passed on release source |
+| SQL migration and rerun | Executed in a local embedded PostgreSQL engine: roles, RLS/grants, new/duplicate/conflicting submissions, email limiter, retained rows checked |
+| Provider API adapter | Mocked HTTPS storage and notification success/failure, retries and limits checked |
+| Visual review | Contact page desktop dark/light and Italian mobile; overflow checks at 320, 390, 1150 and 1440 widths |
 
-Gallery tests cover filter/search and language switching, all eight previews and pricing links, example selections, time and bag behavior, responsive device settings, reset, invalid template IDs, no-JavaScript gallery navigation, and narrow-screen overflow. The desktop gallery and all eight desktop heroes were visually inspected, along with a mobile shopping demonstration and Italian mobile gallery.
+The release browser suite includes the six new intake tests plus the 35 previous regression tests, covering 64 localized content URLs and noindex. See the accompanying release message for the final clean archive regression result.
 
-The site remains a protected development preview. No commercial launch, real booking/payment or customer site generation is present. No full WCAG audit, cross-browser certification or independent security audit has been performed.
+Live provider credentials, actual Supabase project and Resend delivery have not been tested or configured. Demo mode is default. No independent code/security audit, full WCAG certification, production abuse test or cross-browser certification has been performed. Protect the preview. The quote flow requests a manual review, not a binding quotation.

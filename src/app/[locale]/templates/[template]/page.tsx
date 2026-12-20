@@ -9,6 +9,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { TemplateDemo } from "@/components/template-demo";
 import { TemplateCard } from "@/components/template-gallery";
 import { templateIds, templateDetails,templateHref,templatePlan,templatePricingHref,isTemplateId } from "@/config/templates";
+import { leadHref } from "@/config/leads";
+import { defaultEstimate } from "@/config/pricing";
 import { ArrowRight,ArrowLeft } from "lucide-react";
 type Props={params:Promise<{locale:string;template:string}>};
 export const dynamicParams=true;
@@ -26,7 +28,7 @@ export default async function TemplatePage({params}:Props){
  <Breadcrumbs label={pub("labels.breadcrumb")} items={[{label:nav("home"),href:"/"},{label:nav("templates"),href:"/templates"},{label:item.name}]}/>
  <section className="shell template-detail-heading">
   <div><p className="gallery-kicker gallery-kicker-light"><span/>{t("preview")}</p><h1>{item.name}<span>.</span></h1><p className="template-industry">{t(`items.${template}.industry`)}</p><p className="template-description">{t(`items.${template}.description`)}</p></div>
-  <div className="template-detail-actions"><span>{t("recommended",{plan:plan[0].toUpperCase()+plan.slice(1)})}</span><Link className="button button-primary button-lg" href={templatePricingHref(template)}>{t("configure")} <ArrowRight size={17}/></Link><Link href="/templates" className="public-text-link"><ArrowLeft size={16}/> {t("back")}</Link></div>
+  <div className="template-detail-actions"><span>{t("recommended",{plan:plan[0].toUpperCase()+plan.slice(1)})}</span><Link className="button button-primary button-lg" href={templatePricingHref(template)}>{t("configure")} <ArrowRight size={17}/></Link><Link href={leadHref("demo",{...defaultEstimate,template,plan})} className="button button-secondary">{t("requestDemo")} <ArrowRight size={16}/></Link><Link href="/templates" className="public-text-link"><ArrowLeft size={16}/> {t("back")}</Link></div>
  </section>
  <NextIntlClientProvider locale={locale} messages={{gallery:messages.gallery}}>
   <section className="shell template-demo-section"><p className="template-demo-warning">{t("demoNote")}</p><TemplateDemo id={template} locale={locale}/></section>

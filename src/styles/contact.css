@@ -1,0 +1,51 @@
+/* V0.08 — responsive, accessible enquiry flow and bounded price context */
+.contact-stage{background:radial-gradient(ellipse at 82% 28%,#24468d 0,transparent 58%),linear-gradient(112deg,#0a101c,#101b31);color:#f5f7fb;overflow:hidden;border-bottom:1px solid #293d62}
+.contact-stage-inner{padding-block:52px 60px;display:grid;grid-template-columns:1fr .4fr;align-items:center;gap:40px}
+.contact-stage-kicker{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:650;color:#b6ccff}
+.contact-stage h1{font-size:clamp(38px,5.3vw,70px);letter-spacing:-.055em;line-height:1.04;max-width:780px;margin-top:18px;font-weight:720}
+.contact-stage h1+p{font-size:clamp(15px,1.8vw,19px);color:#b9c9df;max-width:670px;margin-top:20px}
+.contact-stage-link{display:inline-flex;align-items:center;gap:9px;color:#c6d9ff;font-weight:650;font-size:13px;margin-top:22px}
+.contact-stage-art{position:relative;display:grid;place-items:center;isolation:isolate;min-height:180px}
+.contact-orb{display:grid;place-items:center;width:132px;height:132px;border-radius:32px;background:linear-gradient(145deg,#7195ed36,#213e753e);border:1px solid #96b3ff66;color:#c7d7ff;box-shadow:0 12px 40px #02061b60;transform:rotate(-8deg)}
+.contact-ring{position:absolute;width:270px;aspect-ratio:1;border:1px solid #9db7ff34;border-radius:50%;z-index:-1}
+.contact-ring.ring-two{width:360px;box-shadow:0 0 0 45px #9db7ff08}
+.contact-content{padding-block:43px 60px}
+.contact-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
+.contact-main,.contact-aside{min-width:0;display:grid;gap:16px}
+.contact-mode-banner{display:flex;align-items:flex-start;gap:11px;background:var(--info-bg);color:var(--info);border:1px solid var(--border);padding:14px 16px;border-radius:12px}
+.contact-mode-banner svg{flex:none;margin-top:3px}.contact-mode-banner strong{font-size:14px}.contact-mode-banner p{font-size:13px;line-height:1.5;margin-top:4px}
+.contact-form,.contact-success,.contact-estimate-card,.contact-process,.contact-safety,.contact-resource-links{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;min-width:0}
+.contact-form-fields,.contact-kind-fieldset{border:0;padding:0;min-width:0;margin:0}
+.contact-form-title{font-family:var(--font-display);font-size:26px;font-weight:700;letter-spacing:-.035em;color:var(--text);padding:0}
+.contact-required{font-size:12px;color:var(--text-muted);margin-top:5px;margin-bottom:20px}
+.contact-kind-fieldset legend{font-weight:650;font-size:14px;margin-bottom:9px}
+.contact-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.contact-type{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;padding:14px;border:1px solid var(--border-strong);border-radius:12px;cursor:pointer;background:var(--surface);color:var(--text)}
+.contact-type.selected{border-color:var(--primary);background:var(--accent-soft);box-shadow:0 0 0 1px var(--primary)}
+.contact-type:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:3px}
+.contact-type input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.contact-type svg{color:var(--accent)}.contact-type strong{font-size:14px;line-height:1.3}.contact-type small{font-size:12px;line-height:1.45;color:var(--text-muted)}
+.contact-form-fields:disabled{opacity:.68}
+.contact-input-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:25px}
+.contact-input-grid label,.contact-message{display:flex;flex-direction:column;gap:7px;font-size:14px;font-weight:620;min-width:0}
+.contact-input-grid input,.contact-message textarea{border:1px solid var(--border-strong);border-radius:9px;padding:12px 13px;background:var(--bg);color:var(--text);min-width:0;width:100%;font-size:15px;font-weight:400}
+.contact-message{margin-top:18px}.contact-message textarea{resize:vertical;min-height:128px}
+.contact-length{align-self:flex-end;font-size:11px;color:var(--text-muted);font-weight:400}
+.contact-trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+.contact-checkbox{display:flex;align-items:flex-start;gap:10px;margin-top:15px;font-size:13px;color:var(--text);line-height:1.5;cursor:pointer}.contact-checkbox input{appearance:auto;accent-color:var(--primary);width:18px;height:18px;flex:none;margin-top:1px}.contact-checkbox a{text-decoration:underline;color:var(--accent)}
+.contact-submit{width:100%;justify-content:center;margin-top:22px}
+.contact-form-footnote{font-size:12px;color:var(--text-muted);margin-top:11px}
+.contact-error{background:var(--danger-bg);color:var(--danger);border:1px solid var(--border);border-radius:10px;font-size:13px;padding:13px;margin-top:14px}
+.contact-success{display:grid;gap:16px;justify-items:start;padding:32px}.contact-success>svg{color:var(--success)}.contact-success h2{font-size:28px;letter-spacing:-.04em}.contact-success p{color:var(--text-muted);font-size:15px}
+.receipt-code{border:1px solid var(--border);background:var(--bg);border-radius:10px;padding:15px;width:100%;display:grid;gap:4px}.receipt-code span{font-size:12px;color:var(--text-muted)}.receipt-code strong{font-size:14px;overflow-wrap:anywhere;font-family:monospace}
+.contact-aside-label{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:650;color:var(--accent);margin-bottom:8px}
+.contact-estimate-card h2,.contact-process h2{font-size:22px;letter-spacing:-.035em}.contact-template-name{font-size:14px;color:var(--accent);margin-top:5px}
+.contact-estimate-card dl{display:grid;gap:10px;margin-block:19px 15px}
+.contact-estimate-card dl>div{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-size:13px}.contact-estimate-card dt{color:var(--text-muted)}.contact-estimate-card dd{text-align:right;font-weight:650;margin:0;overflow-wrap:anywhere}.contact-estimate-card .contact-estimate-total{padding-top:12px;border-top:1px solid var(--border);font-size:16px}.contact-estimate-card>p:not(.contact-template-name){font-size:12px;color:var(--text-muted);margin-bottom:13px}
+.contact-process ol{display:grid;gap:17px;margin:18px 0 0;padding:0;list-style:none}
+.contact-process li{display:flex;gap:12px;align-items:flex-start}.contact-process li>span{display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font-weight:650;font-size:13px}.contact-process strong{font-size:14px}.contact-process p{font-size:13px;color:var(--text-muted);margin-top:3px;line-height:1.5}
+.contact-safety{display:flex;gap:12px;align-items:flex-start}.contact-safety svg{color:var(--accent);flex:none}.contact-safety strong{font-size:14px}.contact-safety p{font-size:13px;color:var(--text-muted);margin-top:4px}
+.contact-resource-links{display:grid;gap:14px}.contact-resource-links a{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:650;font-size:14px;color:var(--accent)}
+.estimate-quote-link{width:100%;justify-content:center;margin-top:16px}
+@media(max-width:900px){.contact-layout{grid-template-columns:1fr}.contact-aside{grid-template-columns:1fr 1fr}.contact-estimate-card{grid-column:1/-1}.contact-stage-inner{grid-template-columns:1fr .25fr;gap:15px}.contact-orb{width:92px;height:92px}.contact-orb svg{width:45px;height:45px}}
+@media(max-width:620px){.contact-stage-inner{display:block;padding-block:38px 43px}.contact-stage-art{display:none}.contact-content{padding-block:23px 35px}.contact-aside,.contact-input-grid,.contact-types{grid-template-columns:1fr}.contact-type{display:grid;grid-template-columns:26px 1fr;gap:4px 10px}.contact-type svg{grid-row:1/3}.contact-type small{grid-column:2}.contact-form,.contact-success,.contact-estimate-card,.contact-process,.contact-safety,.contact-resource-links{padding:18px}.contact-form-title{font-size:23px}.contact-layout{gap:17px}.contact-input-grid{gap:12px}.contact-estimate-card{grid-column:auto}}
