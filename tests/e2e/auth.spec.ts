@@ -34,3 +34,6 @@ test("account forms fit mobile and desktop in both languages and themes",async({
   await page.getByRole("combobox",{name:"Aspetto"}).selectOption("dark");expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),String(width)).toBeTruthy();
  }
 });
+test("default preview refuses workspace mutation even with valid input",async({request})=>{
+ const r=await request.post("/api/workspace",{headers:{origin:"http://127.0.0.1:3100"},data:{operation:"create_workspace",name:"Fictional"}});expect(r.status()).toBe(503);expect(await r.json()).toEqual({status:"disabled"});expect(r.headers()["cache-control"]).toContain("no-store");
+});

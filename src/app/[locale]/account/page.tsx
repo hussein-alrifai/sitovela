@@ -6,6 +6,8 @@ import {localizedMetadata} from "@/i18n/metadata";
 import {getAccountProfile} from "@/server/account-session";
 import {Breadcrumbs} from "@/components/public-content";
 import {SiteFooter} from "@/components/site-footer";
+import {getWorkspaceSnapshot} from "@/server/workspace-session";
+import {WorkspacePanel} from "@/components/workspace-panel";
 import {AccountForm} from "@/components/account-form";
 import {ShieldCheck,UserRound} from "lucide-react";
 export const dynamic="force-dynamic";
@@ -19,10 +21,10 @@ export default async function AccountPage({params}:Props){
  const {locale}=await params;if(!isLocale(locale))notFound();setRequestLocale(locale);
  const profile=await getAccountProfile();if(!profile)redirect("/"+locale+"/login?reason=account");
  const t=await getTranslations("auth"),pub=await getTranslations("public"),nav=await getTranslations("nav");
- const messages=await getMessages({locale});
+ const messages=await getMessages({locale}),snapshot=await getWorkspaceSnapshot();
  return <><main id="main-content" className="account-page">
  <Breadcrumbs label={pub("labels.breadcrumb")} items={[{label:nav("home"),href:"/"},{label:t("accountTitle")}]}/>
  <header className="account-stage"><div className="shell"><p className="auth-kicker"><ShieldCheck size={18}/>{t("verifiedAccount")}</p><h1>{profile.name?t("welcomeName",{name:profile.name}):t("welcome")}</h1><p>{t("accountDescription")}</p></div></header>
- <section className="shell account-layout"><aside className="account-identity"><div className="account-avatar"><UserRound size={32}/></div><h2>{profile.name||t("accountTitle")}</h2><p>{profile.email}</p><span className="account-verified"><ShieldCheck size={16}/>{t("verifiedEmail")}</span><div className="account-rule"/><p>{t("accountScope")}</p></aside><NextIntlClientProvider locale={locale} messages={{auth:messages.auth}}><AccountForm locale={locale} profile={profile}/></NextIntlClientProvider></section>
+ <section className="shell account-layout"><aside className="account-identity"><div className="account-avatar"><UserRound size={32}/></div><h2>{profile.name||t("accountTitle")}</h2><p>{profile.email}</p><span className="account-verified"><ShieldCheck size={16}/>{t("verifiedEmail")}</span><div className="account-rule"/><p>{t("accountScope")}</p></aside><NextIntlClientProvider locale={locale} messages={{auth:messages.auth,workspace:messages.workspace}}><div className="account-controls"><WorkspacePanel locale={locale} snapshot={snapshot} suggestedName={profile.business}/><AccountForm locale={locale} profile={profile}/></div></NextIntlClientProvider></section>
  </main><SiteFooter/></>;
 }

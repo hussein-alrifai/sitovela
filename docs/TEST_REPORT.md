@@ -1,11 +1,9 @@
-# V0.09 verification — 20 December 2026
+# V0.10 verification — 20 December 2026
 
-| Check | Coverage |
-|---|---|
-| ESLint, TypeScript, unit tests (52), production build | `npm run check` |
-| Browser regressions (45) | `npm run test:e2e`: all prior public flows plus bilingual account preview, private redirects, no-store, rejected demo submissions and mobile layouts |
-| Isolated Auth integration (2) | `npm run test:auth-live`: real SDK requests and cookies against a fictional local-only provider; registration, confirmation, invalid code, profile, locale switch, logout, recovery, old/new password and origin checks; forged session rejected |
-| Route catalog | 74 public localized URLs, plus two protected localized account routes |
-| Database | No new SQL; V0.08 lead schema unchanged |
+- `npm run check`: ESLint, TypeScript, unit tests and production build.
+- `npm run test:database`: actual PostgreSQL schema, roles, RLS, RPCs, missing/unconfirmed identities, cross-tenant authorization, direct table write rejection, idempotency, validity, draft cap, deletion restrictions, migration rerun, independent lead grants and read-only verification.
+- `npm run test:e2e`: earlier public/account-preview browser regressions and disabled workspace API check.
+- `npm run test:auth-live`: fictional local provider, real Supabase client SDK/cookies, embedded PostgreSQL-backed tenant endpoints, two separately signed-in customers and denied foreign writes.
+- Route catalog: 74 public localized URLs, plus two private localized accounts. Preview disabled by default; no live provider calls.
 
-See the accompanying release message for the clean archive test results. No real hosted Auth credentials or email delivery were configured/tested. Live Supabase settings, rate limits, privacy notice, SMTP, and a production security/abuse review must be verified before collecting real accounts. Demo mode is default. No independent audit, cross-browser certification or full WCAG certification. The isolated mock is strictly a test fixture.
+See accompanying release message for final clean archive results. Hosted Supabase, hosted PostgREST, SMTP, production abuse/load and multi-connection concurrency testing, cross-browser certification and an independent security audit are pending. The database test uses a minimal local Auth schema and roles, not a deployed Supabase service. No real account data is collected in tests.

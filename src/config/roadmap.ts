@@ -55,5 +55,5 @@ const labels = [
 
 export const roadmap = labels.map(([en, it], index) => ({
   version: `0.${String(index + 1).padStart(2, "0")}`,
-  en, it, status: index < 9 ? "included" : "planned"
+  en, it, status: index < 10 ? "included" : "planned"
 } as const));

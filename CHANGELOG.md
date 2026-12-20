@@ -1,5 +1,13 @@
 # Changelog
 
+## V0.10 — Multi-tenant database foundation · 2026-12-20
+
+- Introduced two additive, RLS-protected tables: one workspace per verified owner, private website draft records with tenant-scoped request IDs.
+- Narrow authenticated RPCs use actual identity and explicit owner checks. Read-only table grants prevent direct mutations, ownership transfer and publication.
+- The Account page supports explicit workspace and draft creation when separately enabled, with bilingual status and mobile layout. Temporary cap of three drafts is not a commercial plan.
+- Added embedded PostgreSQL isolation tests, read-only catalogue verification and two-customer browser integration. Existing lead intake and Auth remain independent.
+- Ten of 52 milestones are included; 74 localized public URLs and two protected account URLs. Next: V0.11 roles, permissions and feature entitlements.
+
 ## V0.09 — Authentication and account management · 2026-12-20
 
 - Added bilingual sign in, register, verify email, forgot password, reset password, and a protected identity profile.

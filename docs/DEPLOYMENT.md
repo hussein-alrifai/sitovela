@@ -13,7 +13,7 @@ Or use Git from the project directory (replace YOUR_USERNAME):
 ```bash
 git init
 git add .
-git commit -m "SitoVela V0.09 authentication and account management"
+git commit -m "SitoVela V0.10 multi-tenant database foundation"
 git branch -M main
 git remote add origin https://github.com/YOUR_USERNAME/sitovela.git
 git push -u origin main
@@ -48,8 +48,10 @@ The default V0.08 demo mode stores no enquiry data. If live intake is enabled, d
 
 Node version reference: https://vercel.com/docs/functions/runtimes/node-js/node-js-versions
 
-### V0.09 installation and root checks
+### V0.10 installation and root checks
 
-In GitHub Desktop choose Repository → Show in Explorer. Copy the contents of the extracted ZIP directly into that directory, not into src. Keep .git and private environment files. The root package.json version must be 0.0.9; src/config/leads.ts and src/app/api/leads/route.ts must be direct descendants of src, never src/src. Default demo works after deployment with no extra setup. Enable live mode only by following LEADS.md.
+In GitHub Desktop choose Repository → Show in Explorer. Copy the contents of the extracted ZIP directly into that directory, not into src. Keep .git and private environment files. The root package.json version must be 0.0.10; src/config/leads.ts and src/app/api/leads/route.ts must be direct descendants of src, never src/src. Default demo works after deployment with no extra setup. Enable optional features only by following LEADS.md, AUTH.md and TENANTS.md.
 
-V0.09 default auth mode is read-only. Optional live Supabase Auth uses only a project publishable (or legacy anon) key and requires email settings/templates. See AUTH.md; no new SQL migration. Keep existing V0.08 lead rows separate during rollback.
+V0.10 defaults to read-only Auth and disabled workspace provisioning. Follow AUTH.md for Auth, then TENANTS.md for the two V0.10 SQL scripts and WORKSPACE_MODE. Keep V0.08 lead rows and tenant records intact during rollback.
+
+For the basic public preview, no migration or extra environment variable is required. For actual tenant testing, run the migration on your dedicated Supabase test project, inspect verification results, and enable workspace mode only after the Auth flow works.

@@ -1,9 +1,9 @@
-# SitoVela — V0.09 · Authentication and account management
+# SitoVela — V0.10 · Multi-tenant database foundation
 
 **Private development milestone · 20 December 2026**  
 Founder: Hussein AlRifai
 
-SitoVela is a hybrid managed/self-service website-as-a-service platform intended for Italian small businesses. This repository implements milestones V0.01–V0.09 of the approved Founder’s Business and Product Plan. It is not a finished website builder or public launch.
+SitoVela is a hybrid managed/self-service website-as-a-service platform intended for Italian small businesses. This repository implements milestones V0.01–V0.10 of the approved Founder’s Business and Product Plan. It is not a finished website builder or public launch.
 
 ## Start here (Windows, macOS or Linux)
 
@@ -37,8 +37,9 @@ SitoVela is a hybrid managed/self-service website-as-a-service platform intended
 | `/{locale}/templates`, `/{locale}/templates/{id}` | Searchable gallery and eight interactive fictional previews |
 | `/{locale}/contact` | Contact, demo or quotation request with optional estimate context |
 | `/{locale}/login`, `/register`, `/verify-email`, `/forgot-password`, `/reset-password` | Bilingual account entry and recovery, read-only by default |
-| `/{locale}/account` | Verified private identity profile; redirects anonymous visitors |
+| `/{locale}/account` | Verified private profile and optional owner workspace/draft records; redirects anonymous visitors |
 | `/api/auth` | Server-side Supabase Auth operations, disabled by default |
+| `/api/workspace` | Optional owner-scoped provisioning, disabled by default |
 | `/api/leads` | Same-origin, server-validated intake (demo by default) |
 | `/it/project`, `/en/project` | Planning-only pricing, service divisions and roadmap |
 | `/it/design`, `/en/design` | Interactive design-system documentation and local form demo |
@@ -63,6 +64,8 @@ Follow [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Use a private GitHub repository
 | `npm run build` | Create production build |
 | `npm start` | Run built application |
 | `npm run check` | Lint, typecheck, unit tests and production build |
+| `npm run test:database` | Local PostgreSQL security fixture and migration tests |
+| `npm run test:auth-live` | Browser integration with fictional Auth/REST provider backed by local PostgreSQL |
 | `npm run test:e2e` | Browser smoke tests against a production build; install Chromium first |
 
 For browser testing, run `npm run build`, then `npx playwright install chromium` and `npm run test:e2e`. On Linux CI use `npx playwright install --with-deps chromium`. An existing compatible Chromium can be selected using `PLAYWRIGHT_CHROMIUM_PATH`.
@@ -70,6 +73,7 @@ For browser testing, run `npm run build`, then `npx playwright install chromium`
 ## Where to make changes
 
 - `src/config/brand.ts`: working brand, version and founder configuration.
+- `src/config/workspaces.ts`, `src/server/workspace-*.ts`, `src/components/workspace-panel.tsx`: tenant foundation, owner-only data and private draft creation. See [docs/TENANTS.md](docs/TENANTS.md).
 - `src/config/auth.ts`, `src/server/auth-*.ts`, `src/server/account-session.ts`, `src/components/auth-*.tsx`: verified identity and optional Supabase Auth. See [docs/AUTH.md](docs/AUTH.md).
 - `src/config/leads.ts`, `src/components/contact-form.tsx`, `src/server/lead-intake.ts`, `src/server/lead-settings.ts`: contact intake, validation and optional persistence/notification.
 - `supabase/migrations/20261220_008_lead_intake.sql`: optional isolated lead intake migration; see `docs/LEADS.md` before enabling.
@@ -102,13 +106,13 @@ For browser testing, run `npm run build`, then `npx playwright install chromium`
 
 ## Important boundaries
 
-V0.09 defaults to read-only authentication (no accounts created) and a test-only enquiry workflow: no submission data is stored or emailed. Optional live intake requires the isolated Supabase migration, server-only environment variables, a reviewed privacy notice and protected deployment; see [docs/LEADS.md](docs/LEADS.md). Live mode saves enquiries, not binding quotations, payments or subscriptions. Optional protected live Auth supports email verification and password recovery; it does not create tenants, publish customer websites or represent a legally ready commercial platform. No Stripe account is needed. The planning prices and roadmap are informational only. No indexing is permitted; **noindex and robots.txt are not access control**.
+V0.10 defaults to read-only authentication (no accounts created) and a test-only enquiry workflow: no submission data is stored or emailed. Optional live intake requires the isolated Supabase migration, server-only environment variables, a reviewed privacy notice and protected deployment; see [docs/LEADS.md](docs/LEADS.md). Live mode saves enquiries, not binding quotations, payments or subscriptions. Optional protected live Auth supports email verification and password recovery; optional owner workspace and private draft records require the V0.10 migration and WORKSPACE_MODE=live. No publication or commercial readiness. No Stripe account is needed. The planning prices and roadmap are informational only. No indexing is permitted; **noindex and robots.txt are not access control**.
 
 The code's marketing language should be read in the context of a development preview. We will not expose any real commercial onboarding until the complete release is validated.
 
 ## Next milestone
 
-V0.10 — Multi-tenant database foundation: begin organization, membership and tenant-scoped schema with access controls. The public pages are private development previews, not a fully functional sales funnel.
+V0.11 — Roles, permissions and feature entitlements: formal team membership, permission rules and plan feature boundaries. The public pages are private development previews, not a fully functional sales funnel.
 
 ## Upgrading from V0.08
 
