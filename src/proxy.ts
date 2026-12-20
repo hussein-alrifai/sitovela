@@ -29,7 +29,8 @@ async function accountResponse(request:NextRequest){
 }
 export async function proxy(request: NextRequest) {
   const path=request.nextUrl.pathname;
-  if(localeFromPath(path)&&stripLocale(path)==="/account")return accountResponse(request);
+  if(path.startsWith("/s/")){const response=NextResponse.next();response.headers.set("Cache-Control","private, no-store");response.headers.set("Referrer-Policy","no-referrer");return response;}
+  if(localeFromPath(path)&&(["/account","/admin","/workspace"].includes(stripLocale(path))||stripLocale(path).startsWith("/workspace/")))return accountResponse(request);
   if(!isPublicPath(path)){
     // A nested path with an unsupported locale can bypass the global fallback
     // under locale-specific root layouts. Route it internally to the same neutral 404.

@@ -1,8 +1,8 @@
 {
   "name": "sitovela",
-  "version": "0.0.10",
+  "version": "0.0.22",
   "private": true,
-  "description": "SitoVela V0.10 — Multi-tenant database foundation",
+  "description": "SitoVela V0.22 \u2014 Customer workspace, visual editor, media, publishing and six templates",
   "engines": {
     "node": "24.x"
   },
@@ -17,7 +17,7 @@
     "check": "npm run lint && npm run typecheck && npm test && npm run build",
     "test:translations": "vitest run tests/localization.test.ts",
     "test:auth-live": "playwright test -c playwright.auth-live.config.ts",
-    "test:database": "node tests/database/tenant-isolation.mjs"
+    "test:database": "node tests/database/tenant-isolation.mjs && node tests/database/access-control.mjs && node tests/database/super-admin.mjs && node tests/database/site-builder.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.2",
@@ -30,7 +30,8 @@
     "next-themes": "0.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "zod": "4.6.7"
+    "zod": "4.6.7",
+    "sharp": "0.35.6"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.6.3",

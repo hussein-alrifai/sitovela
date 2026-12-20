@@ -39,3 +39,5 @@ Redeploy. Incomplete settings fail closed. Default is demo with no account provi
 - https://supabase.com/docs/guides/auth/auth-email-templates
 - https://supabase.com/docs/guides/auth/auth-smtp
 - https://supabase.com/docs/guides/auth/rate-limits
+
+V0.11 adds optional TOTP authenticator setup and verification inside Account, required for sensitive team controls and AAL2 business-administrator draft creation. See [ACCESS.md](ACCESS.md).

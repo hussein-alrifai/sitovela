@@ -12,7 +12,7 @@ export const brand = Object.freeze({
   name: resolveBrandName(process.env.NEXT_PUBLIC_BRAND_NAME),
   founder: "Hussein AlRifai",
   market: "IT",
-  version: "0.10",
+  version: "0.22",
   releaseDate: "2026-12-20",
   commercialLaunch: false
 } as const);

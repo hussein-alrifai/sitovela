@@ -1,5 +1,32 @@
 # Changelog
 
+## V0.13–V0.22 — Customer workspace, rendering, editor, media, publication and six templates · 2026-12-20
+
+- V0.13: dedicated role-aware customer workspace for owned/assigned business sites, creation and links to account/team controls.
+- V0.14: fixed shared standalone site renderer, responsive and locale-aware navigation.
+- V0.15: versioned page/block documents, scoped DB validation, navigation and SEO, plan quotas.
+- V0.16: visual section list, live device previews, settings, autosave, explicit save and revision conflicts.
+- V0.17: brand name, logo, accent, palette, typography, radius, template preview/apply and preserved content.
+- V0.18: private Storage media, validated decoded WebP, scoped path/checksum/quota and removal guard.
+- V0.19: AAL2 publication, immutable snapshots, idempotency, history/rollback/unpublish and current-only public data.
+- V0.20: Studio + Tavola starter sections, salon / restaurant.
+- V0.21: Frame + Forma portfolio / professional.
+- V0.22: Atelier + Terra retail showcase / hospitality.
+- Twenty-two of 52 milestones are implemented as private development features; booking/commerce/contact submissions and domains/billing remain later milestones. Next: V0.23 Forge/Pulse.
+
+## V0.12 — Super administration panel · 2026-12-20
+
+- Added a bilingual founder-only administration dashboard with actual database counts, bounded customer/workspace/site/lead/audit records and searches.
+- Added authenticated AAL2 super-admin RPCs, explicit operator bootstrap, private audit table, safe opt-in mode, development-plan and lead-status changes with reasons and stale-state guards.
+- Existing tenant RLS is unchanged. Support and normal customer access is denied. No billing, impersonation, automatic role assignment, deletion, or unavailable future modules. Twelve of 52 milestones are included; next: V0.13 customer workspace.
+
+## V0.11 — Roles, permissions and feature entitlements · 2026-12-20
+
+- Added scoped business memberships, expiring email-bound one-time invitations, role changes and revocation.
+- Replaced owner-only RLS with role-aware policies; team mutations and administrator draft creation require provider AAL2. Added TOTP authenticator enrollment/step-up to Account.
+- Preserved Essential/Professional/Business plan catalogue (1/3/5 seats), enforced seat limits and downgrade constraints, exposed read-only future module eligibility. No purchases or billing.
+- Added private platform-role assignment foundation, no cross-tenant access or admin panel yet. Eleven of 52 milestones are included; next: V0.12 super administration panel.
+
 ## V0.10 — Multi-tenant database foundation · 2026-12-20
 
 - Introduced two additive, RLS-protected tables: one workspace per verified owner, private website draft records with tenant-scoped request IDs.

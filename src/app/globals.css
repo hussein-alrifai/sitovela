@@ -9,6 +9,9 @@
 @import "../styles/templates.css";
 @import "../styles/contact.css";
 @import "../styles/auth.css";
+@import "../styles/admin.css";
+@import "../styles/rendered-site.css";
+@import "../styles/builder.css";
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 85px; }

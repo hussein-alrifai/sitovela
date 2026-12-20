@@ -16,7 +16,7 @@ const config: NextConfig = {
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" }
       ]
-    },...["/api/auth","/api/workspace","/:locale/login","/:locale/register","/:locale/verify-email","/:locale/forgot-password","/:locale/reset-password","/:locale/account"].map(source=>({source,headers:[
+    },...["/api/auth","/api/workspace","/api/mfa","/api/admin","/api/builder","/api/site-media/:path*","/:locale/workspace","/:locale/workspace/:path*","/:locale/admin","/:locale/login","/:locale/register","/:locale/verify-email","/:locale/forgot-password","/:locale/reset-password","/:locale/account"].map(source=>({source,headers:[
       {key:"Cache-Control",value:"private, no-store"},
       {key:"Referrer-Policy",value:"no-referrer"}
     ]}))];

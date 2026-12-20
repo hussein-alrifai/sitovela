@@ -1,16 +1,16 @@
-# V0.10 Architecture decisions
+# V0.22 Architecture decisions — cumulative history
 
 ## Approved specification
 
 The founder's specification (version 1.0, 11 December 2026) defines hybrid creation, Italy first, bilingual operation, three plans (€19 / €39 / €69 monthly), cinematic design, and a complete commercial launch. Brand is configurable and subject to formal checks.
 
-## Implementation boundary
+## Original implementation boundary (V0.01–V0.11; later changes below)
 
 The App Router uses a locale-specific root layout. The root proxy redirects to the remembered language or Italian; known unlocalized content routes use the same policy. Explicit localized routes are authoritative. Unsupported routes return real localized 404s or a bilingual global fallback. next-intl loads typed translation dictionaries by locale; ICU contracts and key parity are tested. Licensed, self-hosted Manrope and Inter variable fonts are bundled through Fontsource, with system font fallbacks.
 
-The project overview is a **read-only planning catalog**, not an entitlement engine. Money is represented in integer cents. The 52 roadmap milestones are kept in a central typed data module; the first ten milestones are marked included, all later milestones planned.
+The original project overview is a **read-only planning catalog**, not an entitlement engine. Money is represented in integer cents. The 52 roadmap milestones are kept in a central typed data module; the first eleven milestones are marked included, all later milestones planned.
 
-Public and private customer apps will eventually be separate route groups with authorization. No customer-facing workspace or privileged admin endpoint is exposed yet. Future Supabase tenant IDs, database policies, domain routing, cache isolation, Stripe Billing and Connect, file access, and publication states must be designed independently of this planning display. Client-side catalog information is not proof of a subscription.
+At that stage, the customer-facing workspace and privileged admin endpoint were still planned. V0.12–V0.22 introduce those protected routes (see later sections). Future Supabase tenant IDs, database policies, domain routing, cache isolation, Stripe Billing and Connect, file access, and publication states must be designed independently of this planning display. Client-side catalog information is not proof of a subscription.
 
 The private preview uses noindex/robots, response headers, and no remote data entry or third-party tracking. The local design-system form is a transient demonstration. These are preliminary hardening controls, not a complete security audit or an access-protection mechanism.
 
@@ -70,3 +70,17 @@ V0.09 uses Supabase Auth identity, server-only SDKs and HttpOnly cookie sessions
 ## Tenant foundation
 
 V0.10 introduces `sitovela_workspaces` (unique verified owner) and `sitovela_websites` (tenant foreign key, draft only, tenant-scoped request ID). RLS and table SELECT grants allow owner-only reads; the only authenticated writes are two bounded, fixed-schema RPCs that derive ownership from `auth.uid()` and verify confirmed identity from Auth. The website RPC locks the caller-owned workspace, preserves idempotency, and enforces a three-draft preview cap. Same-origin server API uses the authenticated session/publishable key, never a service-role key. Workspace mode is separately disabled by default. Storage, members, permissions, billing and publishing are deferred. See [TENANTS.md](TENANTS.md).
+
+## Roles and entitlement layer
+
+V0.11 migrates owner-only RLS to scoped workspace membership and content role policies while preserving existing rows. Invitation codes are random, hashed, expiring and bound to confirmed email. Team seats (owner plus active/pending) are transactionally checked; the exact public plan catalogue is validated against DB limits. Owner changes and business-admin draft creation require provider AAL2; platform roles are separate private assignments with no tenant bypass. Plan updates are database-operator-only; billing and module implementations remain inactive. See [ACCESS.md](ACCESS.md).
+
+
+## Founder console
+
+V0.12 adds opt-in protected /it/admin and /en/admin pages and same-origin POST /api/admin. Server and database independently check the live verified identity; database requires the assigned super_admin role and provider AAL2 and locks the role per transaction. Explicit bounded projections and audited mutations are separate from customer RLS. Private audit rows have no application table grants. Only development plans and lead follow-up status can be changed; payments, real subscriptions and future modules are inactive. See [ADMIN.md](ADMIN.md).
+
+
+## V0.13–22 site document and renderer
+
+The private versioned JSON document is scoped to an existing site project and workspace. Fixed shapes, plan quotas and media references are checked at the database as well as in the app; saves use an optimistic revision. Publications are immutable documents with an active pointer and idempotent audit events, one active site per workspace. The standalone public route reads only the active version; media is decoded and re-encoded server-side, privately stored and retrieved by checked asset ID/hash. See BUILDER.md.

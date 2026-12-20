@@ -37,3 +37,4 @@ test("account forms fit mobile and desktop in both languages and themes",async({
 test("default preview refuses workspace mutation even with valid input",async({request})=>{
  const r=await request.post("/api/workspace",{headers:{origin:"http://127.0.0.1:3100"},data:{operation:"create_workspace",name:"Fictional"}});expect(r.status()).toBe(503);expect(await r.json()).toEqual({status:"disabled"});expect(r.headers()["cache-control"]).toContain("no-store");
 });
+test("default preview refuses authenticator operations",async({request})=>{const r=await request.post("/api/mfa",{headers:{origin:"http://127.0.0.1:3100"},data:{operation:"list"}});expect(r.status()).toBe(503);expect(await r.json()).toEqual({status:"disabled"});expect(r.headers()["cache-control"]).toContain("no-store")});

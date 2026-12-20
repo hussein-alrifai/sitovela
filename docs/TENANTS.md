@@ -1,5 +1,7 @@
 # V0.10 — Multi-tenant database foundation
 
+**Historical prerequisite:** V0.11 adds membership/entitlements. Apply V0.10 once before V0.11; do not rerun V0.10 after upgrading. Follow [ACCESS.md](ACCESS.md) for the current access model and verification.
+
 One codebase, separate private business data. This milestone implements one workspace per verified Auth account and private draft website records, without actual site content, template attachment, membership, permissions matrix, editor, billing, domains or publication. This is a private test, not a commercial plan. The temporary three-draft cap is a development safety guard; actual plan entitlements arrive in V0.11. Workspace names and website names are not verified legal business names. Drafts are database records only.
 
 ## Step-by-step installation (optional live mode)

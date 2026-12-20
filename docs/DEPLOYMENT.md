@@ -13,7 +13,7 @@ Or use Git from the project directory (replace YOUR_USERNAME):
 ```bash
 git init
 git add .
-git commit -m "SitoVela V0.10 multi-tenant database foundation"
+git commit -m "SitoVela V0.11 roles permissions and feature entitlements"
 git branch -M main
 git remote add origin https://github.com/YOUR_USERNAME/sitovela.git
 git push -u origin main
@@ -48,10 +48,24 @@ The default V0.08 demo mode stores no enquiry data. If live intake is enabled, d
 
 Node version reference: https://vercel.com/docs/functions/runtimes/node-js/node-js-versions
 
-### V0.10 installation and root checks
+### V0.11 installation and root checks
 
-In GitHub Desktop choose Repository → Show in Explorer. Copy the contents of the extracted ZIP directly into that directory, not into src. Keep .git and private environment files. The root package.json version must be 0.0.10; src/config/leads.ts and src/app/api/leads/route.ts must be direct descendants of src, never src/src. Default demo works after deployment with no extra setup. Enable optional features only by following LEADS.md, AUTH.md and TENANTS.md.
+In GitHub Desktop choose Repository → Show in Explorer. Copy the contents of the extracted ZIP directly into that directory, not into src. Keep .git and private environment files. The root package.json version must be 0.0.11; src/config/leads.ts and src/app/api/leads/route.ts must be direct descendants of src, never src/src. Default demo works after deployment with no extra setup. Enable optional features only by following LEADS.md, AUTH.md and TENANTS.md.
 
-V0.10 defaults to read-only Auth and disabled workspace provisioning. Follow AUTH.md for Auth, then TENANTS.md for the two V0.10 SQL scripts and WORKSPACE_MODE. Keep V0.08 lead rows and tenant records intact during rollback.
+V0.11 defaults to read-only Auth and disabled workspace provisioning. Follow AUTH.md for Auth, then TENANTS.md for V0.10 and ACCESS.md for V0.11 SQL scripts and WORKSPACE_MODE. Keep V0.08 lead rows and tenant records intact during rollback.
 
 For the basic public preview, no migration or extra environment variable is required. For actual tenant testing, run the migration on your dedicated Supabase test project, inspect verification results, and enable workspace mode only after the Auth flow works.
+
+Do not rerun the V0.10 migration after V0.11. The V0.11 migration and read-only verification are required for live workspaces. TOTP setup/step-up and preview plan assignment are described in [ACCESS.md](ACCESS.md). No new environment variable or billing provider required.
+
+
+### V0.12 administration setup
+
+Apply V0.12 after V0.11, then run its read-only verifier. Do not apply V0.10 again. Use the exact confirmed founder identity in the manual bootstrap script; complete authenticator enrollment in Account. Add ADMIN_MODE=live only in the protected environment, keep the existing Auth and workspace configuration. No new secret is required. Full steps and pause procedure: [ADMIN.md](ADMIN.md).
+
+Extract the contents of the V0.12 archive directly into the repository directory (not into src). Retain .git and private environment files. Root package.json must show 0.0.12 and src/app/api/admin/route.ts must be directly under src; no src/src nesting.
+
+
+### V0.22 cumulative upgrade
+
+Follow [BUILDER.md](BUILDER.md) for the combined V0.12–22 SQL, verifier, optional founder bootstrap, mode flags, private media storage, publication and protected rollout. The project root package.json version is 0.0.22. No src/src nesting. Do not copy secrets into Git.
