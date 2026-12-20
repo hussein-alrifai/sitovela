@@ -1,0 +1,62 @@
+# Changelog
+
+## V0.07 — Template gallery and demonstrations · 2026-12-20
+
+- Added all eight approved template concepts, with a searchable, filterable bilingual gallery and dedicated interactive demo pages.
+- Added responsive desktop/tablet/mobile simulation, fictional appointment/class selections, menu and portfolio/project/property examples and sample shopping bag.
+- Reused local original concept imagery; selected template and recommended plan pass into the pricing configurator without changing subscription values.
+- Seven of 52 milestones are included; 62 localized content URLs remain noindex. No live bookings, orders, backend, or publishing. Next: V0.08 — Contact, leads and quotation system.
+
+## V0.06 — Pricing and service configurator · 2026-12-19
+
+- Added /it/pricing and /en/pricing with monthly/annual base plan choices, complete plan comparison, self-service/managed paths, and all 14 approved priced or quotation-only extras.
+- Single integer-cent estimate engine separates annual, monthly and one-time amounts; calculates first/subsequent 12 months and estimated resource allowances. Manual page/language work is capped within publishing limits.
+- Added URL-backed normalized selections, language-preserving estimates, reset and configuration-only copy links. No customer information or purchase submitted.
+- Connected existing public pricing actions and plan/industry details; retained home pricing overview and previous milestones. All 44 localized URLs remain noindex.
+- Six of 52 milestones are included. Next: V0.07 — Template gallery and demonstrations.
+
+## V0.05 — Italian and English localization · 2026-12-19
+
+- Persist deliberate language choice in a functional locale cookie; root and known unlocalized routes use that preference, with Italian fallback. Explicit localized URLs stay authoritative.
+- Preserve route, query parameters and fragment during language switching.
+- Generate page-level canonical and hreflang metadata for all 42 content URLs, with optional verified site origin and noindex retained.
+- Add localized HTTP 404 pages and a bilingual unsupported-locale fallback.
+- Centralize EUR, numeric, storage, calendar date and Rome-time timestamp formatting; check 506 ICU translation strings per language and minimize globally serialized client messages.
+- Preserve 52 milestones; five are included. No backend, migrations or live deployment. Next: V0.06 — Pricing and configurator.
+
+## V0.04 — Public navigation and service pages · 2026-12-19
+
+- Replaced preliminary navigation with bilingual desktop disclosure menus, mobile navigation, a shared structured footer and breadcrumbs on new pages.
+- Added six dedicated service detail pages, eight industry guides, service and industry indexes, How it works, and About (18 new pages per locale, 36 localized URLs).
+- Mapped each industry to an approved template and suggested plan; service prices use the existing typed subscription catalog and managed setup prices.
+- Linked homepage and project divisions into the new public architecture. Added locally served original AI-generated illustrative sector imagery.
+- Preserved the homepage demo, both themes, design showcase and all 52 milestones; four milestones are included. No backend, account, checkout, booking or publication is implemented.
+- Added localization/route and entitlement regression tests. Next milestone: V0.05 — Italian and English localization.
+
+## V0.03 — Cinematic homepage · 2026-12-19
+
+- Built the bilingual cinematic landing page with responsive product visualization, interactive concept demo, industry solutions, hybrid creation paths, template concepts, read-only planned pricing and FAQ.
+- Added original AI-generated fictional concept photography compressed to a locally served WebP; no third-party image request.
+- Added local-only headline, template, accent and device preview controls with reset.
+- Kept verified portfolio and testimonials pending real pilot outcomes. No invented clients or statistics.
+- Preserved both themes, design showcase, planning prices and 52 milestones; three are now included. No external services, migrations, registration, purchases or publishing.
+- Extended test coverage. Next milestone: V0.04 — Public navigation and service pages.
+
+## V0.02 — Global design system · 2026-12-19
+
+- Introduced semantic light and dark themes with persistent System, Light and Dark choices.
+- Added self-hosted Inter and Manrope variable fonts, Lucide icons and redistributable licenses.
+- Created reusable buttons, cards, badges, alerts, labeled fields, inputs, selects, textareas, checkboxes and keyboard-accessible native dialogs.
+- Added a bilingual interactive design-system showcase with local-only form validation and reset.
+- Refactored foundation navigation, home page and project overview around shared design tokens and components.
+- Extended test coverage to 12 unit tests and eight production browser tests.
+- Preserved the commercial catalog and all 52 roadmap milestones; two milestones are now included. No new external services, payments, personal-data collection or database migrations. V0.03 is the cinematic homepage.
+
+## V0.01 — The Foundation · 2026-12-19
+
+- Initialized Next.js App Router, TypeScript, Tailwind CSS/PostCSS, next-intl and Zod with exact package versions and lockfile.
+- Added configurable working brand and bilingual localized pages with Italian default, route-preserving language switch, and basic responsive preview.
+- Added read-only approved subscription catalog, six planned divisions, eight template IDs and bilingual 52-milestone roadmap.
+- Added health endpoint, 404 handling, preview noindex headers and robots file.
+- Added initial design tokens, accessible navigation, reduced-motion handling, engineering docs, automated unit and browser tests and GitHub CI.
+- No migrations, authentication, payment services, publishing engine or external resource provisioning are included. V0.02 is the global design system.
