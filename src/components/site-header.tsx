@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ChevronDown, Menu, X, ArrowUpRight } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
-import { type Locale, locales } from "@/i18n/routing";
+import { type Locale } from "@/i18n/routing";
+import { LanguageSwitcher } from "./language-switcher";
 import { ThemeControl } from "./theme-control";
 import { brand } from "@/config/brand";
 import { serviceIds, serviceHref, solutionIds, solutionHref } from "@/config/public";
@@ -68,8 +69,7 @@ function HeaderContent({locale,path}:{locale:Locale;path:string}){
       </nav>
       <div className="header-tools public-header-tools">
         <ThemeControl/>
-        <div className="language-control" aria-label={t("language")}>{locales.map(lang=><Link key={lang} href={path} locale={lang} hrefLang={lang} lang={lang}
-          onClick={close} aria-label={lang==="it"?"Italiano":"English"} aria-current={locale===lang?"true":undefined} className={locale===lang?"selected":undefined}>{lang.toUpperCase()}</Link>)}</div>
+        <LanguageSwitcher locale={locale} path={path} onNavigate={close}/>
       </div>
     </div>
   </header>;

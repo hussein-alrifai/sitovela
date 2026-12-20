@@ -1,5 +1,14 @@
 # Changelog
 
+## V0.05 — Italian and English localization · 2026-12-19
+
+- Persist deliberate language choice in a functional locale cookie; root and known unlocalized routes use that preference, with Italian fallback. Explicit localized URLs stay authoritative.
+- Preserve route, query parameters and fragment during language switching.
+- Generate page-level canonical and hreflang metadata for all 42 content URLs, with optional verified site origin and noindex retained.
+- Add localized HTTP 404 pages and a bilingual unsupported-locale fallback.
+- Centralize EUR, numeric, storage, calendar date and Rome-time timestamp formatting; check 506 ICU translation strings per language and minimize globally serialized client messages.
+- Preserve 52 milestones; five are included. No backend, migrations or live deployment. Next: V0.06 — Pricing and configurator.
+
 ## V0.04 — Public navigation and service pages · 2026-12-19
 
 - Replaced preliminary navigation with bilingual desktop disclosure menus, mobile navigation, a shared structured footer and breadcrumbs on new pages.

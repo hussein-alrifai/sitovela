@@ -35,7 +35,7 @@
     "description": "One platform for creating and managing professional websites, appointments and online stores. Designed for small Italian businesses.",
     "cta": "Explore the project",
     "secondary": "Discover the model",
-    "caption": "V0.04 · Public navigation and service pages. The service is not yet available to the public.",
+    "caption": "V0.05 · Italian and English localization. The service is not yet available to the public.",
     "modelTitle": "Two ways to get started.",
     "modelIntro": "One platform, with the freedom to decide how much you want to manage yourself.",
     "selfTitle": "Build it yourself",
@@ -52,9 +52,9 @@
     "status": "In development",
     "current": "Current release",
     "next": "Next release",
-    "nextTitle": "V0.05 — Italian and English localization",
-    "foundation": "V0.04 — Public navigation and service pages",
-    "completed": "Responsive navigation, six service divisions, eight industry guides, about and customer journey pages in Italian and English.",
+    "nextTitle": "V0.06 — Pricing and service configurator",
+    "foundation": "V0.05 — Italian and English localization",
+    "completed": "Persistent language preference, route-aware switching, bilingual metadata, shared locale formatting and translation validation.",
     "pricingTitle": "Planned subscriptions",
     "pricingNote": "Planning prices only, not available for purchase. Applicable taxes, domains and external services excluded. Final conditions will be validated before launch.",
     "monthly": "per month",
@@ -72,7 +72,9 @@
     "done": "Included",
     "planned": "Planned",
     "return": "Back to home",
-    "gates": "Before launch: brand clearance, Partita IVA and invoicing, contracts, tenant isolation, payments, publication, backups and pilot tests."
+    "gates": "Before launch: brand clearance, Partita IVA and invoicing, contracts, tenant isolation, payments, publication, backups and pilot tests.",
+    "releaseDate": "Release date: {date}",
+    "storage": "{amount} media storage"
   },
   "divisions": {
     "websites": "Websites",
@@ -85,7 +87,8 @@
   "error": {
     "title": "Page not found",
     "description": "This address does not match an available page.",
-    "home": "Go to home"
+    "home": "Go to home",
+    "services": "Explore services"
   },
   "theme": {
     "label": "Appearance",
@@ -155,7 +158,14 @@
     "no": "No",
     "previewEmpty": "No preview yet",
     "previewHelp": "Complete the example form to see the result here.",
-    "footer": "This is a development reference, not a customer workspace. All example values stay in the page and reset on reload."
+    "footer": "This is a development reference, not a customer workspace. All example values stay in the page and reset on reload.",
+    "swatches": {
+      "midnight": "Midnight",
+      "electric": "Electric blue",
+      "sky": "Sky blue",
+      "cloud": "Cloud",
+      "slate": "Slate"
+    }
   },
   "landing": {
     "hero": {
@@ -272,7 +282,7 @@
       "professional": "For businesses taking appointments.",
       "business": "For businesses selling online.",
       "booking": "Booking tools",
-      "commerce": "Online store · up to 100 products",
+      "commerce": "{count, plural, one {Online store · up to # product} other {Online store · up to # products}}",
       "details": "View plan details"
     },
     "portfolio": {

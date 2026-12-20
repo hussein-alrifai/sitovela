@@ -35,7 +35,7 @@
     "description": "Una piattaforma per creare e gestire siti professionali, appuntamenti e negozi online. Pensata per le piccole imprese italiane.",
     "cta": "Esplora il progetto",
     "secondary": "Scopri il modello",
-    "caption": "V0.04 · Navigazione pubblica e pagine dei servizi. Il servizio non è ancora disponibile al pubblico.",
+    "caption": "V0.05 · Localizzazione italiana e inglese. Il servizio non è ancora disponibile al pubblico.",
     "modelTitle": "Due modi per partire.",
     "modelIntro": "Un'unica piattaforma, con la libertà di scegliere quanto gestire in autonomia.",
     "selfTitle": "Costruiscilo tu",
@@ -52,9 +52,9 @@
     "status": "In sviluppo",
     "current": "Release attuale",
     "next": "Prossima release",
-    "nextTitle": "V0.05 — Localizzazione italiana e inglese",
-    "foundation": "V0.04 — Navigazione pubblica e pagine dei servizi",
-    "completed": "Navigazione responsive, sei aree di servizio, otto guide per settore, pagina chi siamo e percorso cliente in italiano e inglese.",
+    "nextTitle": "V0.06 — Prezzi e configuratore dei servizi",
+    "foundation": "V0.05 — Localizzazione italiana e inglese",
+    "completed": "Preferenza linguistica persistente, cambio lingua con mantenimento del percorso, metadati bilingui, formattazione condivisa e verifica delle traduzioni.",
     "pricingTitle": "Piani previsti",
     "pricingNote": "Prezzi di progetto, non acquistabili. Imposte applicabili, domini e servizi esterni esclusi. Le condizioni finali saranno validate prima del lancio.",
     "monthly": "al mese",
@@ -72,7 +72,9 @@
     "done": "Inclusa",
     "planned": "Prevista",
     "return": "Torna alla home",
-    "gates": "Prima del lancio: verifica del nome, Partita IVA e fatturazione, contratti, isolamento dei clienti, pagamenti, pubblicazione, backup e test pilota."
+    "gates": "Prima del lancio: verifica del nome, Partita IVA e fatturazione, contratti, isolamento dei clienti, pagamenti, pubblicazione, backup e test pilota.",
+    "releaseDate": "Data di rilascio: {date}",
+    "storage": "{amount} spazio media"
   },
   "divisions": {
     "websites": "Siti web",
@@ -85,7 +87,8 @@
   "error": {
     "title": "Pagina non trovata",
     "description": "L'indirizzo non corrisponde a una pagina disponibile.",
-    "home": "Vai alla home"
+    "home": "Vai alla home",
+    "services": "Esplora i servizi"
   },
   "theme": {
     "label": "Aspetto",
@@ -155,7 +158,14 @@
     "no": "No",
     "previewEmpty": "Nessuna anteprima",
     "previewHelp": "Completa il modulo per vedere qui il risultato.",
-    "footer": "Riferimento di sviluppo, non area clienti. I valori di esempio restano nella pagina e si azzerano al ricaricamento."
+    "footer": "Riferimento di sviluppo, non area clienti. I valori di esempio restano nella pagina e si azzerano al ricaricamento.",
+    "swatches": {
+      "midnight": "Blu notte",
+      "electric": "Blu elettrico",
+      "sky": "Azzurro",
+      "cloud": "Bianco nuvola",
+      "slate": "Ardesia"
+    }
   },
   "landing": {
     "hero": {
@@ -272,7 +282,7 @@
       "professional": "Per chi lavora con appuntamenti.",
       "business": "Per chi vende online.",
       "booking": "Strumenti di prenotazione",
-      "commerce": "Negozio online · fino a 100 prodotti",
+      "commerce": "{count, plural, one {Negozio online · fino a # prodotto} other {Negozio online · fino a # prodotti}}",
       "details": "Vedi i dettagli del piano"
     },
     "portfolio": {

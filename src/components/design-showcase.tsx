@@ -6,8 +6,8 @@ import { Alert, Badge, Button, Card, Checkbox, Field, Input, Select, Textarea } 
 import { Dialog } from "@/components/ui/dialog";
 
 const brandSwatches = [
-  ["Midnight", "#0A101C"], ["Electric blue", "#2459E0"], ["Sky blue", "#729BFF"],
-  ["Cloud", "#F5F7FB"], ["Slate", "#64748B"]
+  ["midnight", "#0A101C"], ["electric", "#2459E0"], ["sky", "#729BFF"],
+  ["cloud", "#F5F7FB"], ["slate", "#64748B"]
 ] as const;
 const semantic = ["bg", "surface", "text", "text-muted", "accent", "border"] as const;
 const sections = ["colors", "typography", "spacing", "controls", "feedback", "forms"] as const;
@@ -40,7 +40,7 @@ export function DesignShowcase() {
         <div className="swatches">
           {brandSwatches.map(([name,color])=><div className="swatch" key={name}>
             <div className="swatch-color" style={{"--swatch":color} as CSSProperties}/>
-            <div className="swatch-info"><strong>{name}</strong><code>{color}</code></div>
+            <div className="swatch-info"><strong>{t(`swatches.${name}`)}</strong><code>{color}</code></div>
           </div>)}
         </div>
         <div className="semantic-grid">
