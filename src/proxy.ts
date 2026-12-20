@@ -1,8 +1,35 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { languageCookie,preferredLocale } from "./i18n/preference";
-import { isPublicPath,localizedPath,localeFromPath } from "./i18n/paths";
-export function proxy(request: NextRequest) {
+import { isPublicPath,localizedPath,localeFromPath,stripLocale } from "./i18n/paths";
+import {getAuthSettings} from "./server/auth-settings";
+import {browserSessionClient,type AuthCookie} from "./server/auth-clients";
+import {authCookiePrefix} from "./config/auth";
+
+async function accountResponse(request:NextRequest){
+ const settings=getAuthSettings();
+ let response=NextResponse.next({request});
+ if(settings.mode==="live"&&request.cookies.getAll().some(c=>authCookiePrefix(c.name))){
+  try{
+   const pending=new Map<string,AuthCookie>();
+   const auth=browserSessionClient(settings,{
+    getAll:()=>request.cookies.getAll(),
+    setAll:values=>{
+     for(const cookie of values){pending.set(cookie.name,cookie);request.cookies.set(cookie.name,cookie.value)}
+     response=NextResponse.next({request});
+     for(const {name,value,options} of pending.values())response.cookies.set(name,value,{...options,httpOnly:true,secure:settings.secure,sameSite:"lax",path:"/"});
+    }
+   });
+   // Never authorize from getSession; this only refreshes storage before the page verifies user.
+   await auth.getUser();
+  }catch{/* account page independently fails closed */}
+ }
+ response.headers.set("Cache-Control","private, no-store");
+ response.headers.set("Referrer-Policy","no-referrer");
+ return response;
+}
+export async function proxy(request: NextRequest) {
   const path=request.nextUrl.pathname;
+  if(localeFromPath(path)&&stripLocale(path)==="/account")return accountResponse(request);
   if(!isPublicPath(path)){
     // A nested path with an unsupported locale can bypass the global fallback
     // under locale-specific root layouts. Route it internally to the same neutral 404.

@@ -8,6 +8,7 @@
 @import "../styles/pricing.css";
 @import "../styles/templates.css";
 @import "../styles/contact.css";
+@import "../styles/auth.css";
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 85px; }

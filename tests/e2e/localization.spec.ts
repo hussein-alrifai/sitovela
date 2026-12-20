@@ -35,7 +35,7 @@ test("switch retains repeated query keys and hash on home and nested page; no de
  await page.getByRole("link",{name:"Italiano",exact:true}).click();
  await expect(page.getByTestId("home-demo").getByLabel("Titolo di esempio")).toHaveValue("");
 });
-test("all 64 localized content pages contain correct self-canonical, alternates, titles and noindex",async({request})=>{
+test("all 74 localized content pages contain correct self-canonical, alternates, titles and noindex",async({request})=>{
  for(const locale of ["it","en"] as const){
   const responses=await Promise.all(publicPaths.map(path=>request.get(localizedPath(locale,path))));
   for(let i=0;i<responses.length;i++){

@@ -1,9 +1,9 @@
-# SitoVela — V0.08 · Contact, leads and quotation system
+# SitoVela — V0.09 · Authentication and account management
 
 **Private development milestone · 20 December 2026**  
 Founder: Hussein AlRifai
 
-SitoVela is a hybrid managed/self-service website-as-a-service platform intended for Italian small businesses. This repository implements milestones V0.01–V0.08 of the approved Founder’s Business and Product Plan. It is not a finished website builder or public launch.
+SitoVela is a hybrid managed/self-service website-as-a-service platform intended for Italian small businesses. This repository implements milestones V0.01–V0.09 of the approved Founder’s Business and Product Plan. It is not a finished website builder or public launch.
 
 ## Start here (Windows, macOS or Linux)
 
@@ -36,6 +36,9 @@ SitoVela is a hybrid managed/self-service website-as-a-service platform intended
 | `/{locale}/pricing` | Dedicated plan comparison, subscription/creation selections, optional services and live estimate |
 | `/{locale}/templates`, `/{locale}/templates/{id}` | Searchable gallery and eight interactive fictional previews |
 | `/{locale}/contact` | Contact, demo or quotation request with optional estimate context |
+| `/{locale}/login`, `/register`, `/verify-email`, `/forgot-password`, `/reset-password` | Bilingual account entry and recovery, read-only by default |
+| `/{locale}/account` | Verified private identity profile; redirects anonymous visitors |
+| `/api/auth` | Server-side Supabase Auth operations, disabled by default |
 | `/api/leads` | Same-origin, server-validated intake (demo by default) |
 | `/it/project`, `/en/project` | Planning-only pricing, service divisions and roadmap |
 | `/it/design`, `/en/design` | Interactive design-system documentation and local form demo |
@@ -67,6 +70,7 @@ For browser testing, run `npm run build`, then `npx playwright install chromium`
 ## Where to make changes
 
 - `src/config/brand.ts`: working brand, version and founder configuration.
+- `src/config/auth.ts`, `src/server/auth-*.ts`, `src/server/account-session.ts`, `src/components/auth-*.tsx`: verified identity and optional Supabase Auth. See [docs/AUTH.md](docs/AUTH.md).
 - `src/config/leads.ts`, `src/components/contact-form.tsx`, `src/server/lead-intake.ts`, `src/server/lead-settings.ts`: contact intake, validation and optional persistence/notification.
 - `supabase/migrations/20261220_008_lead_intake.sql`: optional isolated lead intake migration; see `docs/LEADS.md` before enabling.
 - `src/config/templates.ts`, `src/components/template-gallery.tsx`, `src/components/template-demo.tsx`, `src/styles/templates.css`: template catalog, gallery and interactive previews.
@@ -98,14 +102,14 @@ For browser testing, run `npm run build`, then `npx playwright install chromium`
 
 ## Important boundaries
 
-V0.08 defaults to a test-only enquiry workflow: no submission data is stored or emailed. Optional live intake requires the isolated Supabase migration, server-only environment variables, a reviewed privacy notice and protected deployment; see [docs/LEADS.md](docs/LEADS.md). Live mode saves enquiries, not binding quotations, payments or subscriptions. It does not authenticate users, create tenants, publish customer websites or represent a legally ready commercial platform. No Stripe account is needed. The planning prices and roadmap are informational only. No indexing is permitted; **noindex and robots.txt are not access control**.
+V0.09 defaults to read-only authentication (no accounts created) and a test-only enquiry workflow: no submission data is stored or emailed. Optional live intake requires the isolated Supabase migration, server-only environment variables, a reviewed privacy notice and protected deployment; see [docs/LEADS.md](docs/LEADS.md). Live mode saves enquiries, not binding quotations, payments or subscriptions. Optional protected live Auth supports email verification and password recovery; it does not create tenants, publish customer websites or represent a legally ready commercial platform. No Stripe account is needed. The planning prices and roadmap are informational only. No indexing is permitted; **noindex and robots.txt are not access control**.
 
 The code's marketing language should be read in the context of a development preview. We will not expose any real commercial onboarding until the complete release is validated.
 
 ## Next milestone
 
-V0.09 — Authentication and account management: verified business registration, sign-in and password recovery. The public pages are private development previews, not a fully functional sales funnel.
+V0.10 — Multi-tenant database foundation: begin organization, membership and tenant-scoped schema with access controls. The public pages are private development previews, not a fully functional sales funnel.
 
-## Upgrading from V0.07
+## Upgrading from V0.08
 
-Keep the existing Git repository and protected Vercel project. Extract the full replacement source into the existing project directory, keeping the existing `.git` and private `.env.local` (if present). Commit the updated source and lockfile, then run `npm ci` and `npm run check`. No migration or new environment variables are required for default demo mode. For opt-in live enquiry intake, follow [docs/LEADS.md](docs/LEADS.md). Optional `SITE_ORIGIN` sets absolute metadata URLs; leave it unset while the production hostname is undecided.
+Keep the existing Git repository and protected Vercel project. Extract the full replacement source into the existing project directory, keeping the existing `.git` and private `.env.local` (if present). Commit the updated source and lockfile, then run `npm ci` and `npm run check`. No migration or new environment variables are required for default demo mode. See [docs/AUTH.md](docs/AUTH.md) for optional protected auth setup and the email templates. For opt-in live enquiry intake, follow [docs/LEADS.md](docs/LEADS.md). Optional `SITE_ORIGIN` sets absolute metadata URLs; leave it unset while the production hostname is undecided.

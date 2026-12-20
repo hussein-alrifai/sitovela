@@ -1,4 +1,4 @@
-# V0.08 Architecture decisions
+# V0.09 Architecture decisions
 
 ## Approved specification
 
@@ -8,7 +8,7 @@ The founder's specification (version 1.0, 11 December 2026) defines hybrid creat
 
 The App Router uses a locale-specific root layout. The root proxy redirects to the remembered language or Italian; known unlocalized content routes use the same policy. Explicit localized routes are authoritative. Unsupported routes return real localized 404s or a bilingual global fallback. next-intl loads typed translation dictionaries by locale; ICU contracts and key parity are tested. Licensed, self-hosted Manrope and Inter variable fonts are bundled through Fontsource, with system font fallbacks.
 
-The project overview is a **read-only planning catalog**, not an entitlement engine. Money is represented in integer cents. The 52 roadmap milestones are kept in a central typed data module; the first eight milestones are marked included, all later milestones planned.
+The project overview is a **read-only planning catalog**, not an entitlement engine. Money is represented in integer cents. The 52 roadmap milestones are kept in a central typed data module; the first nine milestones are marked included, all later milestones planned.
 
 Public and private customer apps will eventually be separate route groups with authorization. No customer-facing workspace or privileged admin endpoint is exposed yet. Future Supabase tenant IDs, database policies, domain routing, cache isolation, Stripe Billing and Connect, file access, and publication states must be designed independently of this planning display. Client-side catalog information is not proof of a subscription.
 
@@ -62,3 +62,7 @@ V0.07 uses a single typed template catalog, reusing approved industry mappings. 
 ## Lead intake
 
 V0.08 adds one localized contact route and one Node server endpoint. The intake defaults to a no-persistence demo; optional protected live mode uses a narrow standalone Supabase table and invoker RPC restricted to the service role. The endpoint validates a bounded body, checks origin, rebuilds estimate snapshots and stores before attempting optional founder notification. Acknowledgement, idempotency and submission limits are enforced at intake. Authentication, tenant tables, CRM, formal quotation generation and notification retries remain separate later milestones. See [LEADS.md](LEADS.md).
+
+## Authentication identity
+
+V0.09 uses Supabase Auth identity, server-only SDKs and HttpOnly cookie sessions. Signup, email-code verification, password sign-in, recovery and profile changes use bounded same-origin requests. Account-only proxy refreshes session cookies; the account page and profile mutation verify provider user identity again, requiring confirmed email. Request-only recovery clients never publish a browser session. Identity metadata is not authorization. Auth is disabled by default and creates no tenant records; multi-tenant database and membership RLS follow in V0.10. See [AUTH.md](AUTH.md).

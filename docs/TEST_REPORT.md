@@ -1,16 +1,11 @@
-# V0.08 verification — 20 December 2026
+# V0.09 verification — 20 December 2026
 
-The verification covers the public UI, bilingual route catalog, validated intake, pricing snapshot, and optional persistence/notification adapter.
-
-| Check | Result |
+| Check | Coverage |
 |---|---|
-| ESLint and TypeScript | Passed on release source |
-| Unit suite | 44/44 passed on release source |
-| Production build | Passed on release source |
-| SQL migration and rerun | Executed in a local embedded PostgreSQL engine: roles, RLS/grants, new/duplicate/conflicting submissions, email limiter, retained rows checked |
-| Provider API adapter | Mocked HTTPS storage and notification success/failure, retries and limits checked |
-| Visual review | Contact page desktop dark/light and Italian mobile; overflow checks at 320, 390, 1150 and 1440 widths |
+| ESLint, TypeScript, unit tests (52), production build | `npm run check` |
+| Browser regressions (45) | `npm run test:e2e`: all prior public flows plus bilingual account preview, private redirects, no-store, rejected demo submissions and mobile layouts |
+| Isolated Auth integration (2) | `npm run test:auth-live`: real SDK requests and cookies against a fictional local-only provider; registration, confirmation, invalid code, profile, locale switch, logout, recovery, old/new password and origin checks; forged session rejected |
+| Route catalog | 74 public localized URLs, plus two protected localized account routes |
+| Database | No new SQL; V0.08 lead schema unchanged |
 
-The release browser suite includes the six new intake tests plus the 35 previous regression tests, covering 64 localized content URLs and noindex. See the accompanying release message for the final clean archive regression result.
-
-Live provider credentials, actual Supabase project and Resend delivery have not been tested or configured. Demo mode is default. No independent code/security audit, full WCAG certification, production abuse test or cross-browser certification has been performed. Protect the preview. The quote flow requests a manual review, not a binding quotation.
+See the accompanying release message for the clean archive test results. No real hosted Auth credentials or email delivery were configured/tested. Live Supabase settings, rate limits, privacy notice, SMTP, and a production security/abuse review must be verified before collecting real accounts. Demo mode is default. No independent audit, cross-browser certification or full WCAG certification. The isolated mock is strictly a test fixture.

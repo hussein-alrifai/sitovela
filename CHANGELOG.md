@@ -1,5 +1,12 @@
 # Changelog
 
+## V0.09 — Authentication and account management · 2026-12-20
+
+- Added bilingual sign in, register, verify email, forgot password, reset password, and a protected identity profile.
+- Supabase Auth uses server-side SDKs, verified provider identity, HttpOnly cookie refresh, exact-origin API, and code-only confirmation/recovery email templates.
+- Preview is read-only, real Auth is opt-in. No new SQL migration, organization/tenant records, admin roles, billing or workspace creation.
+- Nine of 52 milestones are included; 74 localized public URLs plus two protected account URLs remain noindex. Next: V0.10 multi-tenant database foundation.
+
 ## V0.08 — Contact, leads and quotation system · 2026-12-20
 
 - Added bilingual contact, guided demo and quotation request forms with explicit test mode, localized feedback and reference receipts.
