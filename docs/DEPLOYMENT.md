@@ -73,3 +73,7 @@ Follow [BUILDER.md](BUILDER.md) for the combined V0.12–22 SQL, verifier, optio
 ### V0.33 cumulative upgrade
 
 Follow [OPERATIONS.md](OPERATIONS.md) for the V0.22 → V0.33 SQL, read-only verifier, controlled test flags and existing Vercel hostname. Root package version 0.0.33. Do not rerun old migrations.
+
+### V0.44 cumulative upgrade
+
+Follow [GROWTH.md](GROWTH.md) for V0.33 → V0.44 migration and single-row verifier, Vercel flags and development tests. Package version 0.0.44.

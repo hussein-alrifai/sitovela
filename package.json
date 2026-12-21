@@ -1,8 +1,8 @@
 {
   "name": "sitovela",
-  "version": "0.0.33",
+  "version": "0.0.44",
   "private": true,
-  "description": "SitoVela V0.33 — Website builder and business operations preview",
+  "description": "SitoVela V0.44 — Commerce, content and growth development preview",
   "engines": {
     "node": "24.x"
   },
@@ -17,8 +17,9 @@
     "check": "npm run lint && npm run typecheck && npm test && npm run build",
     "test:translations": "vitest run tests/localization.test.ts",
     "test:auth-live": "playwright test -c playwright.auth-live.config.ts",
-    "test:database": "node tests/database/tenant-isolation.mjs && node tests/database/access-control.mjs && node tests/database/super-admin.mjs && node tests/database/site-builder.mjs && node tests/database/business-operations.mjs",
-    "test:operations-live": "playwright test -c playwright.operations.config.ts"
+    "test:database": "node tests/database/tenant-isolation.mjs && node tests/database/access-control.mjs && node tests/database/super-admin.mjs && node tests/database/site-builder.mjs && node tests/database/business-operations.mjs && node tests/database/commerce-growth.mjs",
+    "test:operations-live": "playwright test -c playwright.operations.config.ts",
+    "test:growth-live": "playwright test -c playwright.growth.config.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.2",
@@ -29,10 +30,11 @@
     "next": "16.5.3",
     "next-intl": "4.17.4",
     "next-themes": "0.4.6",
+    "qrcode": "^1.5.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "zod": "4.6.7",
-    "sharp": "0.35.6"
+    "sharp": "0.35.6",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.6.3",
@@ -40,6 +42,7 @@
     "@playwright/test": "1.66.1",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "22.20.8",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "eslint": "9.39.5",

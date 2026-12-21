@@ -3,7 +3,7 @@ import http from "node:http";
 import {readFile} from "node:fs/promises";
 import {randomUUID} from "node:crypto";
 import {makeTestDatabase,asRole,addTestUser,accessMigration,adminMigration,builderMigration} from "../database/fixture.mjs";
-const db=await makeTestDatabase();await db.exec(await accessMigration());await db.exec(await adminMigration());await db.exec(await builderMigration());await db.exec(await readFile(new URL("../../supabase/migrations/20261221_023_033_business_operations.sql",import.meta.url),"utf8"));
+const db=await makeTestDatabase();await db.exec(await accessMigration());await db.exec(await adminMigration());await db.exec(await builderMigration());await db.exec(await readFile(new URL("../../supabase/migrations/20261221_023_033_business_operations.sql",import.meta.url),"utf8"));await db.exec(await readFile(new URL("../../supabase/migrations/20261221_034_044_commerce_growth.sql",import.meta.url),"utf8"));
 const testLead=randomUUID();await db.query("insert into public.sitovela_lead_requests(request_id,reference,fingerprint,email_key,kind,locale,name,email,message) values ($1,$2,$3,$4,'contact','en','Demo Enquiry','enquiry@example.com','Fictional test lead for administration')",[randomUUID(),testLead,"a".repeat(64),"b".repeat(64)]);
 const users=new Map(),tokens=new Map(),refresh=new Map(),recovery=new Set(),objects=new Map();
 function response(res,status,body){res.writeHead(status,{"Content-Type":"application/json","Cache-Control":"no-store"});res.end(body===undefined?undefined:JSON.stringify(body))}
@@ -32,6 +32,14 @@ http.createServer(async(req,res)=>{
   if(!entry&&!isService&&!isAnon)return failure(res,"42501","Test session required",401);
   try{
    const result=await asRole(db,entry?"authenticated":isService?"service_role":"anon",entry?.record.id??null,async tx=>{
+    if(path==="/rest/v1/rpc/sitovela_growth_read"&&req.method==="POST")return (await tx.query("select public.sitovela_growth_read($1,$2) as result",[data.w,data.m])).rows[0].result;
+    if(path==="/rest/v1/rpc/sitovela_growth_write"&&req.method==="POST")return (await tx.query("select public.sitovela_growth_write($1,$2,$3,$4) as result",[data.w,data.m,data.op,JSON.stringify(data.v)])).rows[0].result;
+    if(path==="/rest/v1/rpc/sitovela_growth_public"&&req.method==="POST")return (await tx.query("select public.sitovela_growth_public($1,$2,$3,$4) as result",[data.s,data.k,data.l,data.slug])).rows[0].result;
+    if(path==="/rest/v1/rpc/sitovela_store_quote"&&req.method==="POST")return (await tx.query("select public.sitovela_store_quote($1,$2,$3) as result",[data.s,JSON.stringify(data.items),data.code])).rows[0].result;
+    if(path==="/rest/v1/rpc/sitovela_store_submit"&&req.method==="POST")return (await tx.query("select public.sitovela_store_submit($1,$2,$3,$4,$5,$6,$7) as result",[data.s,data.r,JSON.stringify(data.items),data.code,data.alias,data.fulfillment,data.expected_total])).rows[0].result;
+    if(path==="/rest/v1/rpc/sitovela_growth_view"&&req.method==="POST")return (await tx.query("select public.sitovela_growth_view($1) as result",[data.s])).rows[0].result;
+    if(path==="/rest/v1/rpc/sitovela_support_admin_read"&&req.method==="POST")return (await tx.query("select public.sitovela_support_admin_read() as result",[])).rows[0].result;
+    if(path==="/rest/v1/rpc/sitovela_support_admin_change"&&req.method==="POST")return (await tx.query("select public.sitovela_support_admin_change($1,$2,$3,$4) as result",[data.t,data.expected,data.next_state,data.body])).rows[0].result;
     if(path==="/rest/v1/rpc/sitovela_create_starter"&&req.method==="POST")return (await tx.query("select public.sitovela_create_starter($1,$2,$3,$4,$5) as result",[data.p_workspace,data.p_request,data.p_name,data.p_locale,JSON.stringify(data.p_document)])).rows[0].result;
     if(path==="/rest/v1/rpc/sitovela_operations_read"&&req.method==="POST")return (await tx.query("select public.sitovela_operations_read($1,$2) as result",[data.w,data.m])).rows[0].result;
     if(path==="/rest/v1/rpc/sitovela_operations_write"&&req.method==="POST")return (await tx.query("select public.sitovela_operations_write($1,$2,$3,$4) as result",[data.w,data.m,data.op,JSON.stringify(data.v)])).rows[0].result;

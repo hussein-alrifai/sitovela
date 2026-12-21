@@ -15,3 +15,5 @@ next-env.d.ts
 test-results-auth-live/
 
 test-results-operations-live/
+
+test-results-growth-live/

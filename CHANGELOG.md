@@ -1,5 +1,9 @@
 # Changelog
 
+## V0.44 — 21 December 2026
+
+V0.34–V0.44: server-authoritative test checkout, Connect sandbox, order and stock transitions, published QR menus, blog drafts/publication, aggregate analytics, SEO metadata, scoped coupons, in-app notifications, customer/founder support and usage/domain records. Added 12 private tables, 10 scoped RPCs and an active-order downgrade guard. All new public actions are opt-in. Test-only checkout, no real payments, shipping/refund transfers, or commercial authorization. See docs/GROWTH.md.
+
 ## V0.33 — 21 December 2026
 
 Cumulative development release (V0.22.1, V0.23–V0.33). Privacy/cookie/development terms in Italian and English; final Forge/Pulse templates; atomic starter drafts; managed onboarding and founder queue; verified-domain request workflow; Stripe test checkout/webhook/portal; non-fiscal draft preparation; CRM, staff availability, appointments and test booking requests; inventory and opt-in public catalogue. Added 15 private tables without direct app-role table access. External integrations remain separately disabled unless configured and tested. No real payment, fiscal submission, order checkout or commercial launch. See docs/OPERATIONS.md.

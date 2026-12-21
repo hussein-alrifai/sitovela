@@ -7,7 +7,7 @@ const templatePhoto={studio:"studio",tavola:"restaurant",frame:"photographer",fo
 const navLabel:Record<SiteLocale,string>={it:"Navigazione del sito",en:"Website navigation",fr:"Navigation du site",de:"Website-Navigation",es:"Navegación del sitio"};
 const languageLabel:Record<SiteLocale,string>={it:"Lingue del sito",en:"Website languages",fr:"Langues du site",de:"Website-Sprachen",es:"Idiomas del sitio"};
 function onAccent(hex:string){const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);const l=.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];return (l+.05)/.05>=4.5?"#000000":"#ffffff"}
-type Props={site:string;document:SiteDocument;page:SitePage;published:boolean;tools?:{booking:boolean;catalog:boolean;origin:string};onNavigate?:(locale:SiteLocale,slug:string)=>void};
+type Props={site:string;document:SiteDocument;page:SitePage;published:boolean;tools?:{booking:boolean;catalog:boolean;menu?:boolean;blog?:boolean;origin:string};onNavigate?:(locale:SiteLocale,slug:string)=>void};
 function SiteImage({site,id,alt,published,className}:{site:string;id:string;alt:string;published:boolean;className?:string}){
  // Only the scoped immutable WebP media endpoint is used; arbitrary URLs are never accepted as image sources.
  // eslint-disable-next-line @next/next/no-img-element
@@ -39,7 +39,7 @@ export function WebsiteRenderer({site,document:doc,page,published,onNavigate,too
  const Content=published?"main":"div";
  return <div className="rendered-site" data-published={published?"true":"false"} data-template={doc.template} data-palette={brand.palette} data-font={brand.font} data-radius={brand.radius} style={styles} lang={locale}>
   <header className="rendered-site-header"><a className="site-brand" href={siteHref(site,locale,"home")} onClick={published?undefined:e=>navigate(e,locale,"home")}>{brand.logo?<SiteImage site={site} id={brand.logo} alt={brand.name} published={published}/>:<span>{brand.name}</span>}</a>
-   <nav aria-label={navLabel[locale]}>{pages.filter(p=>p.nav).map(p=>pageLink(locale,p.slug,p.title,undefined,p.slug===page.slug))}{published&&tools?.booking&&<a href={tools.origin+"/s/"+site+"/"+locale+"/tools/booking"}>{locale==="it"?"Prenotazioni":"Booking"}</a>}{published&&tools?.catalog&&<a href={tools.origin+"/s/"+site+"/"+locale+"/tools/catalog"}>{locale==="it"?"Catalogo":"Catalogue"}</a>}</nav>
+   <nav aria-label={navLabel[locale]}>{pages.filter(p=>p.nav).map(p=>pageLink(locale,p.slug,p.title,undefined,p.slug===page.slug))}{published&&tools?.booking&&<a href={tools.origin+"/s/"+site+"/"+locale+"/tools/booking"}>{locale==="it"?"Prenotazioni":"Booking"}</a>}{published&&tools?.catalog&&<a href={tools.origin+"/s/"+site+"/"+locale+"/tools/catalog"}>{locale==="it"?"Catalogo":"Catalogue"}</a>}{published&&tools?.menu&&<a href={tools.origin+"/s/"+site+"/"+locale+"/tools/menu"}>Menu</a>}{published&&tools?.blog&&<a href={tools.origin+"/s/"+site+"/"+locale+"/tools/blog"}>Blog</a>}</nav>
    {langs.length>1&&<nav className="site-languages" aria-label={languageLabel[locale]}>{langs.map(l=>pageLink(l,doc.pages.some(p=>p.locale===l&&p.slug===page.slug)?page.slug:"home",languageNames[l],undefined,l===locale))}</nav>}
   </header>
   {brand.tagline&&<div className="site-tagline">{brand.tagline}</div>}

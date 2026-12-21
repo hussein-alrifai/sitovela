@@ -1,9 +1,11 @@
-# SitoVela — V0.33 · Website builder and business operations
+# SitoVela — V0.44 · Commerce, content and growth
 
-**Private development milestone · 20 December 2026**  
+**Private development milestone · 21 December 2026**  
 Founder: Hussein AlRifai
 
-SitoVela is a hybrid managed/self-service website-as-a-service platform intended for Italian small businesses. This repository implements development milestones V0.01–V0.33 of the approved Founder’s Business and Product Plan. It is a private development release with a working scoped website editor and snapshot-based preview publication, not a commercial launch.
+SitoVela is a hybrid managed/self-service website-as-a-service platform intended for Italian small businesses. This repository implements development milestones V0.01–V0.44 of the approved Founder’s Business and Product Plan. It is a private development release with a working scoped website editor and snapshot-based preview publication, not a commercial launch.
+
+**Already on V0.33?** Follow [docs/GROWTH.md](docs/GROWTH.md) for the additive V0.44 migration, single-row verifier, feature gates and deployment steps. No live payments.
 
 ## Start here (Windows, macOS or Linux)
 
@@ -41,6 +43,11 @@ SitoVela is a hybrid managed/self-service website-as-a-service platform intended
 | `/api/auth` | Server-side Supabase Auth operations, disabled by default |
 | `/api/mfa` | Optional TOTP enrollment and step-up, disabled with workspace mode |
 | `/api/workspace` | Optional role-scoped provisioning and team access, disabled by default |
+| `/{locale}/workspace/growth?workspace={id}` | Plan-scoped commerce, content, reporting, notifications, support and usage workspace |
+| `/{locale}/admin/support` | MFA-verified founder support desk |
+| `/s/{site}/{lang}/tools/{catalog,menu,blog}` | Opt-in public catalogue/test cart, restaurant menu and published articles |
+| `/s/{site}/{lang}/tools/blog/{post}` | Published plain-text article |
+| `/api/growth`, `/api/public-growth`, `/api/support-admin`, `/api/menu-qr` | Scoped growth mutations, public test quote/submission/count, founder support and QR download |
 | `/api/leads` | Same-origin, server-validated intake (demo by default) |
 | `/it/project`, `/en/project` | Planning-only pricing, service divisions and roadmap |
 | `/it/design`, `/en/design` | Interactive design-system documentation and local form demo |
@@ -66,6 +73,7 @@ Follow [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Use a private GitHub repository
 | `npm start` | Run built application |
 | `npm run check` | Lint, typecheck, unit tests and production build |
 | `npm run test:database` | Local PostgreSQL security fixture and migration tests |
+| `npm run test:growth-live` | Browser flow with local fictional provider: checkout, menu QR, blog and support |
 | `npm run test:auth-live` | Browser integration with fictional Auth/REST provider backed by local PostgreSQL |
 | `npm run test:e2e` | Browser smoke tests against a production build; install Chromium first |
 
@@ -108,7 +116,7 @@ For browser testing, run `npm run build`, then `npx playwright install chromium`
 
 ## Important boundaries
 
-V0.33 defaults to read-only authentication (no accounts created) and a test-only enquiry workflow: no submission data is stored or emailed. Optional live intake requires the isolated Supabase migration, server-only environment variables, a reviewed privacy notice and protected deployment; see [docs/LEADS.md](docs/LEADS.md). Live mode saves enquiries, not binding quotations, payments or subscriptions. Optional protected live Auth supports email verification and password recovery; optional workspaces, team access and entitlements require V0.10 and V0.11 migrations and WORKSPACE_MODE=live. See docs/ACCESS.md. Founder-only administration requires the V0.12 migration, explicit verified role bootstrap, ADMIN_MODE=live and authenticator verification. See [docs/ADMIN.md](docs/ADMIN.md). Publishing is opt-in for authorized protected previews; there is no commercial readiness. No Stripe account is needed for demo or non-billing development. V0.33 adds optional test-only Stripe checkout and portal, managed project requests, CRM, appointments, fiscal preparation and inventory. No live payments. The planning prices and roadmap are informational only. No indexing is permitted; **noindex and robots.txt are not access control**.
+V0.44 defaults to read-only authentication (no accounts created) and a test-only enquiry workflow: no submission data is stored or emailed. Optional live intake requires the isolated Supabase migration, server-only environment variables, a reviewed privacy notice and protected deployment; see [docs/LEADS.md](docs/LEADS.md). Live mode saves enquiries, not binding quotations, payments or subscriptions. Optional protected live Auth supports email verification and password recovery; optional workspaces, team access and entitlements require V0.10 and V0.11 migrations and WORKSPACE_MODE=live. See docs/ACCESS.md. Founder-only administration requires the V0.12 migration, explicit verified role bootstrap, ADMIN_MODE=live and authenticator verification. See [docs/ADMIN.md](docs/ADMIN.md). Publishing is opt-in for authorized protected previews; there is no commercial readiness. No Stripe account is needed for demo or non-billing development. V0.33 adds optional test-only Stripe checkout and portal, managed project requests, CRM, appointments, fiscal preparation and inventory. No live payments. The planning prices and roadmap are informational only. No indexing is permitted; **noindex and robots.txt are not access control**.
 
 The code's marketing language should be read in the context of a development preview. We will not expose any real commercial onboarding until the complete release is validated.
 
