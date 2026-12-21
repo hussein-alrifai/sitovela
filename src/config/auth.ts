@@ -24,7 +24,7 @@ export const authRequestSchema=z.discriminatedUnion("operation",[
 });
 export type AuthRequest=z.infer<typeof authRequestSchema>;
 export type AuthOperation=AuthRequest["operation"];
-export const authResultKeys=["signed_in","check_email","password_changed","password_changed_local","profile_saved","signed_out","signed_out_local","invalid","invalid_credentials","invalid_code","not_authenticated","rate_limited","unavailable","forbidden","demo","configuration"] as const;
+export const authResultKeys=["signed_in","check_email","password_changed","password_changed_local","profile_saved","signed_out","signed_out_local","invalid","invalid_credentials","invalid_code","not_authenticated","rate_limited","unavailable","forbidden","demo","configuration","registration_closed"] as const;
 export type AuthResult=typeof authResultKeys[number];
 export const profileDisplay=(value:unknown,max:number)=>{
  const parsed=authText(max).safeParse(value);return parsed.success?parsed.data:"";

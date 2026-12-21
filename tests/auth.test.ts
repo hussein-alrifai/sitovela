@@ -53,6 +53,20 @@ describe("server authentication workflow",()=>{
   p.temporary.signUp.mockResolvedValueOnce({data:{user,session:{access_token:"test"}},error:null});
   expect(await executeAuth(payload,p as unknown as AuthPorts)).toEqual({status:"configuration",http:503});
  });
+ it("pauses signup at the server without contacting provider; existing login stays available",async()=>{
+  const p=ports(),create=vi.fn(()=>p as unknown as AuthPorts),signup={operation:"register",locale:"en",email,password:pass,confirmation:pass,name:"Sample",business:"Test",acknowledged:true};
+  const r=await handleAuth(req(signup),live,create,false);expect(r.status).toBe(403);expect(await r.json()).toEqual({status:"registration_closed"});expect(create).not.toHaveBeenCalled();
+  const signIn=await handleAuth(req({operation:"login",locale:"en",email,password:pass}),live,create,false);expect(signIn.status).toBe(200);expect(await signIn.json()).toEqual({status:"signed_in"});
+ });
+ it("reports provider throttling generically for signup, resend and recovery",async()=>{
+  const p=ports(),payload=authRequestSchema.parse({operation:"register",locale:"en",email,password:pass,confirmation:pass,name:"Sample",business:"Test",acknowledged:true});
+  p.temporary.signUp.mockResolvedValueOnce({data:{session:null},error:{status:429}});
+  expect(await executeAuth(payload,p as unknown as AuthPorts)).toEqual({status:"rate_limited",http:429});
+  p.temporary.resend.mockResolvedValueOnce({error:{status:429}});
+  expect(await executeAuth(authRequestSchema.parse({operation:"resend",locale:"en",email}),p as unknown as AuthPorts)).toEqual({status:"rate_limited",http:429});
+  p.temporary.resetPasswordForEmail.mockResolvedValueOnce({error:{status:429}});
+  expect(await executeAuth(authRequestSchema.parse({operation:"forgot",locale:"en",email}),p as unknown as AuthPorts)).toEqual({status:"rate_limited",http:429});
+ });
  it("requires a provider-verified email on login and verify; clears invalid sessions",async()=>{
   const p=ports(),payload=authRequestSchema.parse({operation:"login",locale:"en",email,password:pass});
   expect((await executeAuth(payload,p as unknown as AuthPorts)).status).toBe("signed_in");

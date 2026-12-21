@@ -17,14 +17,14 @@ test("language switch keeps route and plan prices", async ({page}) => {
   await expect(page.getByTestId("plan-essential")).toContainText("€19");
   await expect(page.getByTestId("plan-professional")).toContainText("€39");
   await expect(page.getByTestId("plan-business")).toContainText("€69");
-  await expect(page.locator(".roadmap li")).toHaveCount(52);
+  await expect(page.locator(".roadmap li")).toHaveCount(60);
   await page.getByRole("link",{name:"IT — Italiano",exact:true}).click();
   await expect(page).toHaveURL(/\/it\/project$/);
 });
 test("health and unsupported locales", async ({request}) => {
   const health = await request.get("/api/health");
   expect(health.ok()).toBeTruthy();
-  expect(await health.json()).toMatchObject({status:"ok",version:"0.52",commercialLaunch:false});
+  expect(await health.json()).toMatchObject({status:"ok",version:"0.60",commercialLaunch:false});
   expect((await request.get("/fr")).status()).toBe(404);
   expect((await request.get("/it/unknown")).status()).toBe(404);
   expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");

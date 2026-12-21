@@ -1,0 +1,412 @@
+[
+  {
+    "id": "DEP01",
+    "group": "deployment",
+    "en": "Build and HTTP health",
+    "it": "Build e salute HTTP",
+    "steps_en": "Check Vercel build, /api/health and both home pages; verify version, noindex and headers.",
+    "steps_it": "Controlla build Vercel, /api/health e le due home; verifica versione, noindex e header.",
+    "expected_en": "Healthy V0.60; commercialLaunch false; no unexpected redirect or error.",
+    "expected_it": "V0.60 sana; commercialLaunch false; nessun redirect o errore inatteso."
+  },
+  {
+    "id": "DEP02",
+    "group": "deployment",
+    "en": "Deployment protection",
+    "it": "Protezione deploy",
+    "steps_en": "Open canonical and preview URLs from a completely signed-out browser; check a private and published path.",
+    "steps_it": "Apri URL canonico e preview senza login; controlla un percorso privato e uno pubblicato.",
+    "expected_en": "Hosting denies unauthorized viewers; public RPC content is fictional only.",
+    "expected_it": "Hosting nega accessi non autorizzati; contenuti RPC pubblici solo fittizi."
+  },
+  {
+    "id": "DEP03",
+    "group": "deployment",
+    "en": "Migration and database grants",
+    "it": "Migrazione e permessi DB",
+    "steps_en": "Run the read-only V0.60 verification SQL after installing the migration.",
+    "steps_it": "Esegui il verificatore SQL di sola lettura dopo la migrazione.",
+    "expected_en": "One row with every guard true; prior data still present.",
+    "expected_it": "Una riga con tutti i controlli true; dati precedenti presenti."
+  },
+  {
+    "id": "DEP04",
+    "group": "deployment",
+    "en": "Configuration and pause controls",
+    "it": "Configurazione e sospensioni",
+    "steps_en": "Review server diagnostics; pause registration and public test actions, redeploy, then test authorized access.",
+    "steps_it": "Controlla diagnostica; sospendi registrazione e azioni pubbliche, ridistribuisci e prova accessi autorizzati.",
+    "expected_en": "Paused actions unavailable; existing login and records remain; no live payment keys.",
+    "expected_it": "Azioni sospese indisponibili; login e dati conservati; nessuna chiave live."
+  },
+  {
+    "id": "PUB01",
+    "group": "public",
+    "en": "Languages, navigation and appearance",
+    "it": "Lingue, navigazione e aspetto",
+    "steps_en": "Navigate all public sections in IT/EN; switch language, theme, mobile menu and missing route.",
+    "steps_it": "Naviga sezioni pubbliche IT/EN; cambia lingua, tema, menu mobile e percorso mancante.",
+    "expected_en": "Correct translation, no horizontal overflow, valid localized navigation and 404.",
+    "expected_it": "Traduzioni corrette, nessun overflow, navigazione e 404 localizzate."
+  },
+  {
+    "id": "PUB02",
+    "group": "public",
+    "en": "Pricing and estimates",
+    "it": "Prezzi e preventivi",
+    "steps_en": "Compare three plans, monthly/annual estimates and extras, share estimate into Contact.",
+    "steps_it": "Confronta tre piani, mensile/annuale e extra; apri il preventivo in Contatti.",
+    "expected_en": "Approved prices and selections are preserved; no real charge.",
+    "expected_it": "Prezzi e scelte conservati; nessun addebito reale."
+  },
+  {
+    "id": "PUB03",
+    "group": "public",
+    "en": "Eight template demonstrations",
+    "it": "Otto demo template",
+    "steps_en": "Open every template, resize previews and pass a chosen template to Pricing.",
+    "steps_it": "Apri ogni template, cambia dimensione e passa un template ai Prezzi.",
+    "expected_en": "All eight render; filters and handoff work, clearly fictional.",
+    "expected_it": "Tutti e otto visibili; filtri e passaggio funzionano, dati fittizi."
+  },
+  {
+    "id": "PUB04",
+    "group": "public",
+    "en": "Contact and founder lead review",
+    "it": "Contatto e gestione lead",
+    "steps_en": "Submit one fictional contact/quotation on authorized live intake or exercise demo safely; verify founder queue when live.",
+    "steps_it": "Invia una richiesta fittizia in modalità autorizzata o prova la demo; controlla la coda in live.",
+    "expected_en": "Correct receipt and no duplicate on retry; live entry scoped to founder.",
+    "expected_it": "Ricevuta corretta, nessun duplicato al retry; lead live solo fondatore."
+  },
+  {
+    "id": "AUTH01",
+    "group": "auth",
+    "en": "Registration and email confirmation",
+    "it": "Registrazione e conferma email",
+    "steps_en": "Using an eligible controlled mailbox, register and enter the received latest OTP; attempt sign-in before verification.",
+    "steps_it": "Con email autorizzata, registrati e inserisci ultimo OTP; prova login prima della verifica.",
+    "expected_en": "Unverified login denied; delivered code verifies; no immediate signup session.",
+    "expected_it": "Login non verificato negato; codice ricevuto valido; nessuna sessione immediata."
+  },
+  {
+    "id": "AUTH02",
+    "group": "auth",
+    "en": "Login, incorrect codes and logout",
+    "it": "Login, codici errati e logout",
+    "steps_en": "Try incorrect password/OTP, login, edit profile, logout and open Account again.",
+    "steps_it": "Prova password/OTP errati, login, modifica profilo, logout e riapri Account.",
+    "expected_en": "Neutral errors, saved profile, signed-out redirects; no credentials leaked.",
+    "expected_it": "Errori neutri, profilo salvato, redirect dopo logout; nessuna credenziale esposta."
+  },
+  {
+    "id": "AUTH03",
+    "group": "auth",
+    "en": "Recovery and session lifecycle",
+    "it": "Recupero e ciclo sessioni",
+    "steps_en": "Request recovery using a disposable test account; enter fresh code and change password.",
+    "steps_it": "Richiedi recupero per account di prova; usa codice recente e cambia password.",
+    "expected_en": "Old password fails; new password works; any unconfirmed revocation is disclosed.",
+    "expected_it": "Vecchia password non valida; nuova funziona; revoca non confermata segnalata."
+  },
+  {
+    "id": "AUTH04",
+    "group": "auth",
+    "en": "Authenticator and founder boundary",
+    "it": "Autenticatore e limite fondatore",
+    "steps_en": "Verify TOTP; compare normal customer, founder before MFA and founder after MFA.",
+    "steps_it": "Verifica TOTP; confronta cliente, fondatore prima e dopo MFA.",
+    "expected_en": "Admin and sensitive actions require correct role and MFA.",
+    "expected_it": "Admin e azioni sensibili richiedono ruolo corretto e MFA."
+  },
+  {
+    "id": "TEN01",
+    "group": "tenants",
+    "en": "Tenant data isolation",
+    "it": "Isolamento clienti",
+    "steps_en": "Create unrelated A and B workspaces; open A's exact private editor/data link while signed in as B.",
+    "steps_it": "Crea aree A e B separate; apri link privato di A da B.",
+    "expected_en": "B cannot read/edit A; no private fields disclosed.",
+    "expected_it": "B non legge/modifica A; nessun dato privato esposto."
+  },
+  {
+    "id": "TEN02",
+    "group": "tenants",
+    "en": "Team invitation and revocation",
+    "it": "Invito e revoca team",
+    "steps_en": "Invite controlled member as editor, accept with matching recipient, then revoke while member is signed in.",
+    "steps_it": "Invita membro editor, accetta con destinatario corretto, revoca durante sessione.",
+    "expected_en": "Correct permissions; wrong recipient denied; access revoked.",
+    "expected_it": "Permessi corretti; destinatario errato negato; accesso revocato."
+  },
+  {
+    "id": "TEN03",
+    "group": "tenants",
+    "en": "Plan quotas and downgrades",
+    "it": "Quote piani e downgrade",
+    "steps_en": "Assign fictional Essential/Professional/Business plans; exercise a seat/page/module cap and guarded downgrade.",
+    "steps_it": "Assegna piani di prova; verifica limite posti/pagine/moduli e downgrade protetto.",
+    "expected_en": "Restricted modules/quotas enforced server-side; active records preserved.",
+    "expected_it": "Limiti e moduli applicati dal server; dati attivi conservati."
+  },
+  {
+    "id": "BUILD01",
+    "group": "builder",
+    "en": "Template initialization",
+    "it": "Inizializzazione template",
+    "steps_en": "Create fictional draft from available template; exercise template switching on separate site and check language.",
+    "steps_it": "Crea bozza da template; prova cambio template su altro sito e lingua.",
+    "expected_en": "Atomic draft created; content preserved where supported.",
+    "expected_it": "Bozza creata atomicamente; contenuti conservati ove supportato."
+  },
+  {
+    "id": "BUILD02",
+    "group": "builder",
+    "en": "Editor, sections and settings",
+    "it": "Editor, sezioni e impostazioni",
+    "steps_en": "Edit brand, colors, navigation, text, page and block order; save and reload.",
+    "steps_it": "Modifica brand, colori, navigazione, testo, pagine e blocchi; salva e ricarica.",
+    "expected_en": "New saved revision displays consistently; UI works desktop/mobile.",
+    "expected_it": "Revisione salvata coerente; UI funziona desktop/mobile."
+  },
+  {
+    "id": "BUILD03",
+    "group": "builder",
+    "en": "Concurrent draft edits",
+    "it": "Modifiche bozza concorrenti",
+    "steps_en": "Open same draft in two tabs, save different edits in sequence without reloading second tab.",
+    "steps_it": "Apri bozza in due schede, salva modifiche diverse senza ricaricare seconda.",
+    "expected_en": "Stale save rejected or explicit conflict, no silent overwrite.",
+    "expected_it": "Salvataggio obsoleto respinto o conflitto esplicito, niente sovrascrittura silenziosa."
+  },
+  {
+    "id": "BUILD04",
+    "group": "builder",
+    "en": "Media upload and isolation",
+    "it": "Upload e isolamento media",
+    "steps_en": "Upload small harmless sample image, use in block; reject invalid file and B's access.",
+    "steps_it": "Carica immagine innocua, usala in blocco; rifiuta file non valido e accesso B.",
+    "expected_en": "Private ready object renders only in authorized context or published reference.",
+    "expected_it": "Oggetto privato visibile solo in contesto autorizzato o riferimento pubblicato."
+  },
+  {
+    "id": "BUILD05",
+    "group": "builder",
+    "en": "Publish, rollback and unpublish",
+    "it": "Pubblica, ripristina e ritira",
+    "steps_en": "Publish saved draft, edit without publishing, republish, rollback old snapshot, unpublish.",
+    "steps_it": "Pubblica bozza salvata, modifica senza pubblicare, ripubblica, ripristina e ritira.",
+    "expected_en": "Published snapshot isolated from draft; rollback works; unpublish denies new access.",
+    "expected_it": "Snapshot separato da bozza; ripristino funziona; ritiro nega nuovi accessi."
+  },
+  {
+    "id": "OPS01",
+    "group": "operations",
+    "en": "Managed projects",
+    "it": "Progetti gestiti",
+    "steps_en": "Create one managed-project request and advance it as founder through valid states.",
+    "steps_it": "Crea richiesta progetto gestito e avanza come fondatore negli stati validi.",
+    "expected_en": "Customer sees status; unauthorized admin or stale transition denied.",
+    "expected_it": "Cliente vede stato; admin non autorizzato o stato obsoleto negati."
+  },
+  {
+    "id": "OPS02",
+    "group": "operations",
+    "en": "CRM and contact archive",
+    "it": "CRM e archivio contatti",
+    "steps_en": "Create, update, reload and archive an explicitly fictional contact.",
+    "steps_it": "Crea, modifica, ricarica e archivia un contatto fittizio.",
+    "expected_en": "Correct changes and archived record; no cross-tenant access.",
+    "expected_it": "Modifiche corrette e record archiviato; nessun accesso tra clienti."
+  },
+  {
+    "id": "OPS03",
+    "group": "operations",
+    "en": "Staff, availability and bookings",
+    "it": "Staff, disponibilità e prenotazioni",
+    "steps_en": "Create staff and future time slot; double-book attempt; submit guest request and manually accept.",
+    "steps_it": "Crea staff e slot futuro; prova doppia prenotazione; invia e accetta richiesta ospite.",
+    "expected_en": "Overlap rejected; acceptance makes one appointment; cancellation works.",
+    "expected_it": "Sovrapposizione respinta; accettazione crea un appuntamento; annullamento funziona."
+  },
+  {
+    "id": "OPS04",
+    "group": "operations",
+    "en": "Catalogue and stock",
+    "it": "Catalogo e magazzino",
+    "steps_en": "Create product, record restock, reject negative stock, publish opted-in catalogue.",
+    "steps_it": "Crea prodotto, registra carico, rifiuta stock negativo, pubblica catalogo autorizzato.",
+    "expected_en": "Correct inventory; public data excludes exact stock/private fields.",
+    "expected_it": "Inventario corretto; dati pubblici senza stock esatto/campi privati."
+  },
+  {
+    "id": "OPS05",
+    "group": "operations",
+    "en": "Fiscal draft preparation",
+    "it": "Bozza fiscale",
+    "steps_en": "Create fictional fiscal profile and amount draft, review/export JSON, edit profile.",
+    "steps_it": "Crea profilo fiscale e bozza importo fittizi, revisiona/esporta JSON, modifica profilo.",
+    "expected_en": "Original draft snapshot unchanged, explicitly non-fiscal; no SdI transmission.",
+    "expected_it": "Snapshot invariato, esplicitamente non fiscale; nessun invio SdI."
+  },
+  {
+    "id": "COM01",
+    "group": "commerce",
+    "en": "Test cart and promotion",
+    "it": "Carrello e promozione di prova",
+    "steps_en": "Set product EUR 10, stock 8 and 10% coupon; quote two items and submit one test request.",
+    "steps_it": "Imposta prodotto 10 EUR, stock 8, coupon 10%; preventivo due pezzi e richiesta test.",
+    "expected_en": "Total EUR 18 for items, server recalculates; no actual payment.",
+    "expected_it": "Totale articoli 18 EUR, server ricalcola; nessun pagamento reale."
+  },
+  {
+    "id": "COM02",
+    "group": "commerce",
+    "en": "Order lifecycle and stock",
+    "it": "Ciclo ordine e magazzino",
+    "steps_en": "Confirm test order, verify stock, cancel or complete simulated order; test refund record once.",
+    "steps_it": "Conferma ordine test, verifica stock, annulla/completa; prova record rimborso una volta.",
+    "expected_en": "Stock transitions correct, retry safe; no money or carrier action.",
+    "expected_it": "Movimenti corretti, retry sicuro; nessuna azione finanziaria o corriere."
+  },
+  {
+    "id": "COM03",
+    "group": "commerce",
+    "en": "Restaurant menu and QR",
+    "it": "Menu ristorante e QR",
+    "steps_en": "Create menu dish in both supported site languages and scan generated QR on phone.",
+    "steps_it": "Crea piatto nelle lingue del sito e scansiona QR col telefono.",
+    "expected_en": "Published menu and language-specific canonical URL match.",
+    "expected_it": "Menu pubblicato e URL canonico della lingua corretti."
+  },
+  {
+    "id": "COM04",
+    "group": "commerce",
+    "en": "Blog and SEO",
+    "it": "Blog e SEO",
+    "steps_en": "Publish article, edit to draft then republish; modify metadata and inspect browser title.",
+    "steps_it": "Pubblica articolo, modifica bozza e ripubblica; modifica metadati e titolo.",
+    "expected_en": "Only published article public; metadata correct; preview noindex retained.",
+    "expected_it": "Solo articolo pubblicato pubblico; metadati corretti; noindex mantenuto."
+  },
+  {
+    "id": "COM05",
+    "group": "commerce",
+    "en": "Analytics choice and withdrawal",
+    "it": "Scelta e revoca statistiche",
+    "steps_en": "Enable site analytics, use fresh guest browser, decline, allow once, withdraw and reload.",
+    "steps_it": "Attiva statistiche sito, browser ospite nuovo, rifiuta, consenti una volta, revoca e ricarica.",
+    "expected_en": "No counts before allowance/after withdrawal; aggregate not unique visitors.",
+    "expected_it": "Nessun conteggio prima/dopo revoca; aggregato non visitatori unici."
+  },
+  {
+    "id": "COM06",
+    "group": "commerce",
+    "en": "Support and notifications",
+    "it": "Assistenza e notifiche",
+    "steps_en": "Open fictional support ticket; founder replies; inspect shared notification and mark read.",
+    "steps_it": "Apri ticket fittizio; fondatore risponde; controlla notifica e segna letta.",
+    "expected_en": "Scoped response and notification, no outbound email promise.",
+    "expected_it": "Risposta e notifica autorizzate, nessuna promessa email."
+  },
+  {
+    "id": "PAY01",
+    "group": "providers",
+    "en": "Stripe subscription sandbox",
+    "it": "Sandbox abbonamenti Stripe",
+    "steps_en": "With test keys only, open Stripe test Checkout, verify signed webhook, portal and cancellation.",
+    "steps_it": "Con sole chiavi test, apri Checkout test, verifica webhook firmato, portale e cancellazione.",
+    "expected_en": "Confirmed test state and deduplication; no paid entitlement or real funds.",
+    "expected_it": "Stato test e deduplica verificati; nessun accesso pagato o denaro reale."
+  },
+  {
+    "id": "PAY02",
+    "group": "providers",
+    "en": "Stripe Connect sandbox",
+    "it": "Sandbox Stripe Connect",
+    "steps_en": "Using sandbox data, start hosted onboarding, return and refresh; verify incomplete state.",
+    "steps_it": "Con dati sandbox, avvia onboarding esterno, torna e aggiorna; verifica stato incompleto.",
+    "expected_en": "Consistent test account reference; no charge/payout or legal approval.",
+    "expected_it": "Riferimento test coerente; nessun addebito/payout o approvazione legale."
+  },
+  {
+    "id": "DOM01",
+    "group": "providers",
+    "en": "Verified custom domain",
+    "it": "Dominio personalizzato verificato",
+    "steps_en": "Only after purchasing a test domain, verify DNS claim, Vercel attach and HTTPS routing.",
+    "steps_it": "Solo dopo acquisto dominio test, verifica DNS, associazione Vercel e instradamento HTTPS.",
+    "expected_en": "Only verified hostname resolves published site; canonical authentication unchanged.",
+    "expected_it": "Solo hostname verificato risolve sito; autenticazione canonica invariata."
+  },
+  {
+    "id": "PRIV01",
+    "group": "privacy",
+    "en": "Legal acknowledgement and exports",
+    "it": "Conferma documenti ed esportazioni",
+    "steps_en": "Open notices, acknowledge current revision, verify MFA and download own JSON and site export.",
+    "steps_it": "Apri documenti, conferma revisione, MFA e scarica JSON account e sito propri.",
+    "expected_en": "Receipt saved; downloads are scoped, not full backups.",
+    "expected_it": "Ricevuta salvata; download limitati, non backup completi."
+  },
+  {
+    "id": "PRIV02",
+    "group": "privacy",
+    "en": "Manual privacy request handling",
+    "it": "Gestione manuale richieste privacy",
+    "steps_en": "Submit fictional access and erasure request; review/cancel as allowed; do not delete live identity.",
+    "steps_it": "Invia richiesta fittizia accesso/cancellazione; revisiona/annulla se consentito; non eliminare identità live.",
+    "expected_en": "Request status works; erasure cannot be marked complete while identity exists.",
+    "expected_it": "Stati corretti; cancellazione non completabile con identità presente."
+  },
+  {
+    "id": "PRIV03",
+    "group": "privacy",
+    "en": "Pilot participation and feedback",
+    "it": "Partecipazione pilota e feedback",
+    "steps_en": "Invite matching tester email, accept after acknowledgement and MFA, submit blocking issue, reply and revoke.",
+    "steps_it": "Invita tester email corretta, accetta dopo conferma/MFA, invia problema, rispondi e revoca.",
+    "expected_en": "Feedback scoped; revocation blocks further submissions; hosting access separate.",
+    "expected_it": "Feedback autorizzato; revoca blocca ulteriori invii; accesso hosting separato."
+  },
+  {
+    "id": "REV01",
+    "group": "review",
+    "en": "Device, keyboard and accessibility",
+    "it": "Dispositivi, tastiera e accessibilità",
+    "steps_en": "Test mobile and desktop, both themes, keyboard-only, zoom and screen reader for main journeys.",
+    "steps_it": "Prova mobile/desktop, temi, sola tastiera, zoom e screen reader nei flussi principali.",
+    "expected_en": "No blocking keyboard/label/layout barriers; record actual manual results.",
+    "expected_it": "Nessuna barriera bloccante; registra risultati manuali reali."
+  },
+  {
+    "id": "REV02",
+    "group": "review",
+    "en": "Hosted performance and errors",
+    "it": "Prestazioni online ed errori",
+    "steps_en": "Measure actual protected deployment cold and warm on mobile; inspect console/network and Vercel logs.",
+    "steps_it": "Misura deploy protetto a freddo/caldo su mobile; esamina console/rete e log Vercel.",
+    "expected_en": "No unexpected failed requests; budgets agreed and measured under actual conditions.",
+    "expected_it": "Nessuna richiesta inattesa fallita; budget concordati e misurati."
+  },
+  {
+    "id": "REV03",
+    "group": "review",
+    "en": "Isolated hosted restore",
+    "it": "Ripristino hosting isolato",
+    "steps_en": "Back up Supabase DB and Storage separately; restore into distinct isolated project and verify references.",
+    "steps_it": "Backup DB e Storage separati; ripristina in progetto distinto isolato e controlla riferimenti.",
+    "expected_en": "Verified restoration without touching active project; document time and failures.",
+    "expected_it": "Ripristino verificato senza toccare progetto attivo; documenta tempi ed errori."
+  },
+  {
+    "id": "REV04",
+    "group": "review",
+    "en": "Commercial and independent reviews",
+    "it": "Revisioni commerciali e indipendenti",
+    "steps_en": "Obtain qualified legal/tax and security review, actual hosting/payment suitability and pilot remediation.",
+    "steps_it": "Ottieni revisioni legale/fiscale e sicurezza qualificate, idoneità hosting/pagamenti e correzioni pilota.",
+    "expected_en": "Evidence exists for each external gate; unresolved blockers remain blocked.",
+    "expected_it": "Evidenze per ciascun controllo esterno; criticità irrisolte restano bloccate."
+  }
+]

@@ -41,6 +41,6 @@ test("private beta, legal acknowledgement, scoped downloads, manual privacy and 
   await page.getByRole("link",{name:"IT — Italiano",exact:true}).click();await expect(page).toHaveURL(/\/it\/admin\/release$/);await expect(page.getByRole("heading",{name:"Centro controllo rilascio"})).toBeVisible();
   const timings=await c.evaluate(()=>{const t=performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming|undefined;return t?{domContentLoaded:t.domContentLoadedEventEnd,responseEnd:t.responseEnd,transferSize:t.transferSize}:null});
   await test.info().attach("local-navigation-timing",{body:JSON.stringify(timings),contentType:"application/json"});
-  const health=await page.request.get("/api/health");expect(await health.json()).toMatchObject({version:"0.52",commercialLaunch:false});expect(health.headers()["content-security-policy"]).toContain("object-src 'none'");
+  const health=await page.request.get("/api/health");expect(await health.json()).toMatchObject({version:"0.60",commercialLaunch:false});expect(health.headers()["content-security-policy"]).toContain("object-src 'none'");
  }finally{await other.close()}
 });

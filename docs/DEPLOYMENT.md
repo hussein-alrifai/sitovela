@@ -81,3 +81,7 @@ Follow [GROWTH.md](GROWTH.md) for V0.33 → V0.44 migration and single-row verif
 ### V0.52 cumulative upgrade
 
 Follow [RELEASE_CANDIDATE.md](RELEASE_CANDIDATE.md) from V0.44. Confirm package 0.0.52, apply additive migration, run one-row verifier, use RELEASE_MODE=live only in a protected test environment. Keep secrets server-only and real payments off.
+
+### V0.60 cumulative upgrade
+
+Use [VALIDATION_INSTALL.md](VALIDATION_INSTALL.md) and [VALIDATION_HANDBOOK.md](VALIDATION_HANDBOOK.md) for the incremental V0.52 to V0.60 migration, additive verifier, configuration, MFA QA centre, optional pauses and actual hosted functional tests. Keep all existing settings and records; no commercial launch.

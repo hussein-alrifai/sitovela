@@ -24,11 +24,11 @@ function PasswordField({name,label,autocomplete,minLength}:{name:string;label:st
  </span></label>
 }
 const operationFor:Record<AuthPage,AuthOperation>={"login":"login","register":"register","verify-email":"verify","forgot-password":"forgot","reset-password":"reset"};
-export function AuthForm({locale,page,mode,required,localLogout,privacyUrl}:{locale:Locale;page:AuthPage;mode:"demo"|"live"|"disabled";required?:boolean;localLogout?:boolean;privacyUrl?:string}){
+export function AuthForm({locale,page,mode,required,localLogout,privacyUrl,registrationPaused=false}:{locale:Locale;page:AuthPage;mode:"demo"|"live"|"disabled";required?:boolean;localLogout?:boolean;privacyUrl?:string;registrationPaused?:boolean}){
  const t=useTranslations("auth"),hydrated=useHydrated();
  const [busy,setBusy]=useState(false),[result,setResult]=useState<AuthResult|null>(null);
  const form=useRef<HTMLFormElement>(null),feedback=useRef<HTMLDivElement>(null),lock=useRef(false);
- const ready=hydrated&&mode==="live"&&!busy;
+ const ready=hydrated&&mode==="live"&&!busy&&!registrationPaused;
  const isRegister=page==="register",isLogin=page==="login",isVerify=page==="verify-email",isForgot=page==="forgot-password",isReset=page==="reset-password";
  const hasPassword=isLogin||isRegister||isReset;
  const showReceipt=result==="check_email"||result==="password_changed"||result==="password_changed_local";
@@ -55,6 +55,7 @@ export function AuthForm({locale,page,mode,required,localLogout,privacyUrl}:{loc
   <div className="auth-panel-heading"><h2>{t(`pages.${page}.title`)}</h2><p>{t(`pages.${page}.intro`)}</p></div>
   {localLogout&&<div className="auth-notice"><Info size={19}/><p>{t("results.signed_out_local")}</p></div>}{required&&<div className="auth-notice"><Info size={19}/><p>{t("accountRequired")}</p></div>}
   {mode!=="live"&&<div className="auth-notice" data-testid="auth-mode"><Info size={20}/><div><strong>{t(mode==="demo"?"demoTitle":"disabledTitle")}</strong><p>{t(mode==="demo"?"demoBody":"disabledBody")}</p></div></div>}
+  {registrationPaused&&<div className="auth-notice" role="status"><Info size={20}/><p>{t("results.registration_closed")}</p></div>}
   {showReceipt&&result?<div className="auth-receipt" data-testid="auth-receipt" ref={feedback} tabIndex={-1} role="status"><CheckCircle2 size={29}/><h3>{t(`results.${result}`)}</h3>
    {result==="check_email"?<><p>{t(isForgot?"recoveryCheck":"verifyCheck")}</p><Link className="button button-primary auth-submit" href={isForgot?"/reset-password":"/verify-email"}>{t(isForgot?"enterRecovery":"enterVerify")} <ArrowRight size={17}/></Link><button className="button button-ghost" type="button" onClick={()=>setResult(null)}>{t("backForm")}</button></>:<Link className="button button-primary auth-submit" href="/login">{t("backLogin")} <ArrowRight size={17}/></Link>}
   </div>:<form method="post" action="/api/auth" ref={form} onSubmit={submit} className="auth-form">

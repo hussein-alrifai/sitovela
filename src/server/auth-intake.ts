@@ -1,5 +1,6 @@
 import type {SupabaseClient,User} from "@supabase/supabase-js";
 import {authRequestSchema,type AuthRequest,type AuthResult} from "../config/auth";
+import {registrationOpen} from "./preview-controls";
 import type {AuthSettings} from "./auth-settings";
 type Auth=SupabaseClient["auth"];
 export type AuthPorts={session:Pick<Auth,"signInWithPassword"|"getUser"|"verifyOtp"|"updateUser"|"signOut">;temporary:Pick<Auth,"signUp"|"resend"|"resetPasswordForEmail"|"verifyOtp"|"updateUser"|"signOut"|"getUser">;clear:()=>void};
@@ -20,16 +21,17 @@ export async function executeAuth(input:AuthRequest,ports:AuthPorts):Promise<Out
    // Confirmation must be enabled in the provider. Never issue an app session from signup.
    if(data?.session){await temporary.signOut({scope:"global"}).catch(()=>{});return outcome("configuration",503)}
    // Do not distinguish already-registered addresses from new addresses.
+   if(error?.status===429)return outcome("rate_limited",429);
    if(error?.status&&error.status>=500)return outcome("unavailable",503);
    return outcome("check_email");
   }
   case "resend":{
    const {error}=await temporary.resend({type:"signup",email:input.email});
-   return error?.status&&error.status>=500?outcome("unavailable",503):outcome("check_email");
+   return error?.status===429?outcome("rate_limited",429):error?.status&&error.status>=500?outcome("unavailable",503):outcome("check_email");
   }
   case "forgot":{
    const {error}=await temporary.resetPasswordForEmail(input.email);
-   return error?.status&&error.status>=500?outcome("unavailable",503):outcome("check_email");
+   return error?.status===429?outcome("rate_limited",429):error?.status&&error.status>=500?outcome("unavailable",503):outcome("check_email");
   }
   case "login":{
    const {error}=await session.signInWithPassword({email:input.email,password:input.password});
@@ -80,12 +82,13 @@ async function readJson(request:Request):Promise<unknown>{
  const reader=request.body.getReader(),decoder=new TextDecoder("utf8",{fatal:true});let size=0,text="";
  try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>limit){await reader.cancel();throw new Error("size")}text+=decoder.decode(value,{stream:true})}return JSON.parse(text+decoder.decode())}finally{reader.releaseLock()}
 }
-export async function handleAuth(request:Request,settings:AuthSettings,createPorts:()=>AuthPorts){
+export async function handleAuth(request:Request,settings:AuthSettings,createPorts:()=>AuthPorts,canRegister=registrationOpen()){
  if(settings.mode!=="live")return json(settings.mode==="demo"?"demo":"configuration",503);
  if(request.headers.get("origin")!==settings.origin||request.headers.get("sec-fetch-site")==="cross-site")return json("forbidden",403);
  if(!/^application\/json(?:\s*;|$)/i.test(request.headers.get("content-type")??""))return json("invalid",415);
  let body:unknown;try{body=await readJson(request)}catch{return json("invalid",400)}
  const input=authRequestSchema.safeParse(body);if(!input.success)return json("invalid",400);
+ if(input.data.operation==="register"&&!canRegister)return json("registration_closed",403);
  let ports:AuthPorts|undefined;
  try{ports=createPorts();const result=await executeAuth(input.data,ports);return json(result.status,result.http)}catch{
   // Fail closed after a partially completed sign-in or verification.

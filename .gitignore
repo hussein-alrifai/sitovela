@@ -18,3 +18,9 @@ test-results-operations-live/
 
 test-results-growth-live/
 test-results-release-live/
+
+test-results-qa-live/
+test-results-pause-live/
+smoke-report*.json
+local-smoke*.json
+hosted-smoke*.json

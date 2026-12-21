@@ -1,7 +1,7 @@
 import {test,expect} from "@playwright/test";
-test("V0.52 private release centre is disabled by default; preview headers remain",async({request})=>{
- for(const path of ["/en/account/privacy","/it/admin/release"]){const r=await request.get(path);expect(r.status()).toBe(404);expect(r.headers()["x-robots-tag"]).toContain("noindex");expect(r.headers()["content-security-policy"]).toContain("frame-ancestors 'none'")}
- for(const path of ["/api/release","/api/release-admin"]){const r=await request.post(path,{data:{action:"read"}});expect(r.status()).toBe(503);expect(r.headers()["cache-control"]).toContain("no-store")}
+test("Release and QA centres is disabled by default; preview headers remain",async({request})=>{
+ for(const path of ["/en/account/privacy","/it/admin/release","/en/admin/qa"]){const r=await request.get(path);expect(r.status()).toBe(404);expect(r.headers()["x-robots-tag"]).toContain("noindex");expect(r.headers()["content-security-policy"]).toContain("frame-ancestors 'none'")}
+ for(const path of ["/api/release","/api/release-admin","/api/qa"]){const r=await request.post(path,{data:{action:"read"}});expect(r.status()).toBe(503);expect(r.headers()["cache-control"]).toContain("no-store")}
 });
 
 test("selected public routes have usable mobile layout, serious and critical axe checks and local navigation budget",async({page})=>{

@@ -3,6 +3,7 @@ import {getMessages,getTranslations,setRequestLocale} from "next-intl/server";
 import {notFound} from "next/navigation";
 import {isLocale} from "@/i18n/routing";
 import {localizedMetadata} from "@/i18n/metadata";
+import {registrationOpen} from "@/server/preview-controls";
 import {getAuthSettings} from "@/server/auth-settings";
 import {Breadcrumbs} from "@/components/public-content";
 import {SiteFooter} from "@/components/site-footer";
@@ -34,7 +35,7 @@ export async function AuthPage({locale,page,required=false,localLogout=false}:{l
     <div className="auth-aside-note"><ShieldCheck size={22}/><span>{t("scope")}</span></div>
    </aside>
    <div className="auth-panel">
-    <NextIntlClientProvider locale={locale} messages={{auth:messages.auth}}><AuthForm key={locale+":"+page} locale={locale} page={page} mode={settings.mode} required={required} localLogout={localLogout} privacyUrl={privacyUrl}/></NextIntlClientProvider>
+    <NextIntlClientProvider locale={locale} messages={{auth:messages.auth}}><AuthForm key={locale+":"+page} locale={locale} page={page} mode={settings.mode} registrationPaused={page==="register"&&!registrationOpen()} required={required} localLogout={localLogout} privacyUrl={privacyUrl}/></NextIntlClientProvider>
    </div>
   </div>
  </main><SiteFooter/></>;

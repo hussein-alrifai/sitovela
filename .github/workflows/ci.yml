@@ -22,3 +22,5 @@ jobs:
       - run: npm run test:operations-live
       - run: npm run test:growth-live
       - run: npm run test:release-live
+      - run: npm run test:qa-live
+      - run: npm run test:pause-live

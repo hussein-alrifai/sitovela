@@ -37,7 +37,7 @@
     "description": "One platform for creating and managing professional websites, appointments and online stores. Designed for small Italian businesses.",
     "cta": "Explore the project",
     "secondary": "Discover the model",
-    "caption": "V0.52 · Controlled private beta release candidate. Not yet a commercial service.",
+    "caption": "V0.60 · Controlled validation release. Not yet a commercial service.",
     "modelTitle": "Two ways to get started.",
     "modelIntro": "One platform, with the freedom to decide how much you want to manage yourself.",
     "selfTitle": "Build it yourself",
@@ -55,7 +55,7 @@
     "current": "Current release",
     "next": "Next release",
     "nextTitle": "V1.0 — Commercial launch only after approval",
-    "foundation": "V0.52 — Private beta release candidate",
+    "foundation": "V0.60 — Controlled validation release",
     "completed": "Privacy request and export workflows, pilot invitations and feedback, release evidence control, test commerce and the website builder.",
     "pricingTitle": "Planned subscriptions",
     "pricingNote": "Planning prices only, not available for purchase. Applicable taxes, domains and external services excluded. Final conditions will be validated before launch.",
@@ -69,7 +69,7 @@
     "modules": "Six planned service divisions",
     "notActive": "Planned",
     "roadmapTitle": "Roadmap to launch",
-    "roadmapIntro": "The founder’s 52 development milestones. Included means implementation is present; independent security, hosted restore, live pilot and legal approval remain required before V1.0.",
+    "roadmapIntro": "The founder’s 52 original milestones and eight additional validation milestones. Included means implementation is present; independent security, hosted restore, live pilot and legal approval remain required before V1.0.",
     "allMilestones": "Show all milestones",
     "done": "Included",
     "planned": "Planned",
@@ -1321,8 +1321,8 @@
     "enterVerify": "Enter verification code",
     "enterRecovery": "Enter recovery code",
     "backForm": "Return to the form",
-    "verifyCheck": "If the address is eligible, a confirmation code will arrive by email. Use the latest code to verify your address. If you already have an account, sign in.",
-    "recoveryCheck": "If the address is eligible, a recovery code will arrive by email. Use it with your new password.",
+    "verifyCheck": "If the address is eligible and delivery is available, a confirmation code may arrive by email. This message does not confirm delivery. Use the latest code.",
+    "recoveryCheck": "If the address is eligible and delivery is available, a recovery code may arrive by email. This message does not confirm delivery.",
     "noJs": "Enable JavaScript to use the form.",
     "accountTitle": "My account",
     "accountDescription": "Manage your verified SitoVela identity and business contact profile.",
@@ -1393,7 +1393,8 @@
       "unavailable": "Authentication is temporarily unavailable. Please try again later.",
       "forbidden": "Use the approved SitoVela deployment to continue.",
       "demo": "Authentication is in preview mode. No account was created.",
-      "configuration": "Authentication is not fully configured. Contact the site operator."
+      "configuration": "Authentication is not fully configured. Contact the site operator.",
+      "registration_closed": "New registration is paused for controlled testing. Existing accounts can still sign in."
     }
   },
   "workspace": {

@@ -1,5 +1,17 @@
 # Changelog
 
+## V0.53–V0.60 — 21 December 2026
+
+- V0.53: redacted configuration diagnostics, separating settings from observed provider health.
+- V0.54: optional registration and public test action pauses; not provider-side revocations.
+- V0.55: strict bounded JSON, neutral provider/rate-limit results, QA incident reference.
+- V0.56: additive private QA catalogue/evidence tables, two founder/AAL2 RPCs, scoped grants, idempotency, stale-retest guard and deployment identity.
+- V0.57: bilingual 41-case checklist, append-only retests, separate hosted and local outcomes.
+- V0.58: founder validation centre with latest results, history, archive exports, and manual external-review readiness.
+- V0.59: bounded 53-request read-only HTTP checks and automated runner tests.
+- V0.60: cumulative tests, installation/verifier and operational validation handbook. No domain/SMTP/service change or commercial authorization; hosted tests outstanding.
+
+
 ## V0.52 — 21 December 2026
 
 V0.45–V0.52: versioned development terms acknowledgement, account/owner-site exports, optional analytics preference, privacy requests and manual erasure guard, scoped release APIs and baseline CSP, selected-route accessibility and local performance checks, local database backup/restore test, time-limited pilot invitations, pilot feedback/triage, and ten manual release evidence records. Six additive private tables and six scoped RPCs; commercial launch disabled. See docs/RELEASE_CANDIDATE.md. Real hosting, legal, tax, security, backup, accessibility, payment and pilot validation remain outstanding.

@@ -1,8 +1,8 @@
 {
   "name": "sitovela",
-  "version": "0.0.52",
+  "version": "0.0.60",
   "private": true,
-  "description": "SitoVela V0.52 — Controlled private beta release candidate",
+  "description": "SitoVela V0.60 \u2014 Controlled functional validation release",
   "engines": {
     "node": "24.x"
   },
@@ -14,13 +14,17 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build",
+    "check": "npm run lint && npm run typecheck && npm test && npm run test:smoke && npm run build",
     "test:translations": "vitest run tests/localization.test.ts",
     "test:auth-live": "playwright test -c playwright.auth-live.config.ts",
-    "test:database": "node tests/database/tenant-isolation.mjs && node tests/database/access-control.mjs && node tests/database/super-admin.mjs && node tests/database/site-builder.mjs && node tests/database/business-operations.mjs && node tests/database/commerce-growth.mjs && node tests/database/release-candidate.mjs",
+    "test:database": "node tests/database/tenant-isolation.mjs && node tests/database/access-control.mjs && node tests/database/super-admin.mjs && node tests/database/site-builder.mjs && node tests/database/business-operations.mjs && node tests/database/commerce-growth.mjs && node tests/database/release-candidate.mjs && node tests/database/validation.mjs",
     "test:operations-live": "playwright test -c playwright.operations.config.ts",
     "test:growth-live": "playwright test -c playwright.growth.config.ts",
-    "test:release-live": "playwright test -c playwright.release.config.ts"
+    "test:release-live": "playwright test -c playwright.release.config.ts",
+    "test:qa-live": "playwright test -c playwright.qa.config.ts",
+    "test:pause-live": "playwright test -c playwright.pause.config.ts",
+    "smoke": "node scripts/smoke.mjs",
+    "test:smoke": "node --test tests/smoke.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.2",

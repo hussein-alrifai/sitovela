@@ -5,7 +5,7 @@ type Demo={mode:"demo"};
 type Disabled={mode:"disabled"};
 type Live={mode:"live";origin:string;privacyUrl:string;dbUrl:string;dbKey:string;hashKey:string;notify?:{apiKey:string;from:string;to:string}};
 export type IntakeSettings=Demo|Disabled|Live;
-export function getIntakeSettings(env:NodeJS.ProcessEnv=process.env):IntakeSettings{
+export function getIntakeSettings(env:Record<string,string|undefined>=process.env):IntakeSettings{
  if(!env.LEAD_INTAKE_MODE||env.LEAD_INTAKE_MODE==="demo")return {mode:"demo"};
  if(env.LEAD_INTAKE_MODE!=="live")return {mode:"disabled"};
  try{

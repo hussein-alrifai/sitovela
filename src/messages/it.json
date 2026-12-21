@@ -37,7 +37,7 @@
     "description": "Una piattaforma per creare e gestire siti professionali, appuntamenti e negozi online. Pensata per le piccole imprese italiane.",
     "cta": "Esplora il progetto",
     "secondary": "Scopri il modello",
-    "caption": "V0.52 · Release candidate per beta privata controllata. Il servizio non è ancora commerciale.",
+    "caption": "V0.60 · Rilascio di validazione controllata. Il servizio non è ancora commerciale.",
     "modelTitle": "Due modi per partire.",
     "modelIntro": "Un'unica piattaforma, con la libertà di scegliere quanto gestire in autonomia.",
     "selfTitle": "Costruiscilo tu",
@@ -55,7 +55,7 @@
     "current": "Release attuale",
     "next": "Prossima release",
     "nextTitle": "V1.0 — Lancio commerciale solo dopo approvazione",
-    "foundation": "V0.52 — Release candidate per beta privata",
+    "foundation": "V0.60 — Rilascio di validazione controllata",
     "completed": "Richieste privacy ed esportazione, inviti e feedback pilota, controllo delle evidenze di rilascio, commercio di prova ed editor di siti.",
     "pricingTitle": "Piani previsti",
     "pricingNote": "Prezzi di progetto, non acquistabili. Imposte applicabili, domini e servizi esterni esclusi. Le condizioni finali saranno validate prima del lancio.",
@@ -69,7 +69,7 @@
     "modules": "Sei aree di servizio previste",
     "notActive": "In pianificazione",
     "roadmapTitle": "Roadmap fino al lancio",
-    "roadmapIntro": "Le 52 tappe di sviluppo del fondatore. Inclusa significa che l’implementazione è presente; verifiche indipendenti, ripristino hosting, test pilota reali e approvazione legale restano necessari per V1.0.",
+    "roadmapIntro": "Le 52 tappe originali e otto ulteriori tappe di validazione. Inclusa significa che l’implementazione è presente; verifiche indipendenti, ripristino hosting, test pilota reali e approvazione legale restano necessari per V1.0.",
     "allMilestones": "Mostra tutte le tappe",
     "done": "Inclusa",
     "planned": "Prevista",
@@ -1321,8 +1321,8 @@
     "enterVerify": "Inserisci il codice di verifica",
     "enterRecovery": "Inserisci il codice di recupero",
     "backForm": "Torna al modulo",
-    "verifyCheck": "Se l’indirizzo è idoneo, riceverai un codice di conferma via email. Usa il codice più recente per verificare l’indirizzo. Se hai già un account, accedi.",
-    "recoveryCheck": "Se l’indirizzo è idoneo, riceverai un codice di recupero via email. Utilizzalo con la nuova password.",
+    "verifyCheck": "Se l’indirizzo è idoneo e l’invio è disponibile, potresti ricevere un codice di conferma. Questo messaggio non conferma la consegna. Usa il codice più recente.",
+    "recoveryCheck": "Se l’indirizzo è idoneo e l’invio è disponibile, potresti ricevere un codice di recupero. Questo messaggio non conferma la consegna.",
     "noJs": "Abilita JavaScript per utilizzare il modulo.",
     "accountTitle": "Il mio account",
     "accountDescription": "Gestisci la tua identità verificata SitoVela e il profilo di contatto aziendale.",
@@ -1393,7 +1393,8 @@
       "unavailable": "Autenticazione temporaneamente non disponibile. Riprova più tardi.",
       "forbidden": "Utilizza il sito SitoVela autorizzato per continuare.",
       "demo": "Autenticazione in anteprima. Nessun account è stato creato.",
-      "configuration": "Autenticazione non configurata completamente. Contatta il gestore del sito."
+      "configuration": "Autenticazione non configurata completamente. Contatta il gestore del sito.",
+      "registration_closed": "La registrazione è sospesa per i test controllati. Gli account esistenti possono accedere."
     }
   },
   "workspace": {

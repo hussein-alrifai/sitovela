@@ -1,11 +1,11 @@
-# SitoVela — V0.52 · Controlled private beta release candidate
+# SitoVela — V0.60 · Controlled validation release
 
 **Private development milestone · 21 December 2026**  
 Founder: Hussein AlRifai
 
-SitoVela is a hybrid managed/self-service website-as-a-service platform intended for Italian small businesses. This repository implements development milestones V0.01–V0.52 of the approved Founder’s Business and Product Plan. It is a private development release with a working scoped website editor and snapshot-based preview publication, not a commercial launch.
+SitoVela is a hybrid managed/self-service website-as-a-service platform intended for Italian small businesses. This repository implements the original V0.01–V0.52 development roadmap and eight additional controlled validation milestones (V0.53–V0.60). It is a private development release with a working scoped website editor and snapshot-based preview publication, not a commercial launch.
 
-**Already on V0.44?** Follow [docs/RELEASE_CANDIDATE.md](docs/RELEASE_CANDIDATE.md) for the additive V0.52 migration, single-row verifier, privacy and pilot features, and protected rollout. No live payments. The 52 implementation milestones do not establish commercial readiness.
+**Already on V0.52?** Start with [docs/VALIDATION_INSTALL.md](docs/VALIDATION_INSTALL.md), then follow the full [founder validation handbook](docs/VALIDATION_HANDBOOK.md). The additive V0.60 migration installs 41 QA scenarios and the founder validation centre. No new required secrets. No live payments; functional and commercial readiness require actual evidence. If still on V0.44 install and verify V0.52 first.
 
 ## Start here (Windows, macOS or Linux)
 
@@ -24,7 +24,7 @@ SitoVela is a hybrid managed/self-service website-as-a-service platform intended
    npm run dev
    ```
 
-6. Open http://localhost:3000. You should land on the Italian home at `/it`. Try the interactive homepage preview. Switch to EN and select **The project** to inspect the approved planning prices and 52 milestones. Open **Templates** to explore all eight responsive demonstrations, then select **Configure this template** to take the template selection into Pricing. Open **Pricing** to compare the plans and configure a shareable estimate. Open **Design system** from the footer to test the bilingual component library; change the appearance setting to compare System, Light and Dark.
+6. Open http://localhost:3000. You should land on the Italian home at `/it`. Try the interactive homepage preview. Switch to EN and select **The project** to inspect the approved planning prices and 60 milestones. Open **Templates** to explore all eight responsive demonstrations, then select **Configure this template** to take the template selection into Pricing. Open **Pricing** to compare the plans and configure a shareable estimate. Open **Design system** from the footer to test the bilingual component library; change the appearance setting to compare System, Light and Dark.
 
 ## Routes
 
@@ -41,6 +41,8 @@ SitoVela is a hybrid managed/self-service website-as-a-service platform intended
 | `/{locale}/login`, `/register`, `/verify-email`, `/forgot-password`, `/reset-password` | Bilingual account entry and recovery, read-only by default |
 | `/{locale}/account` | Verified private profile, assigned workspaces, team and entitlements; redirects anonymous visitors |
 | `/{locale}/account/privacy` | Optional private privacy requests, data downloads, pilot participation and feedback |
+| `/{locale}/admin/qa` | Founder-only MFA validation centre, 41 test cases, hosted/local evidence, history, diagnostics and archive |
+| `/api/qa` | Founder-only scoped validation API; build-bound mutations and historical read-only exports |
 | `/{locale}/admin/release` | Optional founder-only MFA release evidence centre, privacy and pilot queues |
 | `/api/release`, `/api/release-admin` | Scoped, authenticated JSON operations, disabled by default |
 | `/api/auth` | Server-side Supabase Auth operations, disabled by default |
@@ -74,7 +76,10 @@ Follow [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Use a private GitHub repository
 | `npm run test:translations` | Translation key and ICU message contract validation |
 | `npm run build` | Create production build |
 | `npm start` | Run built application |
-| `npm run check` | Lint, typecheck, unit tests and production build |
+| `npm run check` | Lint, typecheck, unit tests, smoke-runner tests and production build |
+| `npm run smoke -- https://your-deployment.example` | Read-only GET checks of health, routes, status and headers |
+| `npm run test:qa-live` | Local simulated founder validation, build identity and evidence |
+| `npm run test:pause-live` | Local simulated registration/public-action pauses and existing-user access |
 | `npm run test:database` | Local PostgreSQL security fixture and migration tests |
 | `npm run test:growth-live` | Browser flow with local fictional provider: checkout, menu QR, blog and support |
 | `npm run test:auth-live` | Browser integration with fictional Auth/REST provider backed by local PostgreSQL |
@@ -96,7 +101,7 @@ For browser testing, run `npm run build`, then `npx playwright install chromium`
 - `src/components/pricing-experience.tsx`, `src/styles/pricing.css`: pricing and estimator UI.
 - `docs/PRICING.md`: calculation rules, exclusions and future integration boundaries.
 - `src/config/catalog.ts`: planned subscription values in cents, service divisions and template identifiers.
-- `src/config/roadmap.ts`: all 52 milestones, IT and EN.
+- `src/config/roadmap.ts`: all 60 milestones, IT and EN.
 - `src/messages/it.json`, `src/messages/en.json`: translation dictionaries.
 - `src/i18n/`: routing, translation loading, locale preference, metadata and shared formatters.
 - `docs/LOCALIZATION.md`: language behavior and authoring guide.
@@ -119,7 +124,7 @@ For browser testing, run `npm run build`, then `npx playwright install chromium`
 
 ## Important boundaries
 
-V0.52 defaults to read-only authentication (no accounts created) and a test-only enquiry workflow: no submission data is stored or emailed. Optional live intake requires the isolated Supabase migration, server-only environment variables, a reviewed privacy notice and protected deployment; see [docs/LEADS.md](docs/LEADS.md). Live mode saves enquiries, not binding quotations, payments or subscriptions. Optional protected live Auth supports email verification and password recovery; optional workspaces, team access and entitlements require V0.10 and V0.11 migrations and WORKSPACE_MODE=live. See docs/ACCESS.md. Founder-only administration requires the V0.12 migration, explicit verified role bootstrap, ADMIN_MODE=live and authenticator verification. See [docs/ADMIN.md](docs/ADMIN.md). Publishing is opt-in for authorized protected previews; there is no commercial readiness. No Stripe account is needed for demo or non-billing development. V0.33 adds optional test-only Stripe checkout and portal, managed project requests, CRM, appointments, fiscal preparation and inventory. No live payments. The planning prices and roadmap are informational only. No indexing is permitted; **noindex and robots.txt are not access control**.
+V0.60 defaults to read-only authentication (no accounts created) and a test-only enquiry workflow: no submission data is stored or emailed. Optional live intake requires the isolated Supabase migration, server-only environment variables, a reviewed privacy notice and protected deployment; see [docs/LEADS.md](docs/LEADS.md). Live mode saves enquiries, not binding quotations, payments or subscriptions. Optional protected live Auth supports email verification and password recovery; optional workspaces, team access and entitlements require V0.10 and V0.11 migrations and WORKSPACE_MODE=live. See docs/ACCESS.md. Founder-only administration requires the V0.12 migration, explicit verified role bootstrap, ADMIN_MODE=live and authenticator verification. See [docs/ADMIN.md](docs/ADMIN.md). Publishing is opt-in for authorized protected previews; there is no commercial readiness. No Stripe account is needed for demo or non-billing development. V0.33 adds optional test-only Stripe checkout and portal, managed project requests, CRM, appointments, fiscal preparation and inventory. No live payments. The planning prices and roadmap are informational only. No indexing is permitted; **noindex and robots.txt are not access control**.
 
 The code's marketing language should be read in the context of a development preview. We will not expose any real commercial onboarding until the complete release is validated.
 

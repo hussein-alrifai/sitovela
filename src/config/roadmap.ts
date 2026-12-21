@@ -50,10 +50,18 @@ const labels = [
   ["Local backup restoration and operational runbook", "Ripristino backup locale e procedure operative"],
   ["Private beta participation tools", "Strumenti di partecipazione alla beta privata"],
   ["Pilot feedback and correction workflow", "Flusso feedback pilota e correzioni"],
-  ["Commercial release candidate", "Release candidate commerciale"]
+  ["Commercial release candidate", "Release candidate commerciale"],
+  ["Private deployment configuration diagnostics", "Diagnostica configurazione deploy privato"],
+  ["Controlled registration and public test pause", "Sospensione registrazioni e azioni pubbliche test"],
+  ["Request validation and failure recovery", "Validazione richieste e recupero errori"],
+  ["Database evidence guards and build isolation", "Controlli evidenze database e isolamento build"],
+  ["Bilingual functional test catalogue and retests", "Catalogo test funzionali bilingue e retest"],
+  ["Founder validation dashboard and evidence export", "Dashboard verifica fondatore ed esportazione evidenze"],
+  ["Read-only deployment smoke runner", "Smoke test deploy in sola lettura"],
+  ["Cumulative regression and founder test handbook", "Regressione cumulativa e manuale test fondatore"]
 ] as const;
 
 export const roadmap = labels.map(([en, it], index) => ({
   version: `0.${String(index + 1).padStart(2, "0")}`,
-  en, it, status: index < 52 ? "included" : "planned"
+  en, it, status: index < 60 ? "included" : "planned"
 } as const));
