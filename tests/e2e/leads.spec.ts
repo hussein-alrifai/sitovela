@@ -17,7 +17,7 @@ test("bilingual contact navigation and complete default test enquiry",async({pag
  await expect(page.getByTestId("lead-receipt")).toContainText("Nothing was saved or emailed");
  await page.getByRole("button",{name:"Start another enquiry"}).click();
  await expect(page.getByLabel("Full name")).toHaveValue("");
- await page.getByRole("link",{name:"Italiano",exact:true}).click();
+ await page.getByRole("link",{name:"IT — Italiano",exact:true}).click();
  await expect(page).toHaveURL(/\/it\/contact$/);
  await expect(page.getByTestId("intake-mode")).toContainText("Modalità di test in sviluppo");
 });
@@ -28,9 +28,9 @@ test("pricing estimate hand-off preserves template, plan, extras and language",a
  await expect(page.getByTestId("contact-estimate")).toContainText("Atelier");
  await expect(page.getByTestId("contact-estimate")).toContainText("€1,267");
  await expect(page.getByRole("radio",{name:/Request a quotation/})).toBeChecked();
- await page.getByRole("link",{name:"Italiano",exact:true}).click();
+ await page.getByRole("link",{name:"IT — Italiano",exact:true}).click();
  await expect(page.getByTestId("contact-estimate")).toContainText("Atelier");
- await page.getByRole("link",{name:"English",exact:true}).click();
+ await page.getByRole("link",{name:"EN — English",exact:true}).click();
  await fill(page);
  await page.getByRole("checkbox",{name:"Include this configuration with my enquiry"}).uncheck();
  const requestPromise=page.waitForRequest(r=>r.url().endsWith("/api/leads")&&r.method()==="POST");

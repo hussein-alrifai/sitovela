@@ -45,15 +45,15 @@ const labels = [
   ["Domain, storage and usage monitoring", "Monitoraggio domini, archiviazione e utilizzo"],
   ["Legal documents and consent management", "Documenti legali e gestione consensi"],
   ["Data exports and account deletion", "Esportazione dati e cancellazione account"],
-  ["Security and tenant-isolation audit", "Audit sicurezza e isolamento dei clienti"],
-  ["Performance and accessibility audit", "Audit prestazioni e accessibilità"],
-  ["Backup restoration and operational testing", "Ripristino backup e test operativi"],
-  ["Complete private beta", "Beta privata completa"],
-  ["Pilot feedback and corrections", "Feedback pilota e correzioni"],
+  ["Local security and tenant-isolation verification", "Verifica locale sicurezza e isolamento clienti"],
+  ["Local performance and accessibility verification", "Verifica locale prestazioni e accessibilità"],
+  ["Local backup restoration and operational runbook", "Ripristino backup locale e procedure operative"],
+  ["Private beta participation tools", "Strumenti di partecipazione alla beta privata"],
+  ["Pilot feedback and correction workflow", "Flusso feedback pilota e correzioni"],
   ["Commercial release candidate", "Release candidate commerciale"]
 ] as const;
 
 export const roadmap = labels.map(([en, it], index) => ({
   version: `0.${String(index + 1).padStart(2, "0")}`,
-  en, it, status: index < 44 ? "included" : "planned"
+  en, it, status: index < 52 ? "included" : "planned"
 } as const));

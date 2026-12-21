@@ -1,5 +1,9 @@
 # Changelog
 
+## V0.52 — 21 December 2026
+
+V0.45–V0.52: versioned development terms acknowledgement, account/owner-site exports, optional analytics preference, privacy requests and manual erasure guard, scoped release APIs and baseline CSP, selected-route accessibility and local performance checks, local database backup/restore test, time-limited pilot invitations, pilot feedback/triage, and ten manual release evidence records. Six additive private tables and six scoped RPCs; commercial launch disabled. See docs/RELEASE_CANDIDATE.md. Real hosting, legal, tax, security, backup, accessibility, payment and pilot validation remain outstanding.
+
 ## V0.44 — 21 December 2026
 
 V0.34–V0.44: server-authoritative test checkout, Connect sandbox, order and stock transitions, published QR menus, blog drafts/publication, aggregate analytics, SEO metadata, scoped coupons, in-app notifications, customer/founder support and usage/domain records. Added 12 private tables, 10 scoped RPCs and an active-order downgrade guard. All new public actions are opt-in. Test-only checkout, no real payments, shipping/refund transfers, or commercial authorization. See docs/GROWTH.md.

@@ -15,7 +15,7 @@ test("auth preview has registration, verification, login and recovery links with
  await page.getByRole("link",{name:"I already have a code"}).click();
  await expect(page).toHaveURL(/\/en\/reset-password$/);
  await expect(page.getByLabel("New password",{exact:true})).toBeDisabled();
- await page.getByRole("link",{name:"Italiano",exact:true}).click();
+ await page.getByRole("link",{name:"IT — Italiano",exact:true}).click();
  await expect(page).toHaveURL(/\/it\/reset-password$/);await expect(page.getByTestId("auth-mode")).toContainText("Anteprima autenticazione");
 });
 test("private account redirects without authentication, all auth pages no-store and noindex",async({request})=>{

@@ -5,7 +5,7 @@ import { defaultLocale, isLocale, locales, type Locale } from "./routing";
 /** Public routes that already exist. Never redirect unknown paths or API/static assets. */
 export const publicPaths = ["/","/services","/solutions","/how-it-works","/about","/project","/pricing","/templates","/contact","/login","/register","/verify-email","/forgot-password","/reset-password","/design","/privacy","/cookies","/terms",
   ...serviceIds.map(serviceHref),...solutionIds.map(solutionHref),...templateIds.map(templateHref)] as const;
-const publicPathSet = new Set<string>([...publicPaths,"/account","/admin","/workspace"]);
+const publicPathSet = new Set<string>([...publicPaths,"/account","/account/privacy","/admin","/admin/release","/workspace"]);
 export function normalizePublicPath(path:string):string {
   return path.length>1&&path.endsWith("/")?path.slice(0,-1):path;
 }

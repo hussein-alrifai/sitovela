@@ -77,3 +77,7 @@ Follow [OPERATIONS.md](OPERATIONS.md) for the V0.22 → V0.33 SQL, read-only ver
 ### V0.44 cumulative upgrade
 
 Follow [GROWTH.md](GROWTH.md) for V0.33 → V0.44 migration and single-row verifier, Vercel flags and development tests. Package version 0.0.44.
+
+### V0.52 cumulative upgrade
+
+Follow [RELEASE_CANDIDATE.md](RELEASE_CANDIDATE.md) from V0.44. Confirm package 0.0.52, apply additive migration, run one-row verifier, use RELEASE_MODE=live only in a protected test environment. Keep secrets server-only and real payments off.

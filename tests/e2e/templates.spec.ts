@@ -9,10 +9,10 @@ test("gallery navigation, category filters, search and locale switch",async({pag
  await expect(page).toHaveURL(/type=store/);
  await expect(page.locator("[data-testid^=gallery-template-]")).toHaveCount(1);
  await expect(page.getByTestId("gallery-template-atelier")).toBeVisible();
- await page.getByRole("link",{name:"Italiano",exact:true}).click();
+ await page.getByRole("link",{name:"IT — Italiano",exact:true}).click();
  await expect(page).toHaveURL(/\/it\/templates\?type=store/);
  await expect(page.locator("[data-testid^=gallery-template-]")).toHaveCount(1);
- await page.getByRole("link",{name:"English",exact:true}).click();
+ await page.getByRole("link",{name:"EN — English",exact:true}).click();
  await page.getByRole("radio",{name:"All templates"}).click();
  await page.getByRole("searchbox",{name:"Search templates"}).fill("frame");
  await expect(page.locator("[data-testid^=gallery-template-]")).toHaveCount(1);
@@ -59,7 +59,7 @@ test("atelier's demo bag and persistent template-to-pricing conversion",async({p
  await expect(page.getByTestId("config-plan")).toHaveValue("business");
  await page.getByTestId("config-plan").selectOption("essential");
  await expect(page.getByTestId("selected-template").locator("p")).toBeVisible();
- await page.getByRole("link",{name:"Italiano",exact:true}).click();
+ await page.getByRole("link",{name:"IT — Italiano",exact:true}).click();
  await expect(page.getByTestId("selected-template")).toContainText("Atelier");
  await expect(page.getByTestId("config-plan")).toHaveValue("essential");
  await page.getByRole("button",{name:"Reimposta la stima"}).click();

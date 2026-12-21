@@ -22,8 +22,8 @@ test("registration, confirmation, provider-validated account, profile, logout an
  const cookies=(await context.cookies()).filter(c=>c.name.startsWith("sitovela-auth-v1"));expect(cookies.length).toBeGreaterThan(0);expect(cookies.every(c=>c.httpOnly&&c.sameSite==="Lax")).toBeTruthy();
  await page.reload();await expect(page.getByRole("heading",{level:1})).toContainText("Test Founder");
  await page.getByLabel("Full name").fill("Updated Founder");await page.getByRole("button",{name:"Save profile"}).click();await expect(page.getByRole("heading",{level:1})).toContainText("Updated Founder");
- await page.getByRole("link",{name:"Italiano",exact:true}).click();await expect(page).toHaveURL(/\/it\/account$/);await expect(page.getByRole("heading",{level:1})).toContainText("Updated Founder");
- await page.getByRole("link",{name:"English",exact:true}).click();await page.getByRole("button",{name:"Sign out",exact:true}).click();await expect(page).toHaveURL(/\/en\/login$/);
+ await page.getByRole("link",{name:"IT — Italiano",exact:true}).click();await expect(page).toHaveURL(/\/it\/account$/);await expect(page.getByRole("heading",{level:1})).toContainText("Updated Founder");
+ await page.getByRole("link",{name:"EN — English",exact:true}).click();await page.getByRole("button",{name:"Sign out",exact:true}).click();await expect(page).toHaveURL(/\/en\/login$/);
  expect((await context.cookies()).filter(c=>c.name.startsWith("sitovela-auth-v1")&&c.value)).toHaveLength(0);
  await page.goto("/en/account");await expect(page).toHaveURL(/\/en\/login\?reason=account/);
  await page.getByRole("link",{name:"Forgot your password?"}).click();await expect(page).toHaveURL(/\/en\/forgot-password$/);await page.getByLabel("Email address").fill(email);await page.getByRole("button",{name:"Send recovery code"}).click();await expect(page.getByTestId("auth-receipt")).toContainText("Check your email");

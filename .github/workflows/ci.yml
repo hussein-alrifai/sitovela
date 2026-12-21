@@ -21,3 +21,4 @@ jobs:
       - run: npm run test:auth-live
       - run: npm run test:operations-live
       - run: npm run test:growth-live
+      - run: npm run test:release-live

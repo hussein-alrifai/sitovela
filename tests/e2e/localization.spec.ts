@@ -7,14 +7,14 @@ test("Italian default; remembered language, explicit URLs and cookie-dependent r
  expect(first.status()).toBe(307);expect(first.headers().location).toContain("/it?source=first");
  expect(first.headers()["cache-control"]).toContain("no-store");expect(first.headers().vary).toContain("Cookie");
  await page.goto("/it");
- await page.getByRole("link",{name:"English",exact:true}).click();
+ await page.getByRole("link",{name:"EN — English",exact:true}).click();
  await expect(page).toHaveURL(/\/en$/);
  expect((await context.cookies()).find(c=>c.name===languageCookie)?.value).toBe("en");
  await page.goto("/?from=return");await expect(page).toHaveURL(/\/en\?from=return$/);
  await page.goto("/services/booking?campaign=one");await expect(page).toHaveURL(/\/en\/services\/booking\?campaign=one$/);
  await page.goto("/it/services/booking");await expect(page.locator("html")).toHaveAttribute("lang","it");
  expect((await context.cookies()).find(c=>c.name===languageCookie)?.value).toBe("en");
- await page.getByRole("link",{name:"Italiano",exact:true}).click();
+ await page.getByRole("link",{name:"IT — Italiano",exact:true}).click();
  expect((await context.cookies()).find(c=>c.name===languageCookie)?.value).toBe("it");
  await page.goto("/");await expect(page).toHaveURL(/\/it$/);
  await context.addCookies([{name:languageCookie,value:"fr",url:"http://127.0.0.1:3100"}]);
@@ -22,17 +22,17 @@ test("Italian default; remembered language, explicit URLs and cookie-dependent r
 });
 test("switch retains repeated query keys and hash on home and nested page; no demo state persistence",async({page})=>{
  await page.goto("/it?tag=one&tag=two&mode=preview#pricing");
- await page.getByRole("link",{name:"English",exact:true}).click();
+ await page.getByRole("link",{name:"EN — English",exact:true}).click();
  await expect(page).toHaveURL(/\/en\?tag=one&tag=two&mode=preview#pricing$/);
  await page.goto("/en/project?view=roadmap#roadmap");
- await page.getByRole("link",{name:"Italiano",exact:true}).click();
+ await page.getByRole("link",{name:"IT — Italiano",exact:true}).click();
  await expect(page).toHaveURL(/\/it\/project\?view=roadmap#roadmap$/);
  await expect(page.locator("html")).toHaveAttribute("lang","it");
  await page.goto("/it");await page.waitForLoadState("networkidle");await page.goto("/it#pricing");
  await expect(page).toHaveURL(/\/it#pricing$/);
- await page.getByRole("link",{name:"English",exact:true}).click();await expect(page).toHaveURL(/\/en#pricing$/);
+ await page.getByRole("link",{name:"EN — English",exact:true}).click();await expect(page).toHaveURL(/\/en#pricing$/);
  await page.getByTestId("home-demo").getByLabel("Example headline").fill("Temporary demo text");
- await page.getByRole("link",{name:"Italiano",exact:true}).click();
+ await page.getByRole("link",{name:"IT — Italiano",exact:true}).click();
  await expect(page.getByTestId("home-demo").getByLabel("Titolo di esempio")).toHaveValue("");
 });
 test("all 80 localized content pages contain correct self-canonical, alternates, titles and noindex",async({request})=>{
@@ -74,7 +74,7 @@ test("localized project dates, currency, storage and plural values display corre
  await page.goto("/en/project");
  await expect(page.getByText("Release date: 21 December 2026")).toBeVisible();
  await expect(page.getByTestId("plan-essential")).toContainText("5 pages");await expect(page.getByTestId("plan-essential")).toContainText("1 website language");await expect(page.getByTestId("plan-professional")).toContainText("2 GB media storage");
- await page.getByRole("link",{name:"Italiano",exact:true}).click();
+ await page.getByRole("link",{name:"IT — Italiano",exact:true}).click();
  await expect(page.getByText("Data di rilascio: 21 dicembre 2026")).toBeVisible();await expect(page.getByTestId("plan-professional")).toContainText("2 GB spazio media");
 });
 test("language links still work without JavaScript",async({browser})=>{
@@ -82,7 +82,7 @@ test("language links still work without JavaScript",async({browser})=>{
  try{
   const page=await context.newPage();
   await page.goto("/it/services/booking");
-  await page.getByRole("link",{name:"English",exact:true}).click();
+  await page.getByRole("link",{name:"EN — English",exact:true}).click();
   await expect(page).toHaveURL(/\/en\/services\/booking$/);
   await expect(page.locator("html")).toHaveAttribute("lang","en");
   expect((await context.cookies()).find(c=>c.name===languageCookie)).toBeUndefined();

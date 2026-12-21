@@ -15,7 +15,7 @@ test("desktop disclosure menus support keyboard navigation, Escape, outside clic
  await services.click();await nav.getByRole("link",{name:"Booking Manage appointments"}).click();
  await expect(page).toHaveURL(/\/en\/services\/booking$/);
  await expect(page.getByRole("heading",{level:1})).toContainText("Make time work");
- await page.getByRole("link",{name:"Italiano",exact:true}).click();
+ await page.getByRole("link",{name:"IT — Italiano",exact:true}).click();
  await expect(page).toHaveURL(/\/it\/services\/booking$/);
  await expect(page.getByRole("heading",{level:1})).toContainText("Fai lavorare il tempo");
  await expect(page).toHaveTitle(/Prenotazioni/);

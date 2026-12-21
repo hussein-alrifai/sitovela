@@ -32,7 +32,7 @@ test("annual managed config, add-on quantities, itemized totals, quote and local
  await expect(page.getByTestId("estimate-team")).toContainText("4 team members");
  await expect(page.getByTestId("quote-notice")).toBeVisible();
  await page.reload();await expect(page.getByTestId("estimate-first-year")).toContainText("€1,594");
- await page.getByRole("link",{name:"Italiano",exact:true}).click();
+ await page.getByRole("link",{name:"IT — Italiano",exact:true}).click();
  await expect(page).toHaveURL(/\/it\/pricing\?/);
  await expect(page.getByTestId("estimate-first-year")).toContainText("1594");
  await expect(page.getByTestId("extra-storage").getByRole("combobox")).toHaveValue("2");
@@ -60,7 +60,7 @@ test("share link contains only configuration fields; repeated query and locale a
  const url=new URL(await page.evaluate(()=>navigator.clipboard.readText()));
  expect(url.pathname).toBe("/en/pricing");expect(url.hash).toBe("#configure");
  expect(url.searchParams.get("campaign")).toBeNull();expect(url.searchParams.get("plan")).toBe("business");expect(url.searchParams.get("x-logo")).toBe("1");
- await page.getByRole("link",{name:"Italiano",exact:true}).click();
+ await page.getByRole("link",{name:"IT — Italiano",exact:true}).click();
  expect(new URL(page.url()).searchParams.getAll("campaign")).toEqual(["one","two"]);
 });
 test("pricing mobile layout, keyboard focus, comparison scroll and localized FAQ",async({page})=>{

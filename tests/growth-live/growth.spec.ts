@@ -1,5 +1,5 @@
 import {test,expect} from "@playwright/test";
-test("owner publishes checkout, confirms a test order, exposes menu QR and blog, and opens support",async({page})=>{
+test("owner publishes checkout, confirms a test order, exposes menu QR and blog, opens support, and respects optional statistics",async({page})=>{
  test.setTimeout(80000);page.setDefaultTimeout(15000);
  await page.goto("/en/register");
  await page.getByLabel("Full name").fill("Operations Test");await page.getByLabel("Business name").fill("Operations Studio");await page.getByLabel("Email address").fill("operations-owner@example.com");await page.getByLabel("Password",{exact:true}).fill("fictional-operations-password-123");await page.getByLabel("Confirm password",{exact:true}).fill("fictional-operations-password-123");await page.getByRole("checkbox").check();await page.getByRole("button",{name:"Create account",exact:true}).click();
@@ -34,5 +34,19 @@ test("owner publishes checkout, confirms a test order, exposes menu QR and blog,
  await page.getByRole("button",{name:"Support",exact:true}).click();await expect(page.getByRole("heading",{name:"Open a support ticket"})).toBeVisible();await page.getByLabel("Subject").fill("Demo support request");await page.getByLabel("Message",{exact:true}).fill("Fictional support");await page.getByRole("button",{name:"Open ticket"}).click();await expect(page.getByText("Demo support request",{exact:true})).toBeVisible();
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
  const deny=await page.request.post("/api/growth",{headers:{origin:"https://other.example"},data:{action:"read",workspace:w,module:"orders"}});expect(deny.status()).toBe(403);
+ // V0.45: merchant opt-in alone no longer starts client-side analytics.
+ await growth("analytics","site_setting",{site,enabled:true});
+ async function count(){const r=await api("/api/growth",{action:"read",workspace:w,module:"analytics"});return r.data.records.filter((x:{website_id:string})=>x.website_id===site).reduce((n:number,x:{views:number})=>n+x.views,0)}
+ const base=await count();
+ let views=0;guest.on("request",r=>{if(r.url().endsWith("/api/public-growth")&&r.postData()?.includes('"action":"view"'))views++});
+ await guest.goto(origin+"/s/"+site+"/it/home");await expect(guest.getByText("Statistiche facoltative",{exact:true})).toBeVisible();
+ expect(views).toBe(0);
+ await guest.getByRole("button",{name:"Rifiuta statistiche"}).click();await expect(guest.getByRole("button",{name:"Rifiuta statistiche"})).toHaveAttribute("aria-pressed","true");
+ await guest.reload();await expect(guest.getByRole("button",{name:"Rifiuta statistiche"})).toHaveAttribute("aria-pressed","true");expect(views).toBe(0);expect(await count()).toBe(base);
+ const view=guest.waitForResponse(r=>r.url().endsWith("/api/public-growth")&&r.request().postData()?.includes('"action":"view"')===true);
+ await guest.getByRole("button",{name:"Consenti statistiche"}).click();expect((await view).ok()).toBeTruthy();await expect.poll(count).toBe(base+1);
+ expect(views).toBe(1);
+ await guest.getByRole("button",{name:"Rifiuta statistiche"}).click();await guest.reload();await expect(guest.getByRole("button",{name:"Rifiuta statistiche"})).toHaveAttribute("aria-pressed","true");expect(views).toBe(1);expect(await count()).toBe(base+1);
+ const noConsent=await guest.request.post(origin+"/api/public-growth",{headers:{origin},data:{action:"view",site}});expect(noConsent.status()).toBe(400);
  await guest.close();
 });

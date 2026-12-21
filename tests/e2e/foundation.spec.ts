@@ -10,7 +10,7 @@ test("language switch keeps route and plan prices", async ({page}) => {
   await page.goto("/it");
   await page.getByRole("link",{name:"Esplora il progetto"}).click();
   await expect(page).toHaveURL(/\/it\/project$/);
-  await page.getByRole("link",{name:"English",exact:true}).click();
+  await page.getByRole("link",{name:"EN — English",exact:true}).click();
   await expect(page).toHaveURL(/\/en\/project$/);
   await expect(page.locator("html")).toHaveAttribute("lang","en");
   await expect(page.getByRole("heading",{name:"The project",exact:true})).toBeVisible();
@@ -18,13 +18,13 @@ test("language switch keeps route and plan prices", async ({page}) => {
   await expect(page.getByTestId("plan-professional")).toContainText("€39");
   await expect(page.getByTestId("plan-business")).toContainText("€69");
   await expect(page.locator(".roadmap li")).toHaveCount(52);
-  await page.getByRole("link",{name:"Italiano",exact:true}).click();
+  await page.getByRole("link",{name:"IT — Italiano",exact:true}).click();
   await expect(page).toHaveURL(/\/it\/project$/);
 });
 test("health and unsupported locales", async ({request}) => {
   const health = await request.get("/api/health");
   expect(health.ok()).toBeTruthy();
-  expect(await health.json()).toMatchObject({status:"ok",version:"0.44",commercialLaunch:false});
+  expect(await health.json()).toMatchObject({status:"ok",version:"0.52",commercialLaunch:false});
   expect((await request.get("/fr")).status()).toBe(404);
   expect((await request.get("/it/unknown")).status()).toBe(404);
   expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");

@@ -1,0 +1,13 @@
+-- Read-only. One result row: 6 new private tables, 6 scoped RPCs, 10 seeded manual checks.
+with expected_tables(name) as(values ('legal_acknowledgements'),('privacy_requests'),('pilot_invites'),('pilot_feedback'),('release_checks'),('release_audit')),
+tbl as(select c.oid,c.relrowsecurity from expected_tables e join pg_class c on c.relname=e.name join pg_namespace n on n.oid=c.relnamespace and n.nspname='sitovela_private'),
+expected_rpc(name) as(values ('sitovela_release_self'),('sitovela_release_user_write'),('sitovela_release_export'),('sitovela_release_site_export'),('sitovela_release_admin_read'),('sitovela_release_admin_write')),
+rpc as(select p.oid,p.prosecdef,p.proconfig from expected_rpc e join pg_proc p on p.proname=e.name join pg_namespace n on n.oid=p.pronamespace and n.nspname='public'),
+checks as(select (select count(*) from tbl) as private_tables,(select count(*) from rpc) as scoped_rpcs,
+(select count(*) from sitovela_private.release_checks) as launch_checks,
+coalesce((select bool_and(relrowsecurity and not has_table_privilege('authenticated',oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') and not has_table_privilege('anon',oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') and not has_table_privilege('service_role',oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')) from tbl),false) as private_tables_locked,
+coalesce((select bool_and(prosecdef and proconfig @> array['search_path=""']::text[] and has_function_privilege('authenticated',oid,'EXECUTE') and not has_function_privilege('anon',oid,'EXECUTE') and not has_function_privilege('service_role',oid,'EXECUTE')) from rpc),false) as functions_scoped,
+coalesce((select bool_and(c.relrowsecurity and not has_table_privilege('authenticated',c.oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') and not has_table_privilege('anon',c.oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') and not has_table_privilege('service_role',c.oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='sitovela_private' and c.relkind='r'),false) as all_private_tables_locked,
+exists(select 1 from pg_indexes where schemaname='sitovela_private' and indexname='sv52_privacy_open_idx') as unique_request_guard,
+exists(select 1 from pg_trigger where tgname='sitovela_growth_plan_guard' and not tgisinternal and tgenabled<>'D') as previous_order_guard)
+select *,private_tables=6 and scoped_rpcs=6 and launch_checks=10 and private_tables_locked and functions_scoped and all_private_tables_locked and unique_request_guard and previous_order_guard as all_checks_passed from checks;

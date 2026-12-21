@@ -41,7 +41,7 @@ test("FAQ expands by keyboard; Italian demo labels and matching prices",async({p
   await expect(page.getByText("Non ancora. Questa è un'anteprima privata di sviluppo.",{exact:false})).toBeVisible();
   await expect(page.getByTestId("home-demo").getByRole("button",{name:"Anteprima mobile"})).toBeVisible();
   await expect(page.getByTestId("home-plan-professional")).toContainText("39");
-  await page.getByRole("link",{name:"English",exact:true}).click();
+  await page.getByRole("link",{name:"EN — English",exact:true}).click();
   await expect(page).toHaveURL(/\/en$/);
   await expect(page.getByTestId("home-demo").getByLabel("Example headline")).toBeVisible();
 });

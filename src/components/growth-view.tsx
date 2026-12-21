@@ -1,7 +1,12 @@
 "use client";
-import {useEffect,useRef} from "react";
+import {useEffect,useRef,useSyncExternalStore} from "react";
+import {analyticsRevision} from "@/config/release";
+const eventName="sitovela-analytics-preference";
+function subscribe(change:()=>void){window.addEventListener("storage",change);window.addEventListener(eventName,change);return()=>{window.removeEventListener("storage",change);window.removeEventListener(eventName,change)}}
 export function GrowthView({site,origin,page}:{site:string;origin:string;page:string}){
- const last=useRef("");
- useEffect(()=>{const key=site+":"+page;if(last.current===key||location.origin!==origin)return;last.current=key;void fetch("/api/public-growth",{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"view",site}),cache:"no-store",keepalive:true}).catch(()=>{})},[site,origin,page]);
- return null;
+ const last=useRef(""),key="sitovela-stats-"+site,it=page.startsWith("it/");
+ const choice=useSyncExternalStore(subscribe,()=>{try{const v=localStorage.getItem(key);return v===analyticsRevision+":allow"?"allow":v===analyticsRevision+":decline"?"decline":"unset"}catch{return "unavailable"}},()=>"unset");
+ useEffect(()=>{const view=site+":"+page;if(choice!=="allow"||last.current===view||location.origin!==origin)return;last.current=view;void fetch("/api/public-growth",{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"view",site,consent_revision:analyticsRevision}),cache:"no-store",keepalive:true}).catch(()=>{})},[site,origin,page,choice]);
+ function choose(value:"allow"|"decline"){try{localStorage.setItem(key,analyticsRevision+":"+value);window.dispatchEvent(new Event(eventName))}catch{/* optional counts remain off */}}
+ return <aside className="growth-consent" aria-label={it?"Preferenze statistiche":"Statistics preferences"}><strong>{it?"Statistiche facoltative":"Optional statistics"}</strong><p>{it?"Conteggio aggregato delle visualizzazioni, senza identificatori dei visitatori. La scelta vale per questo sito e browser.":"Aggregate view counts without visitor identifiers. Your choice applies to this site and browser."} <a href={origin+"/"+(it?"it":"en")+"/cookies"}>{it?"Informazioni cookie":"Cookie information"}</a></p><div><button type="button" aria-pressed={choice==="allow"} disabled={choice==="unavailable"} onClick={()=>choose("allow")}>{it?"Consenti statistiche":"Allow statistics"}</button><button type="button" aria-pressed={choice==="decline"} disabled={choice==="unavailable"} onClick={()=>choose("decline")}>{it?"Rifiuta statistiche":"Decline statistics"}</button></div><small role="status">{choice==="allow"?(it?"Statistiche consentite. Puoi cambiare scelta qui.":"Statistics allowed. Change your choice here."):choice==="decline"?(it?"Statistiche disattivate.":"Statistics disabled."):(it?"Statistiche disattivate per impostazione predefinita.":"Statistics off by default.")}</small></aside>
 }

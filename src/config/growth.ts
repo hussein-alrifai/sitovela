@@ -1,5 +1,6 @@
 import {z} from "zod";
 import {uid} from "./site-builder";
+import {analyticsRevision} from "./release";
 export const growthModules=["orders","merchant","menu","blog","analytics","seo","promotions","notifications","support","monitoring"] as const;
 export type GrowthModule=typeof growthModules[number];
 const text=(max:number,min=0)=>z.string().trim().min(min).max(max).regex(/^[^\x00-\x09\x0b\x0c\x0e-\x1f\x7f]*$/);
@@ -25,7 +26,7 @@ export function parseGrowthWrite(m:GrowthModule,op:string,v:unknown){const optio
 export const cartItems=z.array(z.object({product:uid,quantity:z.number().int().min(1).max(20)}).strict()).min(1).max(20).refine(a=>new Set(a.map(x=>x.product)).size===a.length);
 const cart={site:uid,items:cartItems,code:z.string().trim().toUpperCase().regex(/^(?:[A-Z0-9_-]{2,24})?$/)};
 export const publicGrowthRequest=z.discriminatedUnion("action",[
- z.object({action:z.literal("view"),site:uid}).strict(),
+ z.object({action:z.literal("view"),site:uid,consent_revision:z.literal(analyticsRevision)}).strict(),
  z.object({action:z.literal("quote"),...cart}).strict(),
  z.object({action:z.literal("submit"),...cart,request:uid,alias:z.string().trim().regex(/^[A-Za-z0-9 _-]{1,60}$/),fulfillment:z.enum(["pickup","shipping"]),expected_total:z.number().int().min(0).max(1000000000),test:z.literal(true)}).strict()
 ]);

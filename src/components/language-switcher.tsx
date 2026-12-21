@@ -30,7 +30,7 @@ function LanguageLinks({locale,path,onNavigate,search="",hash=""}:Props&{search?
  return <div className="language-control" role="group" aria-label={t("language")}>{locales.map(lang=>
   <a key={lang} data-testid={`locale-${lang}`} href={localizedPath(lang,path)+search+hash} hrefLang={lang} lang={lang}
     onPointerDown={e=>refreshHref(e,lang)} onFocus={e=>refreshHref(e,lang)} onContextMenu={e=>refreshHref(e,lang)} onClick={e=>choose(e,lang)}
-    aria-label={lang==="it"?"Italiano":"English"} aria-current={lang===locale?"true":undefined} className={lang===locale?"selected":undefined}>{lang.toUpperCase()}</a>
+    aria-label={lang==="it"?"IT — Italiano":"EN — English"} aria-current={lang===locale?"true":undefined} className={lang===locale?"selected":undefined}>{lang.toUpperCase()}</a>
  )}</div>;
 }
 function CurrentLanguageLinks(props:Props){

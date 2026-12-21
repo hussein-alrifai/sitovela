@@ -11,7 +11,7 @@ test("system theme follows preference; manual theme survives reload and locale n
   await expect(page.locator("body")).toHaveCSS("background-color","rgb(245, 247, 251)");
   await page.reload();
   await expect(theme).toHaveValue("light");
-  await page.getByRole("link",{name:"Italiano",exact:true}).click();
+  await page.getByRole("link",{name:"IT — Italiano",exact:true}).click();
   await expect(page).toHaveURL(/\/it\/design$/);
   await expect(page.locator("html")).toHaveAttribute("data-theme","light");
   await page.getByRole("combobox",{name:"Aspetto"}).selectOption("system");
