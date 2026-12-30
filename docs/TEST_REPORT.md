@@ -1,3 +1,12 @@
+# V0.75 verification — 30 December 2026
+
+- ESLint, TypeScript, 110/110 unit tests, 4/4 smoke-runner script tests and production Next.js build passed. An initial build rejected the short entry page because it had no root layout; corrected it to an HTTP redirect route handler, rebuilt successfully and tested the route.
+- 93 prior database assertions passed (full previous regression suite); 9 new sandbox/alias checks passed against the final additive migration, including scoped access and grants, preserved manual plans, enrollment, disabled mode, idempotency, stale/canceled observations, past-due grace, terminal restoration, blocked downgrades, founder retry, unique alias, publication isolation, migration reapplication and all_checks_passed verifier. Existing published snapshots and protected resource guards are retained.
+- Four local HTTP integration tests against the production build and fictional Supabase-compatible provider passed: short alias reservation with styled starter, unpublish 404/publish redirect/actual destination and unpublish again; simulated webhook signature invalid/live event rejection and accepted signed irrelevant event; both MFA-aware and email-only recovery. Signed real Stripe subscription deliveries, real sandbox renewals, hosted Supabase and Vercel execution have not been tested for this release. SQL transition tests supply provider observations directly to the restricted service RPC; they are not end-to-end Stripe tests. The full browser UI suite was not rerun and new UI controls need manual hosted/mobile testing.
+- No real payments, Stripe live credentials, custom domain registration, email changes or commercial launch authorization. New recurring values are sandbox-only monthly equivalents, not revenue. Cancel/re-subscribe is supported; in-place Stripe plan changes/proration, independent grace scheduling and forced production suspension are still not implemented. Aliases redirect to the UUID URLs rather than rewriting navigation. Layout variants reuse original template artwork/identity. Existing QA catalogue version remains V0.60, app build V0.75.
+
+Historical results below apply to earlier versions only.
+
 # V0.61 verification — 30 December 2026
 
 - ESLint, TypeScript, 109/109 unit tests and 4/4 smoke-runner script tests passed.

@@ -2,7 +2,7 @@ import {describe,it,expect} from "vitest";
 import {createElement} from "react";
 import {renderToStaticMarkup} from "react-dom/server";
 import sharp from "sharp";
-import {builderTemplates,starterDocument,siteDocumentSchema,documentUsage,fitsPlan,validActionLinks,newPage,newBlock,referencedMedia,builderRequestSchema,safeHref} from "../src/config/site-builder";
+import {builderTemplates,starterDocument,starterStyles,styledStarter,cloneSection,siteDocumentSchema,documentUsage,fitsPlan,validActionLinks,newPage,newBlock,referencedMedia,builderRequestSchema,safeHref} from "../src/config/site-builder";
 import {WebsiteRenderer} from "../src/components/website-renderer";
 import {normalizeMediaImage} from "../src/server/media-image";
 import {builderOptions,validStorageKey} from "../src/server/builder-settings";
@@ -16,6 +16,7 @@ describe("site document and template renderer",()=>{
    const html=renderToStaticMarkup(createElement(WebsiteRenderer,{site,document:d,page:d.pages[0],published:true}));expect(html).toContain('data-template="'+template+'"');expect(html).toContain("Test Business");expect(html).not.toContain("Sample image");expect(html).not.toContain("Immagine dimostrativa");expect(html).toContain('/s/'+site+'/'+locale+'/contact');if(locale==="en")keys.add(d.pages[0].blocks.map(b=>b.kind).join(","))
   }expect(keys.size).toBe(8);
  });
+ it("all starter variants respect the existing schema, links, plan and clone isolation",()=>{for(const t of builderTemplates)for(const l of ["it","en"] as const)for(const style of starterStyles){const d=styledStarter(t,"Studio",l,style);expect(siteDocumentSchema.safeParse(d).success).toBe(true);expect(validActionLinks(d)).toBe(true);expect(fitsPlan(d,"essential")).toBe(true);const b=d.pages[0].blocks[0],copy=cloneSection(b);expect(copy.id).not.toBe(b.id);expect(copy.items).not.toBe(b.items);d.pages[0].blocks.push(copy);expect(siteDocumentSchema.safeParse(d).success).toBe(true)}});
  it("shows a real preview-only illustration, not on published site",()=>{
   const d=starterDocument("studio","Test","en"),html=renderToStaticMarkup(createElement(WebsiteRenderer,{site,document:d,page:d.pages[0],published:false}));expect(html).toContain("Sample image");expect(html).toContain("photo-studio")
  });

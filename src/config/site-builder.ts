@@ -84,6 +84,17 @@ export function starterDocument(template:BuilderTemplate,name:string,locale:"it"
  blocks[0]={...blocks[0],title:name,layout:p.layout,action_label:contactPageTitle[locale],action_href:"page:contact"};
  return {schema:1,template,default_locale:locale,brand:{name,tagline:"",logo:null,accent:p.accent,palette:p.palette,font:p.font,radius:p.radius},pages:[{id:crypto.randomUUID(),slug:"home",locale,title:defaultPageTitle[locale],description:"",nav:true,blocks},{id:crypto.randomUUID(),slug:"contact",locale,title:contactPageTitle[locale],description:"",nav:true,blocks:[newBlock("contact",locale)]}]};
 }
+export const starterStyles=["standard","minimal","showcase","service"] as const;
+export type StarterStyle=typeof starterStyles[number];
+// Variants reuse the original validated template ID and document schema; never mutate saved sites.
+export function styledStarter(template:BuilderTemplate,name:string,locale:"it"|"en",style:StarterStyle="standard"):SiteDocument{
+ const doc=starterDocument(template,name,locale);if(style==="standard")return doc;
+ const base=doc.pages[0].blocks[0];const kinds:BlockKind[]=style==="minimal"?["hero","text","contact"]:style==="showcase"?["hero","gallery","services","testimonials","contact"]:["hero","services","prices","faq","contact"];
+ doc.pages[0].blocks=[{...base,layout:style==="minimal"?"stack":"split"},...kinds.slice(1).map(k=>newBlock(k,locale))];
+ if(style==="minimal"){doc.brand.font="sans";doc.brand.radius="sharp"}else if(style==="showcase"){doc.brand.font="serif";doc.brand.radius="round"}
+ return doc;
+}
+export function cloneSection(block:SiteBlock,id=crypto.randomUUID()):SiteBlock{return {...block,id,items:block.items.map(i=>({...i}))}}
 export function planFor(plan:PlanId){return plans.find(p=>p.id===plan)!}
 export function documentUsage(d:SiteDocument){return {pages:new Set(d.pages.map(p=>p.slug)).size,languages:new Set(d.pages.map(p=>p.locale)).size}}
 export function fitsPlan(d:SiteDocument,plan:PlanId){const capacity=planFor(plan),usage=documentUsage(d);return usage.pages<=capacity.pages&&usage.languages<=capacity.siteLanguages}

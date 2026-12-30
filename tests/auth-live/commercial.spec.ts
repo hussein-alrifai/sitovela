@@ -1,0 +1,25 @@
+import {test,expect} from "@playwright/test";
+import {createHmac,randomUUID} from "node:crypto";
+const origin="http://127.0.0.1:3110";
+test("owner creates layout variant, claims a short address and publishes/unpublishes",async({request})=>{
+ async function post(api:string,data:object,http=200){const r=await request.post("/api/"+api,{headers:{origin},data});expect(r.status()).toBe(http);return r.json()}
+ const email="commercial-alias@example.com",password="fictional-password-123";
+ await post("auth",{operation:"register",locale:"en",email,password,confirmation:password,name:"Alias Tester",business:"Alias Test",acknowledged:true});
+ await post("auth",{operation:"verify",locale:"en",email,code:"123456"});
+ const created=await post("workspace",{operation:"create_workspace",name:"Alias test"});expect(created.status).toBe("workspace_created");
+ const html=await (await request.get("/en/workspace")).text();const w=html.match(/workspace=([a-f0-9-]{36})/)?.[1];expect(w).toBeTruthy();
+ const mfa=await post("mfa",{operation:"enroll"});await post("mfa",{operation:"verify",factorId:mfa.factorId,code:"246810"});
+ const start=await post("operations",{action:"starter",workspace:w,request:randomUUID(),name:"Honey studio",locale:"en",template:"atelier",style:"showcase"});expect(start.status).toBe("website_created");const site=start.id;
+ const claim=await post("operations",{action:"alias",workspace:w,site,alias:"honey-studio"});expect(claim.status).toBe("saved");
+ expect((await request.get("/s/honey-studio",{maxRedirects:0})).status()).toBe(404);
+ const pub=await post("builder",{operation:"publication",site,action:"publish",expectedRevision:1,expectedVersion:null,sourceVersion:null,requestId:randomUUID()});expect(pub.status).toBe("publication_saved");
+ const entry=await request.get("/s/honey-studio",{maxRedirects:0});expect(entry.status()).toBe(307);expect(entry.headers().location).toBe(`/s/${site}/en/home`);
+ const page=await request.get("/s/honey-studio");expect(page.ok()).toBeTruthy();expect(await page.text()).toContain("Honey studio");
+ await post("builder",{operation:"publication",site,action:"unpublish",expectedRevision:1,expectedVersion:pub.version,sourceVersion:null,requestId:randomUUID()});expect((await request.get("/s/honey-studio",{maxRedirects:0})).status()).toBe(404);
+});
+
+test("webhook verifies signature and refuses live mode before reaching billing",async({request})=>{
+ const t=Math.floor(Date.now()/1000),event={id:"evt_fictional",type:"unrelated.test",created:t,livemode:false,data:{object:{}}};
+ async function send(data:object,valid=true){const raw=JSON.stringify(data),signature=createHmac("sha256","whsec_fictional_only").update(t+".").update(raw).digest("hex");return request.post("/api/stripe-test-webhook",{headers:{"stripe-signature":`t=${t},v1=${valid?signature:"0".repeat(64)}`,"Content-Type":"application/json"},data:raw})}
+ expect((await send(event,false)).status()).toBe(400);expect((await send({...event,livemode:true})).status()).toBe(400);expect((await send(event)).status()).toBe(204);
+});

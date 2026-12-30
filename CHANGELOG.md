@@ -1,5 +1,13 @@
 # Changelog
 
+## V0.62–V0.75 — 30 December 2026
+
+- V0.62–V0.65: founder-enrolled sandbox entitlement activation, period observation, guarded plan changes, provider retry grace, terminal baseline restoration and conflict review. No in-place proration or commercial payment.
+- V0.66–V0.67: owner billing history and founder sandbox oversight; estimated monthly equivalent is not actual revenue.
+- V0.68: permanent unique published-only short entry URL redirect.
+- V0.69–V0.74: metadata preview, section duplication, three starter layout variants per existing template, support filters, unread notification view and onboarding links.
+- V0.75: cumulative regression checks, migration verifier and controlled deployment guide. Hosted acceptance remains pending.
+
 ## V0.61 — 30 December 2026
 
 - Password recovery now verifies the enrolled TOTP authenticator on the temporary recovery session, checks AAL2, and only then updates the password. Email-only recovery remains supported.

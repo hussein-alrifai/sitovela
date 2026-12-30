@@ -1,7 +1,9 @@
-# SitoVela — V0.61 · MFA recovery hotfix
+# SitoVela — V0.75 · Commercial sandbox foundation
 
 **Private development milestone · 30 December 2026**  
 Founder: Hussein AlRifai
+
+**Already on V0.61?** Follow [docs/COMMERCIAL_SANDBOX_INSTALL.md](docs/COMMERCIAL_SANDBOX_INSTALL.md) before deploying. Apply and verify the additive migration; automation is opt-in and sandbox-only.
 
 **Already on V0.60?** See [docs/MFA_RECOVERY_HOTFIX.md](docs/MFA_RECOVERY_HOTFIX.md). This application-only fix adds authenticator verification to password recovery; no database or environment changes.
 

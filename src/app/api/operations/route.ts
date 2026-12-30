@@ -5,7 +5,7 @@ import {browserDataClient} from "@/server/auth-clients";
 import {boundedBytes,ownOrigin,privateHeaders,verifyBuilderUser} from "@/server/builder-intake";
 import {operationsEnabled,stripeSettings} from "@/server/operations-settings";
 import {opsRequest,parseOperation,operationsResponse} from "@/config/operations";
-import {starterDocument,uid} from "@/config/site-builder";
+import {styledStarter,uid} from "@/config/site-builder";
 import {storageServiceClient} from "@/server/builder-clients";
 import {stripeCall,checkoutParams,checkoutResult,allowedStripeUrl} from "@/server/stripe-test";
 export const dynamic="force-dynamic";export const runtime="nodejs";
@@ -20,7 +20,7 @@ export async function POST(request:Request){
   const a=p.data,store=await cookies(),client=browserDataClient(auth,{getAll:()=>store.getAll(),setAll:values=>values.forEach(({name,value,options})=>store.set(name,value,{...options,httpOnly:true,secure:auth.secure,sameSite:"lax",path:"/"}))});
   if(!await verifyBuilderUser(client))return json({status:"not_authenticated"},401);
   if(a.action==="read"){
-   const r=await client.rpc("sitovela_operations_read",{w:a.workspace,m:a.module});
+   const r=a.module==="billing"?await client.rpc("sitovela_sandbox_billing_read",{w:a.workspace}):await client.rpc("sitovela_operations_read",{w:a.workspace,m:a.module});
    if(r.error)return error(r.error.code);
    const v=operationsResponse.safeParse(r.data);return v.success&&v.data.module===a.module?json({status:"ready",...v.data}):json({status:"unavailable"},503);
   }
@@ -30,10 +30,12 @@ export async function POST(request:Request){
    return uid.safeParse(r.data).success?json({status:"saved",id:r.data}):json({status:"unavailable"},503);
   }
   if(a.action==="starter"){
-   const doc=starterDocument(a.template,a.name,a.locale);
+   const doc=styledStarter(a.template,a.name,a.locale,a.style);
    const r=await client.rpc("sitovela_create_starter",{p_workspace:a.workspace,p_request:a.request,p_name:a.name,p_locale:a.locale,p_document:doc});
    if(r.error)return error(r.error.code);return uid.safeParse(r.data).success?json({status:"website_created",id:r.data}):json({status:"unavailable"},503);
   }
+  if(a.action==="aliases"){const r=await client.rpc("sitovela_site_alias_list",{w:a.workspace});return r.error?error(r.error.code):json({status:"ready",data:r.data})}
+  if(a.action==="alias"){const r=await client.rpc("sitovela_site_alias_set",{s:a.site,a:a.alias});return r.error?error(r.error.code):json({status:"saved",id:a.site})}
   const stripe=stripeSettings();if(!stripe)return json({status:"billing_disabled"},503);
   if(a.action==="portal"){
    const r=await client.rpc("sitovela_billing_customer",{w:a.workspace});if(r.error)return error(r.error.code);

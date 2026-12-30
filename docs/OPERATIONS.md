@@ -1,3 +1,5 @@
+> V0.75 note: sandbox entitlement automation is now opt-in. See COMMERCIAL_SANDBOX_INSTALL.md for the new lifecycle and installation before using the historical procedures below.
+
 # SitoVela V0.33 — installation and controlled testing
 
 **Release 21 December 2026.** This is a cumulative development release of V0.22.1 and V0.23–V0.33, not authorization to accept real customers, real card payments or issue fiscal invoices. Your current canonical URL is **https://sitovela.vercel.app**. A purchased domain is not necessary.

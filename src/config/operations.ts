@@ -1,5 +1,5 @@
 import {z} from "zod";
-import {builderTemplates,uid,siteDocumentSchema} from "./site-builder";
+import {builderTemplates,starterStyles,uid,siteDocumentSchema} from "./site-builder";
 import {planIds} from "./workspaces";
 export const modules=["managed","domains","bookings","staff","crm","products","billing","fiscal"] as const;
 export type Module=typeof modules[number];
@@ -20,8 +20,10 @@ const schema={
 export const opsRequest=z.discriminatedUnion("action",[
  z.object({action:z.literal("read"),workspace:uid,module:z.enum(modules)}).strict(),
  z.object({action:z.literal("write"),workspace:uid,module:z.enum(modules),operation:z.string().max(30),value:z.unknown()}).strict(),
- z.object({action:z.literal("starter"),workspace:uid,request:uid,name:txt(120,1),locale:z.enum(["it","en"]),template:z.enum(builderTemplates)}).strict(),
+ z.object({action:z.literal("starter"),workspace:uid,request:uid,name:txt(120,1),locale:z.enum(["it","en"]),template:z.enum(builderTemplates),style:z.enum(starterStyles).optional()}).strict(),
  z.object({action:z.literal("checkout"),workspace:uid,plan:z.enum(planIds),period:z.enum(["monthly","annual"]),locale:z.enum(["it","en"])}).strict(),
+ z.object({action:z.literal("aliases"),workspace:uid}).strict(),
+ z.object({action:z.literal("alias"),workspace:uid,site:uid,alias:z.string().min(3).max(48).regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)}).strict(),
  z.object({action:z.literal("portal"),workspace:uid,locale:z.enum(["it","en"])}).strict()
 ]);
 export function parseOperation(module:Module,operation:string,value:unknown){const options:Record<string,z.ZodType>=schema[module];if(!Object.hasOwn(options,operation))return null;const p=options[operation].safeParse(value);return p.success?p.data:null}
