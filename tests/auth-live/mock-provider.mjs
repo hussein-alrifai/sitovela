@@ -130,6 +130,7 @@ http.createServer(async(req,res)=>{
  if(path==="/auth/v1/user"){
   if(!entry)return failure(res,"bad_jwt","Invalid test session",401);
   if(req.method==="PUT"){
+   if(data.password&&entry.record.factors.some(f=>f.status==="verified")&&entry.aal!=="aal2")return failure(res,"insufficient_aal","AAL2 session is required to update email or password when MFA is enabled.",401);
    if(data.password)entry.record.password=data.password;
    if(data.data)entry.record.metadata={...entry.record.metadata,...data.data};
   }

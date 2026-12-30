@@ -1,7 +1,9 @@
-# SitoVela — V0.60 · Controlled validation release
+# SitoVela — V0.61 · MFA recovery hotfix
 
-**Private development milestone · 21 December 2026**  
+**Private development milestone · 30 December 2026**  
 Founder: Hussein AlRifai
+
+**Already on V0.60?** See [docs/MFA_RECOVERY_HOTFIX.md](docs/MFA_RECOVERY_HOTFIX.md). This application-only fix adds authenticator verification to password recovery; no database or environment changes.
 
 SitoVela is a hybrid managed/self-service website-as-a-service platform intended for Italian small businesses. This repository implements the original V0.01–V0.52 development roadmap and eight additional controlled validation milestones (V0.53–V0.60). It is a private development release with a working scoped website editor and snapshot-based preview publication, not a commercial launch.
 

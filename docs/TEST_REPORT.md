@@ -1,3 +1,12 @@
+# V0.61 verification — 30 December 2026
+
+- ESLint, TypeScript, 109/109 unit tests and 4/4 smoke-runner script tests passed.
+- Production Next.js build passed (105 static pages; dynamic routes generated). Initial local compilation failed because a temporary dependency symlink pointed outside the Turbopack project root; rebuilt using local dependency directory successfully. No deployment configuration changes were needed.
+- Two isolated HTTP integration tests against the production build and fictional Supabase-compatible provider passed: verified MFA enrolment, missing/invalid TOTP denial, consumed recovery OTP rejection, unchanged old password after failure, successful recovery with both codes, rejection of old password after successful reset, preserved factor, and email-only recovery. Both localized reset responses contain the new input. The mock provider now enforces the same AAL2 password-update requirement that caused the hosted incident.
+- No real Supabase recovery or email delivery was tested. Browser interaction, database suite and full unrelated browser regression were not rerun for this patch. Hosted validation remains required; no commercial launch authorization.
+
+The previous V0.60 results below describe the previous build only.
+
 # V0.60 verification — 21 December 2026
 
 All test execution used local software and fictional accounts, including a simulated Auth/REST provider. A hosted checkout/real Stripe, email delivery, cloud Supabase, Vercel settings, real DNS/SSL, real hosted backup/Storage restoration, commercial entitlements, fiscal submission and actual pilot participants were not verified.

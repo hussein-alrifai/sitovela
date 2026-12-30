@@ -58,10 +58,11 @@ const labels = [
   ["Bilingual functional test catalogue and retests", "Catalogo test funzionali bilingue e retest"],
   ["Founder validation dashboard and evidence export", "Dashboard verifica fondatore ed esportazione evidenze"],
   ["Read-only deployment smoke runner", "Smoke test deploy in sola lettura"],
-  ["Cumulative regression and founder test handbook", "Regressione cumulativa e manuale test fondatore"]
+  ["Cumulative regression and founder test handbook", "Regressione cumulativa e manuale test fondatore"],
+  ["MFA-aware password recovery", "Recupero password con verifica MFA"]
 ] as const;
 
 export const roadmap = labels.map(([en, it], index) => ({
   version: `0.${String(index + 1).padStart(2, "0")}`,
-  en, it, status: index < 60 ? "included" : "planned"
+  en, it, status: index < 61 ? "included" : "planned"
 } as const));

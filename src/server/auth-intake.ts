@@ -3,7 +3,7 @@ import {authRequestSchema,type AuthRequest,type AuthResult} from "../config/auth
 import {registrationOpen} from "./preview-controls";
 import type {AuthSettings} from "./auth-settings";
 type Auth=SupabaseClient["auth"];
-export type AuthPorts={session:Pick<Auth,"signInWithPassword"|"getUser"|"verifyOtp"|"updateUser"|"signOut">;temporary:Pick<Auth,"signUp"|"resend"|"resetPasswordForEmail"|"verifyOtp"|"updateUser"|"signOut"|"getUser">;clear:()=>void};
+export type AuthPorts={session:Pick<Auth,"signInWithPassword"|"getUser"|"verifyOtp"|"updateUser"|"signOut">;temporary:Pick<Auth,"signUp"|"resend"|"resetPasswordForEmail"|"verifyOtp"|"updateUser"|"signOut"|"getUser"|"mfa">;clear:()=>void};
 type Outcome={status:AuthResult;http:number};
 const outcome=(status:AuthResult,http=200):Outcome=>({status,http});
 export function verifiedUser(user:User|null|undefined):user is User{return Boolean(user?.id&&user.email&&user.email_confirmed_at)}
@@ -51,15 +51,37 @@ export async function executeAuth(input:AuthRequest,ports:AuthPorts):Promise<Out
    // Recovery requires a fresh email recovery code. An ordinary login cannot authorize this.
    const verified=await temporary.verifyOtp({email:input.email,token:input.code,type:"recovery"});
    if(verified.error||!verified.data.session)return errorStatus(verified.error,"invalid_code");
-   const checked=await temporary.getUser();
-   if(checked.error||!verifiedUser(checked.data.user)||checked.data.user.email?.toLowerCase()!==input.email){await temporary.signOut({scope:"local"}).catch(()=>{});return outcome("invalid_code",400)}
-   const changed=await temporary.updateUser({password:input.password});
-   if(changed.error){await temporary.signOut({scope:"local"}).catch(()=>{});return errorStatus(changed.error,"invalid_code")}
-   // Revoke refresh tokens where possible. Access tokens can remain valid until expiry.
-   let revoked=false;
-   try{const result=await temporary.signOut({scope:"global"});revoked=!result.error}catch{/* report partial success */}
-   ports.clear();
-   return outcome(revoked?"password_changed":"password_changed_local");
+   let updated=false;
+   try{
+    const checked=await temporary.getUser();
+    if(checked.error||!verifiedUser(checked.data.user)||checked.data.user.email?.toLowerCase()!==input.email)return outcome("invalid_code",400);
+    // Use provider-validated factors, never a client-supplied factor ID or an existing browser session.
+    const factors=(checked.data.user.factors??[]).filter(f=>f.status==="verified");
+    if(factors.length){
+     const factor=factors.find(f=>f.factor_type==="totp");
+     if(!factor)return outcome("recovery_mfa_unsupported",403);
+     if(!input.mfaCode)return outcome("recovery_mfa_required",403);
+     const step=await temporary.mfa.challengeAndVerify({factorId:factor.id,code:input.mfaCode});
+     if(step.error)return errorStatus(step.error,"recovery_mfa_invalid");
+     const assurance=await temporary.mfa.getAuthenticatorAssuranceLevel();
+     if(assurance.error||assurance.data.currentLevel!=="aal2")return outcome("recovery_failed",503);
+    }
+    const changed=await temporary.updateUser({password:input.password});
+    if(changed.error){
+     if(changed.error.code==="insufficient_aal")return outcome("recovery_mfa_required",403);
+     if(["same_password","weak_password"].includes(changed.error.code??""))return outcome("recovery_password_rejected",400);
+     return errorStatus(changed.error,"recovery_failed");
+    }
+    updated=true;
+    // Revoke refresh tokens where possible. Access tokens can remain valid until expiry.
+    let revoked=false;
+    try{const result=await temporary.signOut({scope:"global"});revoked=!result.error}catch{/* report partial success */}
+    ports.clear();
+    return outcome(revoked?"password_changed":"password_changed_local");
+   }finally{
+    // Only the ephemeral recovery session is revoked on failure; other sessions remain untouched.
+    if(!updated)await temporary.signOut({scope:"local"}).catch(()=>{});
+   }
   }
   case "profile":{
    const checked=await session.getUser();

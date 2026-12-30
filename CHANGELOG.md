@@ -1,5 +1,11 @@
 # Changelog
 
+## V0.61 — 30 December 2026
+
+- Password recovery now verifies the enrolled TOTP authenticator on the temporary recovery session, checks AAL2, and only then updates the password. Email-only recovery remains supported.
+- Bilingual feedback distinguishes authenticator failures from an invalid recovery code and explains the need for a fresh email OTP.
+- No database or environment changes; V0.60 QA schema is retained. The mock provider now denies password changes at AAL1 when a verified factor is enrolled.
+
 ## V0.53–V0.60 — 21 December 2026
 
 - V0.53: redacted configuration diagnostics, separating settings from observed provider health.

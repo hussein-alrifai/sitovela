@@ -11,7 +11,7 @@ const user={id:"example-id",email,email_confirmed_at:"2026-12-20T12:00:00Z"} as 
 const fake=(result:unknown)=>vi.fn().mockResolvedValue(result);
 function ports(){
  const session={getUser:fake({data:{user},error:null}),signInWithPassword:fake({data:{user},error:null}),verifyOtp:fake({data:{user},error:null}),updateUser:fake({data:{user},error:null}),signOut:fake({error:null})};
- const temporary={...session,getUser:fake({data:{user},error:null}),updateUser:fake({data:{user},error:null}),signOut:fake({error:null}),signUp:fake({data:{user,session:null},error:null}),resend:fake({error:null}),resetPasswordForEmail:fake({error:null}),verifyOtp:fake({data:{user,session:{access_token:"test"}},error:null})};
+ const temporary={...session,mfa:{challengeAndVerify:fake({data:{},error:null}),getAuthenticatorAssuranceLevel:fake({data:{currentLevel:"aal2",nextLevel:"aal2"},error:null})},getUser:fake({data:{user},error:null}),updateUser:fake({data:{user},error:null}),signOut:fake({error:null}),signUp:fake({data:{user,session:null},error:null}),resend:fake({error:null}),resetPasswordForEmail:fake({error:null}),verifyOtp:fake({data:{user,session:{access_token:"test"}},error:null})};
  return {session,temporary,clear:vi.fn()};
 }
 const req=(data:unknown,from=origin,type="application/json")=>new Request(origin+"/api/auth",{method:"POST",headers:{origin:from,"content-type":type},body:JSON.stringify(data)});
@@ -81,6 +81,33 @@ describe("server authentication workflow",()=>{
   expect((await executeAuth(payload,p as unknown as AuthPorts)).status).toBe("invalid_code");expect(p.temporary.updateUser).not.toHaveBeenCalled();
   expect((await executeAuth(payload,p as unknown as AuthPorts)).status).toBe("password_changed");
   expect(p.temporary.verifyOtp).toHaveBeenCalledWith({email,token:"654321",type:"recovery"});expect(p.temporary.updateUser).toHaveBeenCalledWith({password:pass});expect(p.session.updateUser).not.toHaveBeenCalled();expect(p.clear).toHaveBeenCalled();
+ });
+ it("requires provider-verified TOTP before updating an MFA account and cleans up failed recovery",async()=>{
+  const p=ports(),factor={id:"verified-totp",factor_type:"totp",status:"verified"};
+  p.temporary.getUser.mockResolvedValue({data:{user:{...user,factors:[factor]}},error:null});
+  const reset={operation:"reset",locale:"en",email,code:"654321",password:pass,confirmation:pass};
+  const run=(extra:object={})=>executeAuth(authRequestSchema.parse({...reset,...extra}),p as unknown as AuthPorts);
+  expect(await run()).toEqual({status:"recovery_mfa_required",http:403});
+  expect(p.temporary.updateUser).not.toHaveBeenCalled();expect(p.temporary.mfa.challengeAndVerify).not.toHaveBeenCalled();
+  expect(p.temporary.signOut).toHaveBeenLastCalledWith({scope:"local"});expect(p.clear).not.toHaveBeenCalled();
+  p.temporary.mfa.challengeAndVerify.mockResolvedValueOnce({data:null,error:{status:400,code:"mfa_verification_failed"}});
+  expect((await run({mfaCode:"111111"})).status).toBe("recovery_mfa_invalid");expect(p.temporary.updateUser).not.toHaveBeenCalled();
+  p.temporary.mfa.getAuthenticatorAssuranceLevel.mockResolvedValueOnce({data:{currentLevel:"aal1"},error:null});
+  expect((await run({mfaCode:"246810"})).status).toBe("recovery_failed");expect(p.temporary.updateUser).not.toHaveBeenCalled();
+  expect((await run({mfaCode:"246810"})).status).toBe("password_changed");
+  expect(p.temporary.mfa.challengeAndVerify).toHaveBeenLastCalledWith({factorId:"verified-totp",code:"246810"});
+  expect(p.temporary.mfa.getAuthenticatorAssuranceLevel).toHaveBeenCalled();expect(p.temporary.updateUser).toHaveBeenCalledTimes(1);
+  expect(p.temporary.signOut).toHaveBeenLastCalledWith({scope:"global"});expect(p.clear).toHaveBeenCalledTimes(1);
+ });
+ it("distinguishes provider AAL rejection from an expired email code and blocks unsupported factors",async()=>{
+  const p=ports(),reset=authRequestSchema.parse({operation:"reset",locale:"en",email,code:"654321",password:pass,confirmation:pass});
+  p.temporary.updateUser.mockResolvedValueOnce({error:{status:401,code:"insufficient_aal"}});
+  expect((await executeAuth(reset,p as unknown as AuthPorts)).status).toBe("recovery_mfa_required");
+  p.temporary.updateUser.mockResolvedValueOnce({error:{status:422,code:"same_password"}});
+  expect((await executeAuth(reset,p as unknown as AuthPorts)).status).toBe("recovery_password_rejected");
+  p.temporary.getUser.mockResolvedValueOnce({data:{user:{...user,factors:[{id:"phone",factor_type:"phone",status:"verified"}]}},error:null});
+  expect((await executeAuth(reset,p as unknown as AuthPorts)).status).toBe("recovery_mfa_unsupported");
+  expect(p.temporary.updateUser).toHaveBeenCalledTimes(2);
  });
  it("rejects anonymous profile mutations and does not claim remote revocation on failure",async()=>{
   const p=ports();p.session.getUser.mockResolvedValueOnce({data:{user:null},error:null});

@@ -42,7 +42,7 @@ export function AuthForm({locale,page,mode,required,localLogout,privacyUrl,regis
   if(operation==="login")payload={...base,password:values.get("password")};
   if(operation==="register")payload={...base,name:values.get("name"),business:values.get("business"),password:values.get("password"),confirmation:values.get("confirmation"),acknowledged:values.get("acknowledged")==="on"};
   if(operation==="verify")payload={...base,code:values.get("code")};
-  if(operation==="reset")payload={...base,code:values.get("code"),password:values.get("password"),confirmation:values.get("confirmation")};
+  if(operation==="reset")payload={...base,code:values.get("code"),mfaCode:values.get("mfaCode")||undefined,password:values.get("password"),confirmation:values.get("confirmation")};
   lock.current=true;setBusy(true);setResult(null);
   try{
    const status=await sendAuth(payload);
@@ -63,6 +63,7 @@ export function AuthForm({locale,page,mode,required,localLogout,privacyUrl,regis
     {isRegister&&<><label className="auth-field">{t("name")}<input name="name" autoComplete="name" maxLength={100} required/></label><label className="auth-field">{t("business")}<input name="business" autoComplete="organization" maxLength={120} required/></label></>}
     <label className="auth-field">{t("email")}<input name="email" type="email" autoComplete="email" maxLength={254} required/></label>
     {(isVerify||isReset)&&<label className="auth-field">{t("code")}<input name="code" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} minLength={6} required/><small>{t("codeHint")}</small></label>}
+    {isReset&&<label className="auth-field">{t("recoveryMfaCode")}<input name="mfaCode" type="text" inputMode="numeric" autoComplete="off" pattern="[0-9]{6}" maxLength={6} minLength={6}/><small>{t("recoveryMfaHint")}</small></label>}
     {hasPassword&&<PasswordField name="password" label={t(isReset?"newPassword":"password")} autocomplete={isLogin?"current-password":"new-password"} minLength={isLogin?undefined:12}/>}
     {(isRegister||isReset)&&<><PasswordField name="confirmation" label={t("confirmPassword")} autocomplete="new-password" minLength={12}/><p className="auth-help">{t("passwordHint")}</p></>}
     {isRegister&&<label className="auth-ack"><input type="checkbox" name="acknowledged" required/><span>{t("privacyRead")} {privacyUrl?<a href={privacyUrl} target="_blank" rel="noopener noreferrer">{t("privacyNotice")}</a>:t("privacyNotice")}.</span></label>}

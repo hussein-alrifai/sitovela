@@ -16,7 +16,7 @@ export const authRequestSchema=z.discriminatedUnion("operation",[
  z.object({...base,operation:z.literal("verify"),email,code:otp}).strict(),
  z.object({...base,operation:z.literal("resend"),email}).strict(),
  z.object({...base,operation:z.literal("forgot"),email}).strict(),
- z.object({...base,operation:z.literal("reset"),email,code:otp,password,confirmation:password}).strict(),
+ z.object({...base,operation:z.literal("reset"),email,code:otp,mfaCode:otp.optional(),password,confirmation:password}).strict(),
  z.object({...base,operation:z.literal("profile"),...profile}).strict(),
  z.object({...base,operation:z.literal("logout")}).strict()
 ]).superRefine((value,ctx)=>{
@@ -24,7 +24,7 @@ export const authRequestSchema=z.discriminatedUnion("operation",[
 });
 export type AuthRequest=z.infer<typeof authRequestSchema>;
 export type AuthOperation=AuthRequest["operation"];
-export const authResultKeys=["signed_in","check_email","password_changed","password_changed_local","profile_saved","signed_out","signed_out_local","invalid","invalid_credentials","invalid_code","not_authenticated","rate_limited","unavailable","forbidden","demo","configuration","registration_closed"] as const;
+export const authResultKeys=["signed_in","check_email","password_changed","password_changed_local","profile_saved","signed_out","signed_out_local","invalid","invalid_credentials","invalid_code","recovery_mfa_required","recovery_mfa_invalid","recovery_mfa_unsupported","recovery_failed","recovery_password_rejected","not_authenticated","rate_limited","unavailable","forbidden","demo","configuration","registration_closed"] as const;
 export type AuthResult=typeof authResultKeys[number];
 export const profileDisplay=(value:unknown,max:number)=>{
  const parsed=authText(max).safeParse(value);return parsed.success?parsed.data:"";
