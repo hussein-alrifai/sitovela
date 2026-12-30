@@ -16,6 +16,14 @@ describe("site document and template renderer",()=>{
    const html=renderToStaticMarkup(createElement(WebsiteRenderer,{site,document:d,page:d.pages[0],published:true}));expect(html).toContain('data-template="'+template+'"');expect(html).toContain("Test Business");expect(html).not.toContain("Sample image");expect(html).not.toContain("Immagine dimostrativa");expect(html).toContain('/s/'+site+'/'+locale+'/contact');if(locale==="en")keys.add(d.pages[0].blocks.map(b=>b.kind).join(","))
   }expect(keys.size).toBe(8);
  });
+ it("preserves readable navigation and tool links while keeping real media identifiers",()=>{
+  const d=starterDocument("studio","Test","it");d.pages.push(newPage("en","home","Home"));
+  d.brand.logo="5edb5c78-c170-4b0d-891d-4c8dd2c147d2";
+  const html=renderToStaticMarkup(createElement(WebsiteRenderer,{site,address:"beepure",document:d,page:d.pages[0],published:true,tools:{origin:"https://example.test",booking:true,catalog:true,menu:true,blog:true}}));
+  expect(html).toContain('href="/s/beepure"');expect(html).toContain('href="/s/beepure/it/contact"');expect(html).toContain('href="/s/beepure/en/home"');
+  for(const tool of ["booking","catalog","menu","blog"])expect(html).toContain('https://example.test/s/beepure/it/tools/'+tool);
+  expect(html).toContain(site);expect(html).toContain(d.brand.logo);expect(html).not.toContain('href="/s/'+site+'/');
+ });
  it("all starter variants respect the existing schema, links, plan and clone isolation",()=>{for(const t of builderTemplates)for(const l of ["it","en"] as const)for(const style of starterStyles){const d=styledStarter(t,"Studio",l,style);expect(siteDocumentSchema.safeParse(d).success).toBe(true);expect(validActionLinks(d)).toBe(true);expect(fitsPlan(d,"essential")).toBe(true);const b=d.pages[0].blocks[0],copy=cloneSection(b);expect(copy.id).not.toBe(b.id);expect(copy.items).not.toBe(b.items);d.pages[0].blocks.push(copy);expect(siteDocumentSchema.safeParse(d).success).toBe(true)}});
  it("shows a real preview-only illustration, not on published site",()=>{
   const d=starterDocument("studio","Test","en"),html=renderToStaticMarkup(createElement(WebsiteRenderer,{site,document:d,page:d.pages[0],published:false}));expect(html).toContain("Sample image");expect(html).toContain("photo-studio")

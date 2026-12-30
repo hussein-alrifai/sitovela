@@ -6,6 +6,7 @@ import {browserSessionClient,type AuthCookie} from "./server/auth-clients";
 import {publicSiteClient} from "./server/builder-clients";
 import {hostnameSchema} from "./config/operations";
 import {uid,siteLocales,slugSchema} from "./config/site-builder";
+import {resolvePublishedAlias} from "./server/site-alias";
 import {authCookiePrefix} from "./config/auth";
 
 async function accountResponse(request:NextRequest){
@@ -54,7 +55,15 @@ export async function proxy(request: NextRequest) {
       }catch{return new NextResponse("Not found",{status:404,headers:{"Cache-Control":"no-store"}})}
     }
   }
-  if(path.startsWith("/s/")){const response=NextResponse.next();response.headers.set("Cache-Control","private, no-store");response.headers.set("Referrer-Policy","no-referrer");return response;}
+  if(path.startsWith("/s/")){
+    const entry=path.match(/^\/s\/([a-z0-9-]+)$/);
+    let response=NextResponse.next();
+    if(entry){
+      const target=await resolvePublishedAlias(entry[1]);
+      if(target){const url=request.nextUrl.clone();url.pathname="/s/"+entry[1]+"/"+target.locale+"/home";response=NextResponse.rewrite(url)}
+    }
+    response.headers.set("Cache-Control","private, no-store");response.headers.set("Referrer-Policy","no-referrer");return response;
+  }
   if(localeFromPath(path)&&(["/account","/admin","/workspace"].includes(stripLocale(path))||(stripLocale(path).startsWith("/account/")||stripLocale(path).startsWith("/workspace/")||stripLocale(path).startsWith("/admin/"))))return accountResponse(request);
   if(!isPublicPath(path)){
     // A nested path with an unsupported locale can bypass the global fallback

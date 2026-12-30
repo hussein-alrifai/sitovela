@@ -1,5 +1,11 @@
 # Changelog
 
+## V0.76 — 31 December 2026
+
+- Short website addresses now use an internal rewrite rather than a redirect.
+- All published navigation, public tools and menu QR links preserve the readable address. UUID URLs still work.
+- Existing alias records, publication guards and actual media/API tenant identifiers are unchanged. No database or environment changes.
+
 ## V0.62–V0.75 — 30 December 2026
 
 - V0.62–V0.65: founder-enrolled sandbox entitlement activation, period observation, guarded plan changes, provider retry grace, terminal baseline restoration and conflict review. No in-place proration or commercial payment.

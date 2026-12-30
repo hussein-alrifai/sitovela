@@ -13,9 +13,12 @@ test("owner creates layout variant, claims a short address and publishes/unpubli
  const claim=await post("operations",{action:"alias",workspace:w,site,alias:"honey-studio"});expect(claim.status).toBe("saved");
  expect((await request.get("/s/honey-studio",{maxRedirects:0})).status()).toBe(404);
  const pub=await post("builder",{operation:"publication",site,action:"publish",expectedRevision:1,expectedVersion:null,sourceVersion:null,requestId:randomUUID()});expect(pub.status).toBe("publication_saved");
- const entry=await request.get("/s/honey-studio",{maxRedirects:0});expect(entry.status()).toBe(307);expect(entry.headers().location).toBe(`/s/${site}/en/home`);
- const page=await request.get("/s/honey-studio");expect(page.ok()).toBeTruthy();expect(await page.text()).toContain("Honey studio");
- await post("builder",{operation:"publication",site,action:"unpublish",expectedRevision:1,expectedVersion:pub.version,sourceVersion:null,requestId:randomUUID()});expect((await request.get("/s/honey-studio",{maxRedirects:0})).status()).toBe(404);
+ const entry=await request.get("/s/honey-studio",{maxRedirects:0});expect(entry.status()).toBe(200);expect(entry.headers().location).toBeUndefined();
+ const body=await entry.text();expect(body).toContain("Honey studio");expect(body).toContain('href="/s/honey-studio/en/contact"');expect(body).toContain('href="/s/honey-studio"');expect(body).not.toContain('href="/s/'+site+'/en/contact"');
+ const contact=await request.get("/s/honey-studio/en/contact",{maxRedirects:0});expect(contact.status()).toBe(200);expect(await contact.text()).toContain('href="/s/honey-studio"');
+ expect((await request.get("/s/"+site+"/en/home",{maxRedirects:0})).status()).toBe(200);
+ expect((await request.get("/s/no-such-alias/en/home",{maxRedirects:0})).status()).toBe(404);
+ await post("builder",{operation:"publication",site,action:"unpublish",expectedRevision:1,expectedVersion:pub.version,sourceVersion:null,requestId:randomUUID()});expect((await request.get("/s/honey-studio",{maxRedirects:0})).status()).toBe(404);expect((await request.get("/s/honey-studio/en/contact",{maxRedirects:0})).status()).toBe(404);
 });
 
 test("webhook verifies signature and refuses live mode before reaching billing",async({request})=>{

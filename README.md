@@ -1,7 +1,9 @@
-# SitoVela — V0.75 · Commercial sandbox foundation
+# SitoVela — V0.76 · Readable website URLs
 
-**Private development milestone · 30 December 2026**  
+**Private development milestone · 31 December 2026**  
 Founder: Hussein AlRifai
+
+**Already on V0.75?** Follow [docs/READABLE_URLS_HOTFIX.md](docs/READABLE_URLS_HOTFIX.md). Application-only update; existing aliases are preserved, with no SQL or environment changes.
 
 **Already on V0.61?** Follow [docs/COMMERCIAL_SANDBOX_INSTALL.md](docs/COMMERCIAL_SANDBOX_INSTALL.md) before deploying. Apply and verify the additive migration; automation is opt-in and sandbox-only.
 

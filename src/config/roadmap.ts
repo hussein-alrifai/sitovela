@@ -73,10 +73,11 @@ const labels = [
   ["Searchable support tickets and filters", "Ricerca e filtri ticket"],
   ["Unread workspace notification view", "Notifiche non lette dello spazio"],
   ["Guided workspace onboarding", "Avvio guidato spazio di lavoro"],
-  ["Sandbox commercial readiness regression", "Regressione preparazione commerciale sandbox"]
+  ["Sandbox commercial readiness regression", "Regressione preparazione commerciale sandbox"],
+  ["Persistent readable public website URLs", "Indirizzi pubblici leggibili persistenti"]
 ] as const;
 
 export const roadmap = labels.map(([en, it], index) => ({
   version: `0.${String(index + 1).padStart(2, "0")}`,
-  en, it, status: index < 75 ? "included" : "planned"
+  en, it, status: index < 76 ? "included" : "planned"
 } as const));

@@ -18,9 +18,9 @@ describe("approved plan", () => {
   it("preserves launch scope", () => {
     expect(divisions).toHaveLength(6);
     expect(templates).toHaveLength(8);
-    expect(roadmap).toHaveLength(75);
-    expect(roadmap[74].version).toBe("0.75");
-    expect(roadmap.filter(x => x.status === "included")).toHaveLength(75);
+    expect(roadmap).toHaveLength(76);
+    expect(roadmap[75].version).toBe("0.76");
+    expect(roadmap.filter(x => x.status === "included")).toHaveLength(76);
     expect(brand.commercialLaunch).toBe(false);
   });
   it("formats euro prices", () => {

@@ -100,5 +100,7 @@ export function documentUsage(d:SiteDocument){return {pages:new Set(d.pages.map(
 export function fitsPlan(d:SiteDocument,plan:PlanId){const capacity=planFor(plan),usage=documentUsage(d);return usage.pages<=capacity.pages&&usage.languages<=capacity.siteLanguages}
 export function validActionLinks(d:SiteDocument){return d.pages.every(p=>p.blocks.every(b=>!b.action_href.startsWith("page:")||d.pages.some(q=>q.locale===p.locale&&q.slug===b.action_href.slice(5))))}
 export function referencedMedia(d:SiteDocument){return new Set([d.brand.logo,...d.pages.flatMap(p=>p.blocks.flatMap(b=>[b.media,...b.items.map(i=>i.media)]))].filter((v):v is string=>Boolean(v)))}
-export function siteHref(site:string,locale:SiteLocale,slug:string){return "/s/"+site+"/"+locale+"/"+slug}
+export function siteHref(site:string,locale:SiteLocale,slug:string,address=site,defaultLocale?:SiteLocale){
+ return address!==site&&slug==="home"&&locale===defaultLocale?"/s/"+address:"/s/"+address+"/"+locale+"/"+slug;
+}
 export function imageHref(site:string,id:string,published:boolean){return "/api/site-media/"+site+"/"+id+"?scope="+(published?"public":"draft")}

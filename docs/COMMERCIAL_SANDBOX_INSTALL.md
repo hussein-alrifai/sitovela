@@ -22,7 +22,7 @@ Plan changes use cancel/re-subscribe in sandbox, not an in-place proration/upgra
 
 ## 3. Short link for Beepure
 
-Customer owner + MFA → Business operations → Domains → Short website address. Select the intended published site and reserve `beepure` if available. The alias is permanent on this release; choose deliberately. Open `https://sitovela.vercel.app/s/beepure` in an incognito browser. It redirects (307) to the existing UUID-based published home. Existing URLs, images and tools are unchanged. Alias is unique and reserved even when unpublished, and returns 404 if the site has no published snapshot. Cross-tenant alias editing is denied. Custom-domain routing and wildcard subdomains are still separate future infrastructure work. No domain purchase is required for this step.
+Customer owner + MFA → Business operations → Domains → Short website address. Select the intended published site and reserve `beepure` if available. The alias is permanent on this release; choose deliberately. Open `https://sitovela.vercel.app/s/beepure` in an incognito browser. In V0.75 it redirects (307) to the UUID-based published home. V0.76 supersedes this behavior: see [Readable URLs hotfix](READABLE_URLS_HOTFIX.md) for persistent aliases. Existing URLs, images and tools are unchanged. Alias is unique and reserved even when unpublished, and returns 404 if the site has no published snapshot. Cross-tenant alias editing is denied. Custom-domain routing and wildcard subdomains are still separate future infrastructure work. No domain purchase is required for this step.
 
 ## 4. Editor and customer experience
 
