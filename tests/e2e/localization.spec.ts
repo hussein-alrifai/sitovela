@@ -1,4 +1,8 @@
 import {expect,test} from "@playwright/test";
+import {brand} from "../../src/config/brand";
+
+const releaseDate=new Date(brand.releaseDate+"T00:00:00Z");
+const releaseDateFor=(locale:"en-GB"|"it-IT")=>new Intl.DateTimeFormat(locale,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(releaseDate);
 import {publicPaths,localizedPath} from "../../src/i18n/paths";
 import {languageCookie} from "../../src/i18n/preference";
 
@@ -72,10 +76,10 @@ test("localized 404s retain true status and appropriate language; unsupported lo
 });
 test("localized project dates, currency, storage and plural values display correctly",async({page})=>{
  await page.goto("/en/project");
- await expect(page.getByText("Release date: 21 December 2026")).toBeVisible();
+ await expect(page.getByText("Release date: "+releaseDateFor("en-GB"),{exact:true})).toBeVisible();
  await expect(page.getByTestId("plan-essential")).toContainText("5 pages");await expect(page.getByTestId("plan-essential")).toContainText("1 website language");await expect(page.getByTestId("plan-professional")).toContainText("2 GB media storage");
  await page.getByRole("link",{name:"IT — Italiano",exact:true}).click();
- await expect(page.getByText("Data di rilascio: 21 dicembre 2026")).toBeVisible();await expect(page.getByTestId("plan-professional")).toContainText("2 GB spazio media");
+ await expect(page.getByText("Data di rilascio: "+releaseDateFor("it-IT"),{exact:true})).toBeVisible();await expect(page.getByTestId("plan-professional")).toContainText("2 GB spazio media");
 });
 test("language links still work without JavaScript",async({browser})=>{
  const context=await browser.newContext({javaScriptEnabled:false,baseURL:"http://127.0.0.1:3100"});

@@ -1,4 +1,6 @@
 import { expect, test } from "@playwright/test";
+import {brand} from "../../src/config/brand";
+import {roadmap} from "../../src/config/roadmap";
 test("root redirects to Italian, with private preview and no indexing", async ({page}) => {
   const response = await page.goto("/");
   await expect(page).toHaveURL(/\/it$/);
@@ -17,14 +19,15 @@ test("language switch keeps route and plan prices", async ({page}) => {
   await expect(page.getByTestId("plan-essential")).toContainText("€19");
   await expect(page.getByTestId("plan-professional")).toContainText("€39");
   await expect(page.getByTestId("plan-business")).toContainText("€69");
-  await expect(page.locator(".roadmap li")).toHaveCount(60);
+  await expect(page.locator(".roadmap li")).toHaveCount(roadmap.length);
+  await expect(page.locator(".roadmap li").last().locator(".milestone-version")).toHaveText("V"+roadmap[roadmap.length-1].version);
   await page.getByRole("link",{name:"IT — Italiano",exact:true}).click();
   await expect(page).toHaveURL(/\/it\/project$/);
 });
 test("health and unsupported locales", async ({request}) => {
   const health = await request.get("/api/health");
   expect(health.ok()).toBeTruthy();
-  expect(await health.json()).toMatchObject({status:"ok",version:"0.91",commercialLaunch:false});
+  expect(await health.json()).toMatchObject({status:"ok",version:brand.version,commercialLaunch:false});
   expect((await request.get("/fr")).status()).toBe(404);
   expect((await request.get("/it/unknown")).status()).toBe(404);
   expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");
