@@ -10,5 +10,5 @@ export async function GET(request:Request){
  const {doc}=r,flags=await publicGrowthFlags(r.site);
  if(!doc||!doc.pages.some(p=>p.locale===lang)||!flags?.menu)return new Response(null,{status:404});
  const png=await QRCode.toBuffer(auth.origin+"/s/"+site+"/"+lang+"/tools/menu",{type:"png",width:512,margin:4,errorCorrectionLevel:"M"});
- return new Response(new Uint8Array(png),{headers:{"Content-Type":"image/png","Content-Disposition":"attachment; filename=sitovela-menu-qr.png","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
+ return new Response(new Uint8Array(png),{headers:{"Content-Type":"image/png","Content-Disposition":"attachment; filename=sitoconte-menu-qr.png","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 }

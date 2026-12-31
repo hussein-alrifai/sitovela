@@ -1,4 +1,5 @@
 import {z} from "zod";
+import {isPlatformHost} from "./platform-domain";
 import {builderTemplates,starterStyles,uid,siteDocumentSchema} from "./site-builder";
 import {planIds} from "./workspaces";
 export const modules=["managed","domains","bookings","staff","crm","products","billing","fiscal"] as const;
@@ -6,7 +7,7 @@ export type Module=typeof modules[number];
 const txt=(n:number,min=0)=>z.string().trim().min(min).max(n).regex(/^[^\x00-\x1f\x7f]*$/);
 const id=z.object({id:uid}).strict(),contact={name:txt(120,1),email:z.union([z.literal(""),z.email().max(254)]),phone:txt(40),notes:txt(600),state:z.enum(["lead","customer","archived"])};
 const product={sku:z.string().regex(/^[A-Za-z0-9_-]{1,40}$/),name:txt(120,1),description:txt(1000),price_cents:z.number().int().min(0).max(100000000),active:z.boolean()};
-export const hostnameSchema=z.string().trim().toLowerCase().max(253).regex(/^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/).refine(h=>!h.endsWith(".vercel.app"));
+export const hostnameSchema=z.string().trim().toLowerCase().max(253).regex(/^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/).refine(h=>!h.endsWith(".vercel.app")&&!isPlatformHost(h));
 const schema={
  managed:{create:z.object({site:uid,brief:txt(2000,1)}).strict(),cancel:id},
  domains:{create:z.object({site:uid,hostname:hostnameSchema}).strict(),disable:id},

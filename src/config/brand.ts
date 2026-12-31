@@ -5,14 +5,14 @@ export const brandNameSchema = z.string().trim().min(1).max(40).refine(
 );
 
 export function resolveBrandName(value?: string) {
-  return brandNameSchema.parse(value === undefined || value.trim() === "" ? "SitoVela" : value);
+  return brandNameSchema.parse(value === undefined || value.trim() === "" || value.trim() === "SitoVela" ? "SitoConTe" : value);
 }
 
 export const brand = Object.freeze({
   name: resolveBrandName(process.env.NEXT_PUBLIC_BRAND_NAME),
   founder: "Hussein AlRifai",
   market: "IT",
-  version: "1.00",
+  version: "1.01",
   releaseDate: "2026-12-31",
   commercialLaunch: false
 } as const);

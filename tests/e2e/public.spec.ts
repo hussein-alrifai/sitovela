@@ -65,8 +65,8 @@ test("service and industry indexes, breadcrumbs and related links are meaningful
 test("public journey, about and footer navigation are reachable",async({page})=>{
  await page.goto("/en/how-it-works");await expect(page.locator(".journey-list li")).toHaveCount(7);
  const q=page.getByText("Can I use a domain I already own?",{exact:true});await q.focus();await page.keyboard.press("Enter");await expect(page.getByText("Domain connection is planned for all plans",{exact:false})).toBeVisible();
- await page.getByRole("navigation",{name:"Explore SitoVela"}).getByRole("link",{name:"About",exact:true}).click();
+ await page.getByRole("navigation",{name:"Explore SitoConTe"}).getByRole("link",{name:"About",exact:true}).click();
  await expect(page).toHaveURL(/\/en\/about$/);await expect(page.getByRole("heading",{name:"Founder-led development"})).toBeVisible();
- await page.getByRole("navigation",{name:"Explore SitoVela"}).getByRole("link",{name:"Design system",exact:true}).click();
+ await page.getByRole("navigation",{name:"Explore SitoConTe"}).getByRole("link",{name:"Design system",exact:true}).click();
  await expect(page).toHaveURL(/\/en\/design$/);
 });

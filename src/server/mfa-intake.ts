@@ -19,7 +19,7 @@ export async function handleMfa(request:Request,settings:AuthSettings,enabled:bo
    // Never replace a verified factor from a password-only session. No verified factor removal endpoint.
    if(verified.length)return json({status:"forbidden"},403);
    for(const f of all.filter(f=>f.status==="unverified"&&f.factor_type==="totp")){const removed=await client.auth.mfa.unenroll({factorId:f.id});if(removed.error)return json({status:"unavailable"},503)}
-   const enrolled=await client.auth.mfa.enroll({factorType:"totp",issuer:"SitoVela",friendlyName:"SitoVela authenticator"});
+   const enrolled=await client.auth.mfa.enroll({factorType:"totp",issuer:"SitoConTe",friendlyName:"SitoConTe authenticator"});
    if(enrolled.error||enrolled.data.type!=="totp")return json({status:"unavailable"},503);
    const r=mfaResponseSchema.safeParse({status:"enrolled",factorId:enrolled.data.id,secret:enrolled.data.totp.secret});return r.success?json(r.data):json({status:"unavailable"},503);
   }

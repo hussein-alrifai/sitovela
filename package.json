@@ -1,8 +1,8 @@
 {
-  "name": "sitovela",
-  "version": "1.0.0",
+  "name": "sitoconte",
+  "version": "1.0.1",
   "private": true,
-  "description": "SitoVela V1.00 \u2014 Complete controlled validation release candidate",
+  "description": "SitoConTe V1.01 — Brand and domain transition",
   "engines": {
     "node": "24.x"
   },

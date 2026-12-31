@@ -14,7 +14,7 @@ export async function stripeCall(key:string,path:string,params?:URLSearchParams,
 }
 export function checkoutParams(origin:string,w:string,request:string,plan:typeof plans[number]["id"],period:"monthly"|"annual",locale:"it"|"en",customer:string|null){
  const p=plans.find(x=>x.id===plan)!;
- const fields=new URLSearchParams({"mode":"subscription","success_url":origin+"/"+locale+"/workspace/operations?workspace="+w+"&module=billing","cancel_url":origin+"/"+locale+"/workspace/operations?workspace="+w+"&module=billing","client_reference_id":w,"line_items[0][price_data][currency]":"eur","line_items[0][price_data][product_data][name]":"SitoVela "+p.id+" (test)","line_items[0][price_data][unit_amount]":String(period==="monthly"?p.monthlyCents:p.annualCents),"line_items[0][price_data][recurring][interval]":period==="monthly"?"month":"year","line_items[0][quantity]":"1"});
+ const fields=new URLSearchParams({"mode":"subscription","success_url":origin+"/"+locale+"/workspace/operations?workspace="+w+"&module=billing","cancel_url":origin+"/"+locale+"/workspace/operations?workspace="+w+"&module=billing","client_reference_id":w,"line_items[0][price_data][currency]":"eur","line_items[0][price_data][product_data][name]":"SitoConTe "+p.id+" (test)","line_items[0][price_data][unit_amount]":String(period==="monthly"?p.monthlyCents:p.annualCents),"line_items[0][price_data][recurring][interval]":period==="monthly"?"month":"year","line_items[0][quantity]":"1"});
  for(const [k,v] of Object.entries({workspace:w,request,plan,period})){fields.set("metadata["+k+"]",v);fields.set("subscription_data[metadata]["+k+"]",v)}
  if(customer)fields.set("customer",customer);return fields;
 }

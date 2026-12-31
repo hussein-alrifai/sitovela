@@ -1,3 +1,9 @@
+# V1.01 — SitoConTe rebrand and domain transition
+- Public identity, paired-conversation logo, favicon, bilingual slogan, metadata, legal test notices, new enrollment MFA issuer, notification and OTP templates refreshed.
+- Explicit canonical transition from sitovela.vercel.app and www.sitoconte.com navigations after origin configuration; preserve paths and aliases. API and unsafe methods are not redirected.
+- Existing Supabase/RPC/Storage identifiers, accounts, MFA enrollment, workspace/site IDs, provider object IDs and old export format identifiers remain compatible. No schema change.
+- Real payments remain disabled; SMTP/provider setup, hosted verification and independent launch review are pending.
+
 # V0.97–V1.00 — Complete controlled validation release candidate
 
 - V0.97: shared workspace inbox search, event type and unread filters; optional founder-initiated fixed-inbox email test (off by default).

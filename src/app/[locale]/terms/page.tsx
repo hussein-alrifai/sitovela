@@ -5,7 +5,7 @@ import {notFound} from "next/navigation";
 import {setRequestLocale} from "next-intl/server";
 import {z} from "zod";
 export const dynamic="force-dynamic";
-export async function generateMetadata({params}:{params:Promise<{locale:string}>}){const {locale}=await params;if(!isLocale(locale))notFound();return localizedMetadata(locale,"/terms",locale==="it"?"Condizioni di sviluppo":"Development terms",locale==="it"?"Condizioni per il test controllato di SitoVela.":"Terms for controlled testing of SitoVela.");}
+export async function generateMetadata({params}:{params:Promise<{locale:string}>}){const {locale}=await params;if(!isLocale(locale))notFound();return localizedMetadata(locale,"/terms",locale==="it"?"Condizioni di sviluppo":"Development terms",locale==="it"?"Condizioni per il test controllato di SitoConTe.":"Terms for controlled testing of SitoConTe.");}
 export default async function Page({params}:{params:Promise<{locale:string}>}){
  const {locale}=await params;if(!isLocale(locale))notFound();setRequestLocale(locale);
  const email=z.email().safeParse(process.env.LEGAL_CONTACT_EMAIL);

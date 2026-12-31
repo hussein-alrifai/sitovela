@@ -1,7 +1,9 @@
-# SitoVela — V1.00 · Complete controlled validation release candidate
+# SitoConTe — V1.01 · Brand and domain transition
 
 **Private development milestone · 31 December 2026**  
 Founder: Hussein AlRifai
+
+**Start here for the new domain:** [docs/V1.01_DOMAIN_TRANSITION.md](docs/V1.01_DOMAIN_TRANSITION.md). SitoConTe is the new public identity of the existing SitoVela project. Do not rename database identifiers or rebuild the database.
 
 **Already on V0.91 or V0.96?** Start with [docs/V1.00_INSTALL_AND_TEST.md](docs/V1.00_INSTALL_AND_TEST.md). One cumulative application-only update; no new SQL or required settings. Commercial launch remains disabled.
 
@@ -13,7 +15,7 @@ Founder: Hussein AlRifai
 
 **Already on V0.60?** See [docs/MFA_RECOVERY_HOTFIX.md](docs/MFA_RECOVERY_HOTFIX.md). This application-only fix adds authenticator verification to password recovery; no database or environment changes.
 
-SitoVela is a hybrid managed/self-service website-as-a-service platform intended for Italian small businesses. This repository includes the development roadmap through V1.00, including sandbox commercial features and controlled validation. It is a private development release with a working scoped website editor and snapshot-based preview publication, not a commercial launch.
+SitoConTe is a hybrid managed/self-service website-as-a-service platform intended for Italian small businesses. This repository includes the development roadmap through V1.01, including sandbox commercial features and controlled validation. It is a private development release with a working scoped website editor and snapshot-based preview publication, not a commercial launch.
 
 **Already on V0.52?** Start with [docs/VALIDATION_INSTALL.md](docs/VALIDATION_INSTALL.md), then follow the full [founder validation handbook](docs/VALIDATION_HANDBOOK.md). The additive V0.60 migration installs 41 QA scenarios and the founder validation centre. No new required secrets. No live payments; functional and commercial readiness require actual evidence. If still on V0.44 install and verify V0.52 first.
 

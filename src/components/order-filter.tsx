@@ -9,7 +9,7 @@ export function OrderFilterPanel({locale,sites,filter,setFilter,filtered,all,lab
  function update(key:keyof OrderFilter,value:string){setFilter({...filter,[key]:value})}
  function download(){
   const url=URL.createObjectURL(new Blob([JSON.stringify(orderExport(filtered),null,2)],{type:"application/json"}));
-  const a=document.createElement("a");a.href=url;a.download="sitovela-test-orders.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const a=document.createElement("a");a.href=url;a.download="sitoconte-test-orders.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  }
  return <div className="sv-order-filter"><div className="growth-kpis"><div><small>{t("Awaiting review","In attesa")}</small><strong>{stats.pending}</strong></div><div><small>{t("In fulfillment","In lavorazione")}</small><strong>{stats.fulfilling}</strong></div><div><small>{t("Completed test orders","Ordini test completati")}</small><strong>{stats.completed}</strong></div><div><small>{t("Completed test value (not revenue)","Valore test completato (non ricavi)")}</small><strong>{formatCurrency(stats.completedCents,locale)}</strong></div></div><div className="sv-filter-row sv-order-fields">
  <label className="auth-field">{t("Search orders","Cerca ordini")}<input type="search" value={filter.query} maxLength={120} onChange={e=>update("query",e.target.value)} placeholder={t("Order ID, alias or website","ID ordine, alias o sito")}/></label>

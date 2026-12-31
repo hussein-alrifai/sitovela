@@ -24,6 +24,6 @@ export async function POST(request:Request){
   if(!r.data||typeof r.data!=="object")return json({status:"unavailable"},503);
   const result=a.action==="export"?{...r.data,profile:{name:profileDisplay(user.data.user.user_metadata?.full_name,100),business:profileDisplay(user.data.user.user_metadata?.business_name,120)}}:r.data;
   const exportBody=JSON.stringify(result,null,2);if(new TextEncoder().encode(exportBody).length>12000000)return json({status:"export_too_large"},413);
-  return new Response(exportBody,{headers:{...privateHeaders,"Content-Type":"application/json; charset=utf-8","Content-Disposition":'attachment; filename="'+(a.action==="export"?"sitovela-account.json":"sitovela-site-content.json")+'"',"X-Content-Type-Options":"nosniff"}});
+  return new Response(exportBody,{headers:{...privateHeaders,"Content-Type":"application/json; charset=utf-8","Content-Disposition":'attachment; filename="'+(a.action==="export"?"sitoconte-account.json":"sitoconte-site-content.json")+'"',"X-Content-Type-Options":"nosniff"}});
  }catch{return json({status:"unavailable"},503)}
 }

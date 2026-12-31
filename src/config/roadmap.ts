@@ -98,10 +98,11 @@ const labels = [
   ["Workspace inbox filters and optional founder email test","Filtri notifiche e test email facoltativo del fondatore"],
   ["Founder launch review centre","Centro revisione lancio fondatore"],
   ["Fail-closed evidence and access review","Revisione evidenze e accessi protetta"],
-  ["Complete controlled validation release candidate","Release candidate completa per validazione controllata"]
+  ["Complete controlled validation release candidate","Release candidate completa per validazione controllata"],
+  ["SitoConTe brand identity and domain transition","Identità SitoConTe e transizione dominio"]
 ] as const;
 
 export const roadmap = labels.map(([en, it], index) => ({
-  version: index === 99 ? "1.00" : `0.${String(index + 1).padStart(2, "0")}`,
-  en, it, status: index < 100 ? "included" : "planned"
+  version: index >= 99 ? `1.${String(index-99).padStart(2,"0")}` : `0.${String(index + 1).padStart(2, "0")}`,
+  en, it, status: index < 101 ? "included" : "planned"
 } as const));

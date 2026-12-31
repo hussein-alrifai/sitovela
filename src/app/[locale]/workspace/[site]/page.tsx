@@ -12,7 +12,7 @@ import {SiteEditor} from "@/components/site-editor";
 import {Link} from "@/i18n/navigation";
 import type {Metadata} from "next";
 export const dynamic="force-dynamic";
-export const metadata:Metadata={title:"SitoVela — Website editor",robots:{index:false,follow:false},referrer:"no-referrer"};
+export const metadata:Metadata={title:"SitoConTe — Website editor",robots:{index:false,follow:false},referrer:"no-referrer"};
 export default async function EditorPage({params}:{params:Promise<{locale:string;site:string}>}){
  const {locale,site}=await params;if(!isLocale(locale)||!uid.safeParse(site).success)notFound();setRequestLocale(locale);
  const settings=getAuthSettings(),options=builderOptions(settings);

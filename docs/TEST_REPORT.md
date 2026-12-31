@@ -1,3 +1,13 @@
+# V1.01 SitoConTe verification — 31 December 2026
+
+- `npm run check` passed (ESLint, TypeScript, 138 unit tests including four platform-domain checks, four smoke-runner tests, and optimized Next.js build). Final lint and production build rerun after responsive header and export filename adjustments.
+- Three local authenticated HTTP tests passed with the fictional Supabase-compatible provider: founder launch access, alias/publication/enquiry and CRM workflow, Stripe test webhook rejection of live/invalid events.
+- Built-server HTTP test used local simulated Host headers and confirmed both legacy host redirects, exact HTTPS destination and preserved alias/query, unredirected API, V1.01 health with commercialLaunch:false, and new English branding in rendered HTML.
+- All 24 SQL files are byte-identical to V1.00; no SQL upgrade. The previous database suite passed in V1.00 but was not repeated for this application-only release.
+- Full browser UI, actual domain HTTPS, Vercel deployment, Supabase settings, SMTP/Resend and Stripe provider connectivity remain unverified. Local Chromium executable was unavailable; mobile appearance requires hosted testing. No actual provider messages or payments sent. No commercial launch approval.
+
+Historical results apply to earlier versions only.
+
 # V1.00 verification — 31 December 2026
 
 - `npm run check` passed: ESLint, TypeScript, 134 unit tests in 19 files, four smoke-runner tests and the production Next.js build (107 static pages, dynamic launch route and API).

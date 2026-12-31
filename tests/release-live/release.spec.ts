@@ -21,7 +21,7 @@ test("private beta, legal acknowledgement, scoped downloads, manual privacy and 
   await c.getByRole("checkbox",{name:/I have read/}).check();await c.getByRole("button",{name:"Record acknowledgement"}).click();await expect(c.getByText("Acknowledged ·",{exact:false})).toBeVisible();
   await c.goto("/en/account");await mfa(c);
   await c.goto("/en/account/privacy");await expect(c.getByRole("button",{name:"Download account JSON"})).toBeEnabled();
-  const download=c.waitForEvent("download");await c.getByRole("button",{name:"Download account JSON"}).click();expect((await download).suggestedFilename()).toBe("sitovela-account.json");
+  const download=c.waitForEvent("download");await c.getByRole("button",{name:"Download account JSON"}).click();expect((await download).suggestedFilename()).toBe("sitoconte-account.json");
   const e=await c.request.post("/api/release",{headers:{origin},data:{action:"export"}});expect(e.ok()).toBeTruthy();expect(e.headers()["cache-control"]).toContain("no-store");const data=await e.json();expect(data.account.email).toBe("release-pilot@example.com");expect(data.profile.name).toBe("Release Test");
   expect((await c.request.post("/api/release-admin",{headers:{origin},data:{action:"read"}})).status()).toBe(403);
   expect((await c.request.post("/api/release",{headers:{origin:"https://foreign.example"},data:{action:"export"}})).status()).toBe(403);
@@ -41,6 +41,6 @@ test("private beta, legal acknowledgement, scoped downloads, manual privacy and 
   await page.getByRole("link",{name:"IT — Italiano",exact:true}).click();await expect(page).toHaveURL(/\/it\/admin\/release$/);await expect(page.getByRole("heading",{name:"Centro controllo rilascio"})).toBeVisible();
   const timings=await c.evaluate(()=>{const t=performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming|undefined;return t?{domContentLoaded:t.domContentLoadedEventEnd,responseEnd:t.responseEnd,transferSize:t.transferSize}:null});
   await test.info().attach("local-navigation-timing",{body:JSON.stringify(timings),contentType:"application/json"});
-  const health=await page.request.get("/api/health");expect(await health.json()).toMatchObject({version:"1.00",commercialLaunch:false});expect(health.headers()["content-security-policy"]).toContain("object-src 'none'");
+  const health=await page.request.get("/api/health");expect(await health.json()).toMatchObject({version:"1.01",commercialLaunch:false});expect(health.headers()["content-security-policy"]).toContain("object-src 'none'");
  }finally{await other.close()}
 });

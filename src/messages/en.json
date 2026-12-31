@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "{brand} — Your website, our responsibility",
+    "title": "{brand} — Your website. Always by your side.",
     "description": "Private development preview of {brand}, a digital presence platform for small businesses."
   },
   "nav": {
@@ -26,18 +26,18 @@
     "explore": "Explore",
     "footerServices": "Service navigation",
     "footerSolutions": "Industry navigation",
-    "footerExplore": "Explore SitoVela",
+    "footerExplore": "Explore SitoConTe",
     "contact": "Contact",
     "account": "Account"
   },
   "home": {
     "eyebrow": "Your next step online",
     "title": "Your website.",
-    "accent": "Our responsibility.",
+    "accent": "Always by your side.",
     "description": "One platform for creating and managing professional websites, appointments and online stores. Designed for small Italian businesses.",
     "cta": "Explore the project",
     "secondary": "Discover the model",
-    "caption": "V1.00 · Controlled validation release. Not yet a commercial service.",
+    "caption": "V1.01 · Controlled validation release. Not yet a commercial service.",
     "modelTitle": "Two ways to get started.",
     "modelIntro": "One platform, with the freedom to decide how much you want to manage yourself.",
     "selfTitle": "Build it yourself",
@@ -55,7 +55,7 @@
     "current": "Current release",
     "next": "Next release",
     "nextTitle": "V1.0 — Commercial launch only after approval",
-    "foundation": "V1.00 — Controlled validation release",
+    "foundation": "V1.01 — Controlled validation release",
     "completed": "Privacy request and export workflows, pilot invitations and feedback, release evidence control, test commerce and the website builder.",
     "pricingTitle": "Planned subscriptions",
     "pricingNote": "Planning prices only, not available for purchase. Applicable taxes, domains and external services excluded. Final conditions will be validated before launch.",
@@ -101,7 +101,7 @@
   },
   "design": {
     "title": "Design system",
-    "description": "The shared visual language behind SitoVela. Explore the tokens and test the interface components in light or dark mode.",
+    "description": "The shared visual language behind SitoConTe. Explore the tokens and test the interface components in light or dark mode.",
     "sections": "Design system sections",
     "colors": "Colors",
     "colorsDescription": "Five brand colors, with semantic roles that adapt to the selected appearance. Change appearance in the header to compare themes.",
@@ -295,7 +295,7 @@
     },
     "faq": {
       "title": "Good questions deserve clear answers.",
-      "intro": "How the planned SitoVela service will work.",
+      "intro": "How the planned SitoConTe service will work.",
       "subscription": {
         "q": "What will the monthly subscription cover?",
         "a": "The selected plan will cover the website, hosting, maintenance, self-service editing and the features listed for that plan. Manually requested content work, domain registration and external services are separate."
@@ -319,7 +319,7 @@
     },
     "final": {
       "title": "Your next step online starts here.",
-      "description": "Explore the vision, approved plans and development roadmap while we build SitoVela for launch.",
+      "description": "Explore the vision, approved plans and development roadmap while we build SitoConTe for launch.",
       "cta": "View the project and roadmap"
     }
   },
@@ -771,9 +771,9 @@
     },
     "about": {
       "title": "A digital presence for independent businesses.",
-      "description": "SitoVela is a founder-led platform in development for Italian small businesses. Our goal is to combine the flexibility of self-service websites with carefully scoped managed work.",
+      "description": "SitoConTe is a founder-led platform in development for Italian small businesses. Our goal is to combine the flexibility of self-service websites with carefully scoped managed work.",
       "origin": "Starting in Italy, with a focus on local relationships in Genova and a bilingual Italian and English platform.",
-      "motto": "Your website. Our responsibility.",
+      "motto": "Your website. Always by your side.",
       "principlesTitle": "What guides the project",
       "principles": {
         "local": {
@@ -840,13 +840,13 @@
     "commerce": "E-commerce, inventory and discounts",
     "products": "Product limit",
     "support": "Technical support",
-    "languageNote": "The SitoVela interface is always available in Italian and English. Website language limits apply to your own published site.",
+    "languageNote": "The SitoConTe interface is always available in Italian and English. Website language limits apply to your own published site.",
     "configTitle": "Make it yours",
     "configDescription": "Choose your creation path, then add only the services you need.",
     "creationTitle": "Website creation",
     "self": "Self-service",
     "selfDescription": "Create your draft and edit it yourself. No setup fee; subscription starts when your site is published.",
-    "managed": "Managed by SitoVela",
+    "managed": "Managed by SitoConTe",
     "managedDescription": "Separate setup fee before work begins, including the agreed brief and up to two scoped revisions. Recurring billing starts at publication.",
     "extras": "Additional services",
     "extrasDescription": "Starting prices for additional, separately scoped work. Choose quantities to include them in your estimate.",
@@ -1224,7 +1224,7 @@
     "required": "Fields marked * are required.",
     "kind": "What can we help you with?",
     "contact": "General enquiry",
-    "contactBody": "Ask about SitoVela or its services.",
+    "contactBody": "Ask about SitoConTe or its services.",
     "demo": "Request a demo",
     "demoBody": "Discuss a guided demonstration for your business.",
     "quote": "Request a quotation",
@@ -1247,7 +1247,7 @@
     "demoMode": "Development test mode",
     "demoNotice": "Use invented contact details only. Test requests are validated but not stored or emailed.",
     "liveMode": "Enquiry intake enabled",
-    "liveNotice": "Your request will be stored for review by the SitoVela team. Do not include passwords, payment details or sensitive information.",
+    "liveNotice": "Your request will be stored for review by the SitoConTe team. Do not include passwords, payment details or sensitive information.",
     "disabledMode": "Enquiries temporarily unavailable",
     "disabledNotice": "The intake is not configured correctly. You can still browse the templates and pricing.",
     "sending": "Submitting…",
@@ -1259,7 +1259,7 @@
     "limited": "Too many requests. Please try again later.",
     "conflict": "This reference is already associated with a different request. Edit the form before trying again.",
     "unavailable": "We could not confirm submission. Please try again; an unchanged retry keeps the same request reference.",
-    "forbidden": "This request must be sent from the approved SitoVela website.",
+    "forbidden": "This request must be sent from the approved SitoConTe website.",
     "demoSuccess": "Test request completed",
     "demoSuccessBody": "Validation passed. Nothing was saved or emailed. This is a demonstration receipt only.",
     "success": "Your enquiry was received",
@@ -1286,7 +1286,7 @@
     "contactUs": "Let's talk about your website"
   },
   "auth": {
-    "secureAccess": "SitoVela account",
+    "secureAccess": "SitoConTe account",
     "benefit1": "Verified email identity",
     "benefit2": "Your own business profile",
     "benefit3": "One account for your future sites",
@@ -1308,13 +1308,13 @@
     "privacyRead": "I have read the",
     "privacyNotice": "privacy notice",
     "code": "Six-digit email code",
-    "codeHint": "Enter the code from your latest SitoVela authentication email.",
+    "codeHint": "Enter the code from your latest SitoConTe authentication email.",
     "recoveryMfaCode": "Six-digit authenticator code (if enabled)",
     "recoveryMfaHint": "If you enabled two-step verification, enter the current code from your authenticator app as well as the separate email code. Otherwise leave this blank.",
     "forgotLink": "Forgot your password?",
     "working": "Please wait…",
     "resend": "Resend confirmation code",
-    "noAccount": "New to SitoVela?",
+    "noAccount": "New to SitoConTe?",
     "createAccount": "Create an account",
     "existingAccount": "Already registered?",
     "backLogin": "Sign in",
@@ -1327,7 +1327,7 @@
     "recoveryCheck": "If the address is eligible and delivery is available, a recovery code may arrive by email. This message does not confirm delivery.",
     "noJs": "Enable JavaScript to use the form.",
     "accountTitle": "My account",
-    "accountDescription": "Manage your verified SitoVela identity and business contact profile.",
+    "accountDescription": "Manage your verified SitoConTe identity and business contact profile.",
     "verifiedAccount": "Verified account",
     "verifiedEmail": "Email verified",
     "welcome": "Welcome to your account",
@@ -1353,7 +1353,7 @@
       "register": {
         "title": "Create an account",
         "headline": "Make your next move.",
-        "description": "Create your business identity on SitoVela. No subscription or website is created by registration.",
+        "description": "Create your business identity on SitoConTe. No subscription or website is created by registration.",
         "intro": "Register your details, then verify your email address.",
         "button": "Create account"
       },
@@ -1398,7 +1398,7 @@
       "not_authenticated": "Sign in again to continue.",
       "rate_limited": "Too many attempts. Wait and try again.",
       "unavailable": "Authentication is temporarily unavailable. Please try again later.",
-      "forbidden": "Use the approved SitoVela deployment to continue.",
+      "forbidden": "Use the approved SitoConTe deployment to continue.",
       "demo": "Authentication is in preview mode. No account was created.",
       "configuration": "Authentication is not fully configured. Contact the site operator.",
       "registration_closed": "New registration is paused for controlled testing. Existing accounts can still sign in."

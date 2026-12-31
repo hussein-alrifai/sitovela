@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "{brand} — Il tuo sito, la nostra responsabilità",
+    "title": "{brand} — Il tuo sito. Sempre con te.",
     "description": "Anteprima privata del progetto {brand}, una piattaforma per la presenza digitale delle piccole imprese."
   },
   "nav": {
@@ -26,18 +26,18 @@
     "explore": "Esplora",
     "footerServices": "Navigazione servizi",
     "footerSolutions": "Navigazione settori",
-    "footerExplore": "Esplora SitoVela",
+    "footerExplore": "Esplora SitoConTe",
     "contact": "Contatti",
     "account": "Account"
   },
   "home": {
     "eyebrow": "Il tuo prossimo passo online",
     "title": "Il tuo sito.",
-    "accent": "La nostra responsabilità.",
+    "accent": "Sempre con te.",
     "description": "Una piattaforma per creare e gestire siti professionali, appuntamenti e negozi online. Pensata per le piccole imprese italiane.",
     "cta": "Esplora il progetto",
     "secondary": "Scopri il modello",
-    "caption": "V1.00 · Rilascio di validazione controllata. Il servizio non è ancora commerciale.",
+    "caption": "V1.01 · Rilascio di validazione controllata. Il servizio non è ancora commerciale.",
     "modelTitle": "Due modi per partire.",
     "modelIntro": "Un'unica piattaforma, con la libertà di scegliere quanto gestire in autonomia.",
     "selfTitle": "Costruiscilo tu",
@@ -55,7 +55,7 @@
     "current": "Release attuale",
     "next": "Prossima release",
     "nextTitle": "V1.0 — Lancio commerciale solo dopo approvazione",
-    "foundation": "V1.00 — Rilascio di validazione controllata",
+    "foundation": "V1.01 — Rilascio di validazione controllata",
     "completed": "Richieste privacy ed esportazione, inviti e feedback pilota, controllo delle evidenze di rilascio, commercio di prova ed editor di siti.",
     "pricingTitle": "Piani previsti",
     "pricingNote": "Prezzi di progetto, non acquistabili. Imposte applicabili, domini e servizi esterni esclusi. Le condizioni finali saranno validate prima del lancio.",
@@ -101,7 +101,7 @@
   },
   "design": {
     "title": "Design system",
-    "description": "Il linguaggio visivo condiviso di SitoVela. Esplora i token e prova i componenti dell’interfaccia in modalità chiara o scura.",
+    "description": "Il linguaggio visivo condiviso di SitoConTe. Esplora i token e prova i componenti dell’interfaccia in modalità chiara o scura.",
     "sections": "Sezioni del design system",
     "colors": "Colori",
     "colorsDescription": "Cinque colori del marchio e ruoli semantici che si adattano all’aspetto selezionato. Cambia tema nella navigazione per confrontarli.",
@@ -295,7 +295,7 @@
     },
     "faq": {
       "title": "Alle domande, risposte chiare.",
-      "intro": "Come funzionerà il servizio SitoVela previsto.",
+      "intro": "Come funzionerà il servizio SitoConTe previsto.",
       "subscription": {
         "q": "Cosa comprenderà l'abbonamento mensile?",
         "a": "Il piano scelto comprenderà sito, hosting, manutenzione, modifica autonoma e le funzionalità indicate per il piano. Interventi manuali sui contenuti, registrazione del dominio e servizi esterni sono separati."
@@ -319,7 +319,7 @@
     },
     "final": {
       "title": "Il tuo prossimo passo online inizia qui.",
-      "description": "Scopri la visione, i piani previsti e la roadmap mentre costruiamo SitoVela per il lancio.",
+      "description": "Scopri la visione, i piani previsti e la roadmap mentre costruiamo SitoConTe per il lancio.",
       "cta": "Vedi il progetto e la roadmap"
     }
   },
@@ -771,9 +771,9 @@
     },
     "about": {
       "title": "Una presenza digitale per le imprese indipendenti.",
-      "description": "SitoVela è una piattaforma in sviluppo, guidata dal fondatore e pensata per le piccole imprese italiane. L’obiettivo è unire la flessibilità dei siti in autonomia al lavoro assistito con ambito definito.",
+      "description": "SitoConTe è una piattaforma in sviluppo, guidata dal fondatore e pensata per le piccole imprese italiane. L’obiettivo è unire la flessibilità dei siti in autonomia al lavoro assistito con ambito definito.",
       "origin": "Partiamo dall’Italia, con attenzione alle relazioni locali a Genova e una piattaforma bilingue italiano e inglese.",
-      "motto": "Il tuo sito. La nostra responsabilità.",
+      "motto": "Il tuo sito. Sempre con te.",
       "principlesTitle": "Cosa guida il progetto",
       "principles": {
         "local": {
@@ -840,13 +840,13 @@
     "commerce": "E-commerce, inventario e sconti",
     "products": "Limite prodotti",
     "support": "Assistenza tecnica",
-    "languageNote": "L’interfaccia SitoVela è sempre disponibile in italiano e inglese. I limiti linguistici si applicano al tuo sito pubblicato.",
+    "languageNote": "L’interfaccia SitoConTe è sempre disponibile in italiano e inglese. I limiti linguistici si applicano al tuo sito pubblicato.",
     "configTitle": "Personalizza il tuo progetto",
     "configDescription": "Scegli come realizzare il sito e aggiungi solo i servizi necessari.",
     "creationTitle": "Creazione del sito",
     "self": "Autonoma",
     "selfDescription": "Crea e modifica la tua bozza in autonomia. Nessun costo di configurazione; l’abbonamento inizia alla pubblicazione.",
-    "managed": "Assistita da SitoVela",
+    "managed": "Assistita da SitoConTe",
     "managedDescription": "Costo di configurazione separato prima dell’inizio del lavoro, con brief concordato e fino a due revisioni definite. L’abbonamento inizia alla pubblicazione.",
     "extras": "Servizi aggiuntivi",
     "extrasDescription": "Prezzi a partire da per lavori aggiuntivi con perimetro separato. Scegli le quantità da includere nella stima.",
@@ -1224,7 +1224,7 @@
     "required": "I campi contrassegnati con * sono obbligatori.",
     "kind": "Come possiamo aiutarti?",
     "contact": "Richiesta generica",
-    "contactBody": "Chiedi informazioni su SitoVela o sui suoi servizi.",
+    "contactBody": "Chiedi informazioni su SitoConTe o sui suoi servizi.",
     "demo": "Richiedi una demo",
     "demoBody": "Parliamo di una dimostrazione guidata per la tua attività.",
     "quote": "Richiedi un preventivo",
@@ -1247,7 +1247,7 @@
     "demoMode": "Modalità di test in sviluppo",
     "demoNotice": "Utilizza solo recapiti inventati. Le richieste di test vengono validate, ma non salvate né inviate via email.",
     "liveMode": "Ricezione richieste attiva",
-    "liveNotice": "La richiesta verrà salvata per la valutazione del team SitoVela. Non inserire password, dati di pagamento o informazioni sensibili.",
+    "liveNotice": "La richiesta verrà salvata per la valutazione del team SitoConTe. Non inserire password, dati di pagamento o informazioni sensibili.",
     "disabledMode": "Richieste temporaneamente non disponibili",
     "disabledNotice": "Il sistema di ricezione non è configurato correttamente. Puoi comunque esplorare i modelli e i prezzi.",
     "sending": "Invio in corso…",
@@ -1259,7 +1259,7 @@
     "limited": "Troppe richieste. Riprova più tardi.",
     "conflict": "Questo riferimento è già associato a una richiesta diversa. Modifica il modulo prima di riprovare.",
     "unavailable": "Non abbiamo potuto confermare l’invio. Riprova: se non modifichi i dati, il riferimento rimane lo stesso.",
-    "forbidden": "Invia la richiesta dal sito SitoVela autorizzato.",
+    "forbidden": "Invia la richiesta dal sito SitoConTe autorizzato.",
     "demoSuccess": "Richiesta di test completata",
     "demoSuccessBody": "Validazione riuscita. Non è stato salvato né inviato nulla via email. Questa ricevuta è solo dimostrativa.",
     "success": "La tua richiesta è stata ricevuta",
@@ -1286,7 +1286,7 @@
     "contactUs": "Parliamo del tuo sito"
   },
   "auth": {
-    "secureAccess": "Account SitoVela",
+    "secureAccess": "Account SitoConTe",
     "benefit1": "Identità con email verificata",
     "benefit2": "Il tuo profilo aziendale",
     "benefit3": "Un account per i tuoi futuri siti",
@@ -1308,13 +1308,13 @@
     "privacyRead": "Dichiaro di aver letto l’",
     "privacyNotice": "informativa privacy",
     "code": "Codice email a sei cifre",
-    "codeHint": "Inserisci il codice dell’ultima email di autenticazione SitoVela.",
+    "codeHint": "Inserisci il codice dell’ultima email di autenticazione SitoConTe.",
     "recoveryMfaCode": "Codice a sei cifre dell’app di autenticazione (se attiva)",
     "recoveryMfaHint": "Se hai attivato la verifica in due passaggi, inserisci il codice attuale dell’app di autenticazione oltre al codice email separato. Altrimenti lascia vuoto questo campo.",
     "forgotLink": "Hai dimenticato la password?",
     "working": "Attendi…",
     "resend": "Invia nuovamente il codice di conferma",
-    "noAccount": "Nuovo su SitoVela?",
+    "noAccount": "Nuovo su SitoConTe?",
     "createAccount": "Crea un account",
     "existingAccount": "Sei già registrato?",
     "backLogin": "Accedi",
@@ -1327,7 +1327,7 @@
     "recoveryCheck": "Se l’indirizzo è idoneo e l’invio è disponibile, potresti ricevere un codice di recupero. Questo messaggio non conferma la consegna.",
     "noJs": "Abilita JavaScript per utilizzare il modulo.",
     "accountTitle": "Il mio account",
-    "accountDescription": "Gestisci la tua identità verificata SitoVela e il profilo di contatto aziendale.",
+    "accountDescription": "Gestisci la tua identità verificata SitoConTe e il profilo di contatto aziendale.",
     "verifiedAccount": "Account verificato",
     "verifiedEmail": "Email verificata",
     "welcome": "Benvenuto nel tuo account",
@@ -1353,7 +1353,7 @@
       "register": {
         "title": "Crea un account",
         "headline": "Fai il prossimo passo.",
-        "description": "Crea la tua identità aziendale su SitoVela. La registrazione non crea alcun abbonamento o sito web.",
+        "description": "Crea la tua identità aziendale su SitoConTe. La registrazione non crea alcun abbonamento o sito web.",
         "intro": "Registra i tuoi dati e verifica l’indirizzo email.",
         "button": "Crea account"
       },
@@ -1398,7 +1398,7 @@
       "not_authenticated": "Accedi nuovamente per continuare.",
       "rate_limited": "Troppi tentativi. Attendi e riprova.",
       "unavailable": "Autenticazione temporaneamente non disponibile. Riprova più tardi.",
-      "forbidden": "Utilizza il sito SitoVela autorizzato per continuare.",
+      "forbidden": "Utilizza il sito SitoConTe autorizzato per continuare.",
       "demo": "Autenticazione in anteprima. Nessun account è stato creato.",
       "configuration": "Autenticazione non configurata completamente. Contatta il gestore del sito.",
       "registration_closed": "La registrazione è sospesa per i test controllati. Gli account esistenti possono accedere."

@@ -18,9 +18,10 @@ describe("approved plan", () => {
   it("preserves launch scope", () => {
     expect(divisions).toHaveLength(6);
     expect(templates).toHaveLength(8);
-    expect(roadmap).toHaveLength(100);
+    expect(roadmap).toHaveLength(101);
     expect(roadmap[99].version).toBe("1.00");
-    expect(roadmap.filter(x => x.status === "included")).toHaveLength(100);
+    expect(roadmap[100].version).toBe("1.01");
+    expect(roadmap.filter(x => x.status === "included")).toHaveLength(101);
     expect(brand.commercialLaunch).toBe(false);
   });
   it("formats euro prices", () => {
@@ -41,7 +42,8 @@ describe("routing and messages", () => {
 });
 describe("configurable brand", () => {
   it("defaults and permits a new brand", () => {
-    expect(resolveBrandName()).toBe("SitoVela");
+    expect(resolveBrandName()).toBe("SitoConTe");
+    expect(resolveBrandName("SitoVela")).toBe("SitoConTe");
     expect(resolveBrandName("  New brand  ")).toBe("New brand");
   });
   it("rejects unsafe and overlong brand names", () => {

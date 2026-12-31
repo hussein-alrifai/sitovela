@@ -73,7 +73,7 @@ export function SiteEditor({initial,initialDoc,locale,mediaEnabled,publishEnable
  function requestPublication(action:Confirm["action"],source:string|null=null){setConfirm({action,source,requestId:crypto.randomUUID()});setStatus(null)}
  function previewTemplate(template:BuilderTemplate){if(locked)return;setCandidate(revision===0&&!dirty?starterDocument(template,draft.brand.name,draft.default_locale):{...draft,template});setLocalError(null)}
  function applyTemplate(){if(!candidate||locked)return;setHistory(h=>({past:remember(h.past,draft),future:[]}));setDraft(candidate);setCandidate(null);setPageId(candidate.pages[0].id);setBlockId(candidate.pages[0].blocks[0].id);setStatus(null)}
- function backup(){const blob=new Blob([JSON.stringify(draft,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="sitovela-draft-"+initial.site_id+".json";a.click();URL.revokeObjectURL(url)}
+ function backup(){const blob=new Blob([JSON.stringify(draft,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="sitoconte-draft-"+initial.site_id+".json";a.click();URL.revokeObjectURL(url)}
  const previewDoc=candidate??draft,previewPage=previewDoc.pages.find(p=>p.id===page.id)??previewDoc.pages[0];
  const date=(v:string)=>displayBusinessDateTime(v,locale);
  const visibleBlocks=page.blocks.filter(b=>[b.title,t("kinds."+b.kind)].some(v=>v.toLowerCase().includes(sectionQuery.trim().toLowerCase())));

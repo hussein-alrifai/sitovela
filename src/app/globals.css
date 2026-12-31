@@ -33,9 +33,11 @@ h1,h2,h3 { font-family: var(--font-display); line-height: 1.13; }
 .site-header-inner { width: min(var(--container), calc(100% - 2 * var(--gutter))); min-height: 76px; margin: auto; display: flex; align-items: center; gap: 24px; }
 .wordmark { font-weight: 720; font-size: 24px; letter-spacing: -1.2px; display: inline-flex; align-items:center; gap: 7px; flex-shrink: 0; }
 .brand-dot { color: var(--sky); margin-left: -6px; }
-.brand-mark { display: inline-flex; position: relative; width: 31px; height: 31px; transform: translateY(1px); }
-.brand-mark span:first-child { width: 19px; height: 27px; background: var(--sky); clip-path: polygon(100% 0,100% 100%,0 100%); }
-.brand-mark span:last-child { position:absolute; width: 11px; height: 20px; bottom:4px; right:0; background:var(--text); clip-path:polygon(0 0,100% 100%,0 100%); }
+.brand-mark { display: inline-flex; position: relative; flex-shrink:0; width: 31px; height: 31px; }
+.brand-mark span:first-child { position:absolute; width:22px; height:17px; top:3px; left:0; border-radius:6px; background:var(--sky); }
+.brand-mark span:first-child::after { content:""; position:absolute; left:4px; bottom:-4px; width:7px; height:7px; background:inherit; clip-path:polygon(0 0,100% 0,0 100%); }
+.brand-mark span:last-child { position:absolute; width:20px; height:15px; bottom:4px; right:0; border-radius:5px; background:var(--text); box-shadow:0 0 0 2px var(--bg); }
+.brand-mark span:last-child::after { content:""; position:absolute; right:4px; bottom:-4px; width:7px; height:7px; background:inherit; clip-path:polygon(0 0,100% 0,100% 100%); }
 .main-nav { display: flex; align-items: center; gap: 24px; margin-left: auto; font-size: 14px; }
 .main-nav a { color: var(--slate); font-weight: 550; padding: 12px 0; }
 .main-nav a:hover,.main-nav a[aria-current="page"] { color: var(--cloud); }

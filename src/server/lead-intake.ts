@@ -36,7 +36,7 @@ async function notifyFounder(input:LeadInput,ref:string,settings:Extract<IntakeS
  let state="failed";
  try{
   const result=await fetcher("https://api.resend.com/emails",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+settings.notify.apiKey,"Idempotency-Key":"sitovela-lead/"+ref},
-   body:JSON.stringify({from:settings.notify.from,to:[settings.notify.to],subject:"SitoVela — new "+input.kind+" request",text:"A new "+input.kind+" request has been saved. Reference: "+ref+"\nOpen the restricted sitovela_lead_requests table in your Supabase dashboard to review the request. This email intentionally contains no contact details."}),signal:AbortSignal.timeout(5000),cache:"no-store"});
+   body:JSON.stringify({from:settings.notify.from,to:[settings.notify.to],subject:"SitoConTe — new "+input.kind+" request",text:"A new "+input.kind+" request has been saved. Reference: "+ref+"\nOpen the restricted sitovela_lead_requests table in your Supabase dashboard to review the request. This email intentionally contains no contact details."}),signal:AbortSignal.timeout(5000),cache:"no-store"});
   if(result.ok)state="accepted";
  }catch{/* lead already stored; do not log personal data or provider response */}
  try{await fetcher(settings.dbUrl+"/rest/v1/sitovela_lead_requests?reference=eq."+encodeURIComponent(ref),{method:"PATCH",headers:{...serviceHeaders(settings.dbKey),Prefer:"return=minimal"},body:JSON.stringify({notification_state:state}),signal:AbortSignal.timeout(5000),cache:"no-store"})}catch{/* pending is visible for manual review */}

@@ -15,7 +15,7 @@ import {operationsEnabled} from "@/server/operations-settings";
 import {AdminPanel} from "@/components/admin-panel";
 import type {Metadata} from "next";
 export const dynamic="force-dynamic";
-export const metadata:Metadata={title:"SitoVela — Administration",robots:{index:false,follow:false},referrer:"no-referrer"};
+export const metadata:Metadata={title:"SitoConTe — Administration",robots:{index:false,follow:false},referrer:"no-referrer"};
 type Props={params:Promise<{locale:string}>};
 export default async function AdminPage({params}:Props){
  const {locale}=await params;if(!isLocale(locale))notFound();setRequestLocale(locale);

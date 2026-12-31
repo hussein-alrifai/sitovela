@@ -7,6 +7,7 @@ import {publicSiteClient} from "./server/builder-clients";
 import {hostnameSchema} from "./config/operations";
 import {uid,siteLocales,slugSchema} from "./config/site-builder";
 import {resolvePublishedAlias} from "./server/site-alias";
+import {platformRedirect} from "./config/platform-domain";
 import {authCookiePrefix} from "./config/auth";
 
 async function accountResponse(request:NextRequest){
@@ -33,6 +34,8 @@ async function accountResponse(request:NextRequest){
 }
 export async function proxy(request: NextRequest) {
   const path=request.nextUrl.pathname;
+  const canonical=platformRedirect(request.headers.get("host")??"",request.method,path,request.nextUrl.search);
+  if(canonical){const response=NextResponse.redirect(canonical,307);response.headers.set("Cache-Control","private, no-store");response.headers.set("Referrer-Policy","no-referrer");return response;}
   // Host routing stays off until the operator verifies DNS, Vercel attachment and HTTPS.
   const settings=getAuthSettings();
   if(process.env.CUSTOM_DOMAIN_ROUTING==="live"&&settings.mode==="live"&&process.env.PUBLISH_MODE==="live"){

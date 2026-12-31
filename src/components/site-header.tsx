@@ -33,7 +33,7 @@ function HeaderContent({locale,path}:{locale:Locale;path:string}){
       else if(mobileOpen){e.preventDefault();setMobileOpen(false);toggle.current?.focus();}
     }
     function onMedia(e:MediaQueryListEvent){if(e.matches){setMobileOpen(false);setOpen(null);}}
-    const mq=window.matchMedia("(min-width:1101px)");
+    const mq=window.matchMedia("(min-width:1241px)");
     document.addEventListener("pointerdown",outside);document.addEventListener("keydown",key);mq.addEventListener("change",onMedia);
     return()=>{document.removeEventListener("pointerdown",outside);document.removeEventListener("keydown",key);mq.removeEventListener("change",onMedia);};
   },[open,mobileOpen]);

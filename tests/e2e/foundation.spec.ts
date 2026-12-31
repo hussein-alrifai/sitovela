@@ -5,7 +5,7 @@ test("root redirects to Italian, with private preview and no indexing", async ({
   const response = await page.goto("/");
   await expect(page).toHaveURL(/\/it$/);
   await expect(page.locator("html")).toHaveAttribute("lang","it");
-  await expect(page.getByRole("heading", {name: "Il tuo sito. La nostra responsabilità."})).toBeVisible();
+  await expect(page.getByRole("heading", {name: "Il tuo sito. Sempre con te."})).toBeVisible();
   expect(response?.headers()["x-robots-tag"]).toBe("noindex, nofollow");
 });
 test("language switch keeps route and plan prices", async ({page}) => {
@@ -35,7 +35,7 @@ test("health and unsupported locales", async ({request}) => {
 test("mobile navigation and no horizontal overflow", async ({page}) => {
   await page.setViewportSize({width: 390,height: 844});
   await page.goto("/en");
-  await expect(page.getByRole("heading", {name:"Your website. Our responsibility."})).toBeVisible();
+  await expect(page.getByRole("heading", {name:"Your website. Always by your side."})).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
   await page.getByRole("link",{name:"Explore the project"}).click();
   await expect(page.getByTestId("plan-business")).toBeVisible();

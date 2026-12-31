@@ -13,7 +13,7 @@ import {CustomerWorkspace} from "@/components/customer-workspace";
 import {Link} from "@/i18n/navigation";
 import type {Metadata} from "next";
 export const dynamic="force-dynamic";
-export const metadata:Metadata={title:"SitoVela — Workspace",robots:{index:false,follow:false},referrer:"no-referrer"};
+export const metadata:Metadata={title:"SitoConTe — Workspace",robots:{index:false,follow:false},referrer:"no-referrer"};
 export default async function WorkspacePage({params,searchParams}:{params:Promise<{locale:string}>;searchParams:Promise<{workspace?:string|string[]}>}){
  const {locale}=await params;if(!isLocale(locale))notFound();setRequestLocale(locale);
  if(!builderOptions(getAuthSettings()).enabled)notFound();

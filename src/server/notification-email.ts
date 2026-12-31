@@ -13,7 +13,7 @@ export async function sendFounderEmailTest(settings:Settings,fetcher:typeof fetc
  if(settings.state!=="configured")return "email_disabled";
  const hash=createHash("sha256").update(settings.from+"|"+settings.to+"|"+now.toISOString().slice(0,10)).digest("hex");
  try{
- const response=await fetcher("https://api.resend.com/emails",{method:"POST",headers:{Authorization:"Bearer "+settings.key,"Content-Type":"application/json","Idempotency-Key":"sitovela-founder-test-"+hash},body:JSON.stringify({from:settings.from,to:[settings.to],subject:"SitoVela — delivery test / test consegna",text:"SitoVela founder-initiated test. This is not a customer notification. / Test avviato dal fondatore. Non è una notifica al cliente."}),signal:AbortSignal.timeout(10000),redirect:"error",cache:"no-store"});
+ const response=await fetcher("https://api.resend.com/emails",{method:"POST",headers:{Authorization:"Bearer "+settings.key,"Content-Type":"application/json","Idempotency-Key":"sitovela-founder-test-"+hash},body:JSON.stringify({from:settings.from,to:[settings.to],subject:"SitoConTe — delivery test / test consegna",text:"SitoConTe founder-initiated test. This is not a customer notification. / Test avviato dal fondatore. Non è una notifica al cliente."}),signal:AbortSignal.timeout(10000),redirect:"error",cache:"no-store"});
  return response.ok?"email_accepted":"email_unavailable";
  }catch{return "email_unavailable"}
 }
