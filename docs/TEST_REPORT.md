@@ -1,3 +1,13 @@
+# V1.00 verification — 31 December 2026
+
+- `npm run check` passed: ESLint, TypeScript, 134 unit tests in 19 files, four smoke-runner tests and the production Next.js build (107 static pages, dynamic launch route and API).
+- `npm run test:database` passed: 108 reported database checks across the full existing SQL regression suite, including migration reapplication and verification guards. No new database migrations.
+- Three isolated Playwright HTTP integration tests (no Chromium UI) passed against the built app and a fictional Supabase-compatible provider: founder launch access requires verified founder MFA, anonymous/customer/AAL1 denial, same-origin and strict request validation, disabled optional email delivery, readable alias/publishing/unpublishing and enquiries/CRM, and refusal of invalid or live Stripe events.
+- The full Chromium browser suite, actual Vercel deployment, actual Supabase and Resend delivery, Stripe provider operation and independent security/legal/fiscal checks remain pending. No live credentials were used, real email sent or payments made. Provider email behavior is unit tested using mocked fetch, not actual delivery. The optional fixed-inbox test is not a production transactional email or durable rate-limiting system.
+- Archive audit: root-relative paths, no dependency/build folders, no new migration, and cumulative patch overlays the V0.91 snapshot byte-for-byte to match complete V1.00 source (including prior hotfixes).
+
+Historical verification notes follow.
+ 
 # V0.75 verification — 30 December 2026
 
 - ESLint, TypeScript, 110/110 unit tests, 4/4 smoke-runner script tests and production Next.js build passed. An initial build rejected the short entry page because it had no root layout; corrected it to an HTTP redirect route handler, rebuilt successfully and tested the route.

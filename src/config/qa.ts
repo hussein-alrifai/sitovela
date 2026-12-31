@@ -36,5 +36,6 @@ export function qaSummary(read:QaRead,scope:QaScope){
 }
 export function reviewState(read:QaRead,diagnostics:Diagnostics){
  const h=qaSummary(read,"hosted"),problems=diagnostics.some(d=>d.state==="incomplete");
- return h.passed===qaCases.length&&read.external_checks===10&&!read.blocking_feedback&&!problems&&Object.values(read.guards).every(Boolean)&&read.build!=="local-0.60"?"evidence_ready":"not_ready";
+ const unique=new Set(read.latest.map(r=>r.scope+":"+r.case_id)).size===read.latest.length;
+ return unique&&!read.open_privacy&&h.passed===qaCases.length&&read.external_checks===10&&!read.blocking_feedback&&!problems&&Object.values(read.guards).every(Boolean)&&read.build!=="local-0.60"?"evidence_ready":"not_ready";
 }

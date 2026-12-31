@@ -1,3 +1,4 @@
+import {growthEnabled} from "@/server/growth-settings";
 import {resolveWorkspaceRoute,workspaceRoute} from "@/config/workspace-route";
 import {WorkspaceRouteChoice} from "@/components/workspace-route-choice";
 import {getAuthSettings} from "@/server/auth-settings";
@@ -21,5 +22,5 @@ export default async function Page({params,searchParams}:{params:Promise<{locale
  if(resolved.kind==="redirect")redirect(workspaceRoute(locale,"operations",resolved.workspace.id,selectedModule));
  if(resolved.kind!=="selected")return <WorkspaceRouteChoice locale={locale} section="operations" module={selectedModule} kind={resolved.kind} workspaces={resolved.kind==="choose"?resolved.workspaces:undefined}/>;
  const w=resolved.workspace;
- return <OperationsPanel locale={locale} workspace={w} initial={selectedModule} billingEnabled={!!stripeSettings()}/>;
+ return <OperationsPanel locale={locale} workspace={w} initial={selectedModule} billingEnabled={!!stripeSettings()} growth={growthEnabled(getAuthSettings())}/>;
 }

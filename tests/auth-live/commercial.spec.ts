@@ -9,6 +9,9 @@ test("owner creates layout variant, claims a short address and publishes/unpubli
  await post("auth",{operation:"verify",locale:"en",email,code:"123456"});
  const created=await post("workspace",{operation:"create_workspace",name:"Alias test"});expect(created.status).toBe("workspace_created");
  const html=await (await request.get("/en/workspace")).text();const w=html.match(/workspace=([a-f0-9-]{36})/)?.[1];expect(w).toBeTruthy();
+ const scoped=await request.get("/en/workspace?workspace="+w);expect(scoped.status()).toBe(200);expect(await scoped.text()).toContain("Alias test");
+ expect((await request.get("/en/workspace?workspace="+randomUUID(),{maxRedirects:0})).status()).toBe(404);
+ expect((await request.get("/en/workspace?workspace="+w+"&workspace="+w,{maxRedirects:0})).status()).toBe(404);
  const mfa=await post("mfa",{operation:"enroll"});await post("mfa",{operation:"verify",factorId:mfa.factorId,code:"246810"});
  const operations=await request.get("/en/workspace/operations?module=crm",{maxRedirects:0});
  expect(operations.status()).toBe(307);expect(operations.headers().location).toBe("/en/workspace/operations?workspace="+w+"&module=crm");

@@ -5,7 +5,7 @@ import {Activity,Building2,ChevronLeft,ChevronRight,ClipboardList,Globe2,Inbox,L
 import {adminResultSchema,adminRequestSchema,adminSections,leadStatuses,type AdminRead,type AdminRequest,type AdminResult,type AdminSection} from "@/config/admin";
 import {planIds} from "@/config/workspaces";
 import {useHydrated} from "./auth-form";
-import {formatBusinessDateTime,formatNumber} from "@/i18n/format";
+import {displayBusinessDateTime,formatNumber} from "@/i18n/format";
 import type {Locale} from "@/i18n/routing";
 import {Link} from "@/i18n/navigation";
 const icons={overview:LayoutDashboard,customers:Users,workspaces:Building2,websites:Globe2,leads:Inbox,audit:ClipboardList};
@@ -19,7 +19,7 @@ export function AdminPanel({initial,locale}:{initial:AdminRead|null;locale:Local
  const [data,setData]=useState(initial),[section,setSection]=useState<AdminSection>("overview"),[query,setQuery]=useState(""),[applied,setApplied]=useState(""),[busy,setBusy]=useState(false),[result,setResult]=useState<AdminResult["status"]|null>(initial?null:"unavailable"),[edit,setEdit]=useState<Edit|null>(null),[choice,setChoice]=useState(""),[reason,setReason]=useState(""),[revoked,setRevoked]=useState(false);
  const editRegion=useRef<HTMLDivElement>(null);
  useEffect(()=>{if(edit)editRegion.current?.focus()},[edit]);
- const date=(v:string|null)=>v?formatBusinessDateTime(new Date(v).toISOString(),locale):"—",num=(v:number)=>formatNumber(v,locale);
+ const date=(v:string|null)=>v?displayBusinessDateTime(v,locale):"—",num=(v:number)=>formatNumber(v,locale);
  function blocked(r:AdminResult){if(["not_authenticated","forbidden","disabled"].includes(r.status)){setRevoked(true);setData(null);setEdit(null)}}
  async function load(next:AdminSection,search="",page=0,anchor:string|null=null){
   if(lock.current||!hydrated)return;lock.current=true;setBusy(true);setResult(null);setEdit(null);setSection(next);setData(null);

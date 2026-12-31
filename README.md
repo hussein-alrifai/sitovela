@@ -1,7 +1,9 @@
-# SitoVela — V0.91 · Workspace navigation recovery
+# SitoVela — V1.00 · Complete controlled validation release candidate
 
 **Private development milestone · 31 December 2026**  
 Founder: Hussein AlRifai
+
+**Already on V0.91 or V0.96?** Start with [docs/V1.00_INSTALL_AND_TEST.md](docs/V1.00_INSTALL_AND_TEST.md). One cumulative application-only update; no new SQL or required settings. Commercial launch remains disabled.
 
 **Already on V0.76?** Follow [docs/BUSINESS_READINESS_INSTALL.md](docs/BUSINESS_READINESS_INSTALL.md). Apply the additive enquiry and sandbox lifecycle migration, run the verifier, then deploy. Public enquiries remain opt-in and test-only.
 
@@ -11,7 +13,7 @@ Founder: Hussein AlRifai
 
 **Already on V0.60?** See [docs/MFA_RECOVERY_HOTFIX.md](docs/MFA_RECOVERY_HOTFIX.md). This application-only fix adds authenticator verification to password recovery; no database or environment changes.
 
-SitoVela is a hybrid managed/self-service website-as-a-service platform intended for Italian small businesses. This repository implements the original V0.01–V0.52 development roadmap and eight additional controlled validation milestones (V0.53–V0.60). It is a private development release with a working scoped website editor and snapshot-based preview publication, not a commercial launch.
+SitoVela is a hybrid managed/self-service website-as-a-service platform intended for Italian small businesses. This repository includes the development roadmap through V1.00, including sandbox commercial features and controlled validation. It is a private development release with a working scoped website editor and snapshot-based preview publication, not a commercial launch.
 
 **Already on V0.52?** Start with [docs/VALIDATION_INSTALL.md](docs/VALIDATION_INSTALL.md), then follow the full [founder validation handbook](docs/VALIDATION_HANDBOOK.md). The additive V0.60 migration installs 41 QA scenarios and the founder validation centre. No new required secrets. No live payments; functional and commercial readiness require actual evidence. If still on V0.44 install and verify V0.52 first.
 

@@ -114,7 +114,7 @@ http.createServer(async(req,res)=>{
   }else if(data.type==="email"||data.type==="signup"){
    if(data.token!=="123456"||rec.confirmed)return failure(res,"otp_expired");rec.confirmed=true;await db.query("update auth.users set email_confirmed_at=now() where id=$1",[rec.id]);
    // Fixture-only role provision. Production bootstrap is manual in SQL Editor.
-   if(rec.email==="console-founder@example.com")await db.query("insert into sitovela_private.platform_roles(user_id,role) values($1,'super_admin')",[rec.id]);
+   if(["console-founder@example.com","launch-founder@example.com"].includes(rec.email))await db.query("insert into sitovela_private.platform_roles(user_id,role) values($1,'super_admin')",[rec.id]);
   }else return failure(res,"otp_expired");
   return response(res,200,issue(rec));
  }

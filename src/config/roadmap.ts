@@ -89,10 +89,19 @@ const labels = [
   ["Stripe test metadata consistency checks","Verifica coerenza metadati Stripe test"],
   ["Replay-safe sandbox lifecycle observation","Osservazione ciclo sandbox protetta da replay"],
   ["Founder sandbox revenue-equivalent dashboard","Dashboard equivalente ricavi di prova"],
-  ["Workspace navigation recovery and scoped selection","Ripristino navigazione e selezione area di lavoro"]
+  ["Workspace navigation recovery and scoped selection","Ripristino navigazione e selezione area di lavoro"],
+  ["Scoped customer dashboard and actionable navigation","Dashboard cliente e navigazione operativa con ambito protetto"],
+  ["Editor search, preview focus and publication checklist","Ricerca editor, anteprima e lista pubblicazione"],
+  ["Test order filters, fulfillment summary and export","Filtri ordini test, riepilogo consegne ed esportazione"],
+  ["Guided onboarding, plan pricing and account shortcuts","Configurazione guidata, prezzi piani e accessi rapidi"],
+  ["Founder work queue and operational review","Coda di lavoro e revisione operativa fondatore"],
+  ["Workspace inbox filters and optional founder email test","Filtri notifiche e test email facoltativo del fondatore"],
+  ["Founder launch review centre","Centro revisione lancio fondatore"],
+  ["Fail-closed evidence and access review","Revisione evidenze e accessi protetta"],
+  ["Complete controlled validation release candidate","Release candidate completa per validazione controllata"]
 ] as const;
 
 export const roadmap = labels.map(([en, it], index) => ({
-  version: `0.${String(index + 1).padStart(2, "0")}`,
-  en, it, status: index < 91 ? "included" : "planned"
+  version: index === 99 ? "1.00" : `0.${String(index + 1).padStart(2, "0")}`,
+  en, it, status: index < 100 ? "included" : "planned"
 } as const));

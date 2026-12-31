@@ -1,3 +1,19 @@
+# V0.97–V1.00 — Complete controlled validation release candidate
+
+- V0.97: shared workspace inbox search, event type and unread filters; optional founder-initiated fixed-inbox email test (off by default).
+- V0.98: bilingual founder launch centre with current-build evidence, provider configuration shape, database guards and explicit unresolved launch blockers.
+- V0.99: duplicate-evidence and open-privacy guards; stale evidence cannot display readiness; date fallback and founder-MFA same-origin access tests.
+- V1.00: cumulative release from V0.91 including prior contacts/CI hotfixes, current app version and consolidated testing guide. No new SQL migrations or required environment values. Commercial launch remains locked; no live billing or customer email automation.
+
+# V0.92–V0.96 — Customer and founder experience
+
+- V0.92: workspace-scoped links, selected workspace retention, actionable entitlement-aware dashboard.
+- V0.93: section and media search, focus preview, publication checklist.
+- V0.94: test order filters, scoped summaries and privacy-minimised JSON export.
+- V0.95: account verification checklist, list prices and subscription/support shortcuts.
+- V0.96: founder work queue, task filtering and safer failure/invalid-date rendering.
+- Includes V0.91 routing, Contacts timestamp and CI hotfixes. No database or production payment changes.
+
 # V0.91 — Workspace navigation recovery
 
 - Recover unscoped operations and growth routes; retain workspace and module in localized links.
