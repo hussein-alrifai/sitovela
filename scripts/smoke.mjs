@@ -7,7 +7,7 @@ export function parseOrigin(value){
  if(u.protocol!=="https:"&&!(u.protocol==="http:"&&["localhost","127.0.0.1","[::1]"].includes(u.hostname)))throw Error("Use HTTPS, or localhost HTTP.");
  return u.origin;
 }
-const version="0.76";
+const version="0.90";
 const templates=["studio","tavola","frame","forma","atelier","terra","forge","pulse"];
 const isRedirect=s=>[301,302,303,307,308].includes(s);
 async function bodyText(r){

@@ -1,0 +1,9 @@
+-- Read-only presence and grant checks; does not change any records.
+with checks as (
+ select
+ (select count(*)=2 and bool_and(c.relrowsecurity and not has_table_privilege('anon',c.oid,'select,insert,update,delete') and not has_table_privilege('authenticated',c.oid,'select,insert,update,delete') and not has_table_privilege('service_role',c.oid,'select,insert,update,delete')) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='sitovela_private' and c.relname in ('enquiry_settings','enquiries')) as private_enquiry_tables,
+ (select count(*)=3 and bool_and(p.prosecdef and has_function_privilege('authenticated',p.oid,'execute') and not has_function_privilege('anon',p.oid,'execute') and not has_function_privilege('service_role',p.oid,'execute')) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname in ('sitovela_enquiry_read','sitovela_enquiry_setting','sitovela_enquiry_resolve')) as scoped_enquiry_rpcs,
+ (select count(*)=2 and bool_and(p.prosecdef and has_function_privilege('service_role',p.oid,'execute') and not has_function_privilege('anon',p.oid,'execute') and not has_function_privilege('authenticated',p.oid,'execute')) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname in ('sitovela_enquiry_submit','sitovela_sandbox_observe')) as service_only_writes,
+ coalesce(has_function_privilege('anon',to_regprocedure('public.sitovela_enquiry_enabled(uuid)'),'execute'),false) as published_flag,
+ (select count(*)=4 from pg_trigger where tgrelid='public.sitovela_workspaces'::regclass and not tgisinternal and tgname in ('sitovela_workspace_plan_guard','sitovela_site_plan_guard','sitovela_operations_plan_guard','sitovela_growth_plan_guard') and tgenabled<>'D') as prior_plan_guards
+) select *,private_enquiry_tables and scoped_enquiry_rpcs and service_only_writes and published_flag and prior_plan_guards as all_checks_passed from checks;

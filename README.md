@@ -1,7 +1,9 @@
-# SitoVela — V0.76 · Readable website URLs
+# SitoVela — V0.90 · Business readiness
 
 **Private development milestone · 31 December 2026**  
 Founder: Hussein AlRifai
+
+**Already on V0.76?** Follow [docs/BUSINESS_READINESS_INSTALL.md](docs/BUSINESS_READINESS_INSTALL.md). Apply the additive enquiry and sandbox lifecycle migration, run the verifier, then deploy. Public enquiries remain opt-in and test-only.
 
 **Already on V0.75?** Follow [docs/READABLE_URLS_HOTFIX.md](docs/READABLE_URLS_HOTFIX.md). Application-only update; existing aliases are preserved, with no SQL or environment changes.
 

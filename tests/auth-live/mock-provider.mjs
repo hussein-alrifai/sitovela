@@ -6,6 +6,7 @@ import {makeTestDatabase,asRole,addTestUser,accessMigration,adminMigration,build
 const db=await makeTestDatabase();await db.exec(await accessMigration());await db.exec(await adminMigration());await db.exec(await builderMigration());await db.exec(await readFile(new URL("../../supabase/migrations/20261221_023_033_business_operations.sql",import.meta.url),"utf8"));await db.exec(await readFile(new URL("../../supabase/migrations/20261221_034_044_commerce_growth.sql",import.meta.url),"utf8"));await db.exec(await readFile(new URL("../../supabase/migrations/20261221_045_052_release_candidate.sql",import.meta.url),"utf8"));
 await db.exec(await readFile(new URL("../../supabase/migrations/20261221_053_060_validation.sql",import.meta.url),"utf8"));
 await db.exec(await readFile(new URL("../../supabase/migrations/20261230_062_068_sandbox_entitlements.sql",import.meta.url),"utf8"));
+await db.exec(await readFile(new URL("../../supabase/migrations/20261231_083_089_enquiries_lifecycle.sql",import.meta.url),"utf8"));
 const testLead=randomUUID();await db.query("insert into public.sitovela_lead_requests(request_id,reference,fingerprint,email_key,kind,locale,name,email,message) values ($1,$2,$3,$4,'contact','en','Demo Enquiry','enquiry@example.com','Fictional test lead for administration')",[randomUUID(),testLead,"a".repeat(64),"b".repeat(64)]);
 const users=new Map(),tokens=new Map(),refresh=new Map(),recovery=new Set(),objects=new Map();
 function response(res,status,body){res.writeHead(status,{"Content-Type":"application/json","Cache-Control":"no-store"});res.end(body===undefined?undefined:JSON.stringify(body))}
@@ -34,6 +35,11 @@ http.createServer(async(req,res)=>{
   if(!entry&&!isService&&!isAnon)return failure(res,"42501","Test session required",401);
   try{
    const result=await asRole(db,entry?"authenticated":isService?"service_role":"anon",entry?.record.id??null,async tx=>{
+    if(path==="/rest/v1/rpc/sitovela_enquiry_enabled"&&req.method==="POST")return (await tx.query("select public.sitovela_enquiry_enabled($1) as result",[data.s])).rows[0].result;
+    if(path==="/rest/v1/rpc/sitovela_enquiry_read"&&req.method==="POST")return (await tx.query("select public.sitovela_enquiry_read($1) as result",[data.w])).rows[0].result;
+    if(path==="/rest/v1/rpc/sitovela_enquiry_setting"&&req.method==="POST")return (await tx.query("select public.sitovela_enquiry_setting($1,$2,$3) as result",[data.w,data.s,data.onoff])).rows[0].result;
+    if(path==="/rest/v1/rpc/sitovela_enquiry_submit"&&req.method==="POST")return (await tx.query("select public.sitovela_enquiry_submit($1,$2,$3,$4,$5) as result",[data.s,data.r,data.a,data.e,data.m])).rows[0].result;
+    if(path==="/rest/v1/rpc/sitovela_enquiry_resolve"&&req.method==="POST")return (await tx.query("select public.sitovela_enquiry_resolve($1,$2,$3) as result",[data.w,data.i,data.next_state])).rows[0].result;
     if(path==="/rest/v1/rpc/sitovela_qa_read"&&req.method==="POST")return (await tx.query("select public.sitovela_qa_read($1) as result",[data.b])).rows[0].result;
     if(path==="/rest/v1/rpc/sitovela_qa_record"&&req.method==="POST")return (await tx.query("select public.sitovela_qa_record($1,$2,$3,$4,$5,$6,$7) as result",[data.b,data.r,data.c,data.s,data.o,data.e,data.x])).rows[0].result;
     if(path==="/rest/v1/rpc/sitovela_release_self"&&req.method==="POST")return (await tx.query("select public.sitovela_release_self() as result",[])).rows[0].result;

@@ -74,10 +74,24 @@ const labels = [
   ["Unread workspace notification view", "Notifiche non lette dello spazio"],
   ["Guided workspace onboarding", "Avvio guidato spazio di lavoro"],
   ["Sandbox commercial readiness regression", "Regressione preparazione commerciale sandbox"],
-  ["Persistent readable public website URLs", "Indirizzi pubblici leggibili persistenti"]
+  ["Persistent readable public website URLs", "Indirizzi pubblici leggibili persistenti"],
+  ["Workspace dashboard and project search","Dashboard e ricerca progetti"],
+  ["Guided website creation wizard","Procedura guidata creazione sito"],
+  ["Editor undo, redo and page duplication","Annulla, ripeti e duplicazione pagine"],
+  ["Section layout presets and item ordering","Strutture sezioni e ordinamento elementi"],
+  ["Published social sharing metadata","Metadati social dei siti pubblicati"],
+  ["Filtered aggregate website analytics","Analisi aggregata filtrabile"],
+  ["Opt-in test website enquiries","Richieste di prova dal sito"],
+  ["Scoped enquiry to CRM lead workflow","Conversione richieste in contatti"],
+  ["Booking and availability filters","Filtri prenotazioni e disponibilità"],
+  ["Product search and stock filters","Ricerca prodotti e filtri scorte"],
+  ["Plan comparison and checkout resume","Confronto piani e ripresa checkout"],
+  ["Stripe test metadata consistency checks","Verifica coerenza metadati Stripe test"],
+  ["Replay-safe sandbox lifecycle observation","Osservazione ciclo sandbox protetta da replay"],
+  ["Founder sandbox revenue-equivalent dashboard","Dashboard equivalente ricavi di prova"]
 ] as const;
 
 export const roadmap = labels.map(([en, it], index) => ({
   version: `0.${String(index + 1).padStart(2, "0")}`,
-  en, it, status: index < 76 ? "included" : "planned"
+  en, it, status: index < 90 ? "included" : "planned"
 } as const));

@@ -1,5 +1,14 @@
 # Changelog
 
+## V0.77–V0.90 — 31 December 2026
+
+- V0.77–0.78: dashboard metrics, search, workspace links, guided website creation.
+- V0.79–0.80: bounded session undo/redo, page copying/order, section groups, layout presets and item ordering.
+- V0.81–0.82: published Open Graph/social metadata, draft sharing preview and filtered daily aggregate analytics with JSON export.
+- V0.83–0.84: unpublished-safe, opt-in and test-only enquiry form, private inbox and guarded lead conversion; CRM filters.
+- V0.85–0.86: booking service/staff and request filters, available slot checks, product/SKU and stock filters.
+- V0.87–0.90: plan comparison/resume, test session/subscription consistency checks, sandbox replay guard, founder test ledger metrics and filters. No real payments.
+
 ## V0.76 — 31 December 2026
 
 - Short website addresses now use an internal rewrite rather than a redirect.

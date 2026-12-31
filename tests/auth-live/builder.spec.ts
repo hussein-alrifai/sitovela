@@ -9,7 +9,7 @@ test("owner builds multilingual site, uploads private media, publishes immutable
  test.setTimeout(100000);page.setDefaultTimeout(15000);
  await register(page,"builder-owner@example.com","Builder Studio");await page.getByRole("button",{name:"Create workspace"}).click();await expect(page.getByTestId("workspace-summary")).toContainText("Builder Studio");
  await page.getByRole("link",{name:"Customer workspace",exact:true}).click();await expect(page).toHaveURL(/\/en\/workspace$/);await expect(page.getByRole("heading",{name:"My websites"})).toBeVisible();
- await page.getByLabel("Website name").fill("Builder Demo");await page.getByLabel("Default site language").selectOption("it");await page.getByRole("button",{name:"Create website project"}).click();await expect(page.getByRole("link",{name:/Builder Demo/})).toBeVisible();
+ await page.getByLabel("Website name").fill("Builder Demo");await page.getByLabel("Default site language").selectOption("it");await page.getByRole("button",{name:"Continue",exact:true}).click();await page.getByRole("button",{name:"Continue",exact:true}).click();await page.getByRole("button",{name:"Create website project"}).click();await expect(page.getByRole("link",{name:/Builder Demo/})).toBeVisible();
  await page.getByRole("link",{name:/Builder Demo/}).click();await expect(page).toHaveURL(/\/en\/workspace\/[0-9a-f-]{36}$/);const editorUrl=page.url(),site=editorUrl.split("/").at(-1)!;
  await expect(page.locator(".rendered-site")).toHaveAttribute("data-template","studio");
  await page.getByRole("button",{name:"Design",exact:true}).click();
