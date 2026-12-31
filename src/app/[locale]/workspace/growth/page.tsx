@@ -1,3 +1,5 @@
+import {resolveWorkspaceRoute,workspaceRoute} from "@/config/workspace-route";
+import {WorkspaceRouteChoice} from "@/components/workspace-route-choice";
 import {getAuthSettings} from "@/server/auth-settings";
 import {growthEnabled,connectSettings} from "@/server/growth-settings";
 import {getAccountProfile} from "@/server/account-session";
@@ -8,11 +10,16 @@ import {setRequestLocale} from "next-intl/server";
 import {growthModules,type GrowthModule} from "@/config/growth";
 import {GrowthPanel} from "@/components/growth-panel";
 export const dynamic="force-dynamic";
-export default async function Page({params,searchParams}:{params:Promise<{locale:string}>;searchParams:Promise<{workspace?:string;module?:string}>}){
+export default async function Page({params,searchParams}:{params:Promise<{locale:string}>;searchParams:Promise<{workspace?:string|string[];module?:string|string[]}>}){
  const {locale}=await params;if(!isLocale(locale))notFound();setRequestLocale(locale);
  const auth=getAuthSettings();if(auth.mode!=="live"||!growthEnabled(auth))notFound();
  if(!await getAccountProfile())redirect("/"+locale+"/login?reason=account");
- const q=await searchParams,snapshot=await getWorkspaceSnapshot(),w=snapshot.kind==="ready"?snapshot.workspaces.find(w=>w.id===q.workspace):undefined;
- if(!w||!["owner","business_admin"].includes(w.role))notFound();
- return <GrowthPanel locale={locale} workspace={w} initial={growthModules.includes(q.module as GrowthModule)?q.module as GrowthModule:"orders"} origin={auth.origin} connectEnabled={!!connectSettings()}/>;
+ const q=await searchParams,snapshot=await getWorkspaceSnapshot();
+ const selectedModule=growthModules.includes(q.module as GrowthModule)?q.module as GrowthModule:"orders";
+ const resolved=resolveWorkspaceRoute(snapshot,q.workspace);
+ if(resolved.kind==="forbidden")notFound();
+ if(resolved.kind==="redirect")redirect(workspaceRoute(locale,"growth",resolved.workspace.id,selectedModule));
+ if(resolved.kind!=="selected")return <WorkspaceRouteChoice locale={locale} section="growth" module={selectedModule} kind={resolved.kind} workspaces={resolved.kind==="choose"?resolved.workspaces:undefined}/>;
+ const w=resolved.workspace;
+ return <GrowthPanel locale={locale} workspace={w} initial={selectedModule} origin={auth.origin} connectEnabled={!!connectSettings()}/>;
 }

@@ -1,3 +1,8 @@
+# V0.91 — Workspace navigation recovery
+
+- Recover unscoped operations and growth routes; retain workspace and module in localized links.
+- Reject foreign or duplicated workspace IDs; no SQL or environment changes.
+
 # Changelog
 
 ## V0.77–V0.90 — 31 December 2026

@@ -5,7 +5,7 @@ const origin="https://sitovela.example",headers={"x-robots-tag":"noindex, nofoll
 const page=(status,text,extra={})=>new Response(text,{status,headers:{...headers,...extra}});
 function mock(path,options){
  assert.equal(options.method,"GET");assert.equal(options.redirect,"manual");
- if(path==="/api/health")return page(200,JSON.stringify({status:"ok",version:"0.90",commercialLaunch:false}),{"content-type":"application/json"});
+ if(path==="/api/health")return page(200,JSON.stringify({status:"ok",version:"0.91",commercialLaunch:false}),{"content-type":"application/json"});
  if(path==="/")return page(307,"",{location:origin+"/it"});
  if(path==="/robots.txt")return page(200,"Disallow: /");
  const lang=path.slice(1,3);

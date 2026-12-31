@@ -1,8 +1,8 @@
 {
   "name": "sitovela",
-  "version": "0.0.90",
+  "version": "0.0.91",
   "private": true,
-  "description": "SitoVela V0.90 \u2014 Business workspace and sandbox readiness",
+  "description": "SitoVela V0.91 \u2014 Workspace navigation recovery",
   "engines": {
     "node": "24.x"
   },

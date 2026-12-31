@@ -1,4 +1,4 @@
-# SitoVela — V0.90 · Business readiness
+# SitoVela — V0.91 · Workspace navigation recovery
 
 **Private development milestone · 31 December 2026**  
 Founder: Hussein AlRifai

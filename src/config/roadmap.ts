@@ -88,10 +88,11 @@ const labels = [
   ["Plan comparison and checkout resume","Confronto piani e ripresa checkout"],
   ["Stripe test metadata consistency checks","Verifica coerenza metadati Stripe test"],
   ["Replay-safe sandbox lifecycle observation","Osservazione ciclo sandbox protetta da replay"],
-  ["Founder sandbox revenue-equivalent dashboard","Dashboard equivalente ricavi di prova"]
+  ["Founder sandbox revenue-equivalent dashboard","Dashboard equivalente ricavi di prova"],
+  ["Workspace navigation recovery and scoped selection","Ripristino navigazione e selezione area di lavoro"]
 ] as const;
 
 export const roadmap = labels.map(([en, it], index) => ({
   version: `0.${String(index + 1).padStart(2, "0")}`,
-  en, it, status: index < 90 ? "included" : "planned"
+  en, it, status: index < 91 ? "included" : "planned"
 } as const));

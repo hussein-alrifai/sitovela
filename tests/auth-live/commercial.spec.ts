@@ -9,6 +9,15 @@ test("owner creates layout variant, claims a short address and publishes/unpubli
  const created=await post("workspace",{operation:"create_workspace",name:"Alias test"});expect(created.status).toBe("workspace_created");
  const html=await (await request.get("/en/workspace")).text();const w=html.match(/workspace=([a-f0-9-]{36})/)?.[1];expect(w).toBeTruthy();
  const mfa=await post("mfa",{operation:"enroll"});await post("mfa",{operation:"verify",factorId:mfa.factorId,code:"246810"});
+ const operations=await request.get("/en/workspace/operations?module=crm",{maxRedirects:0});
+ expect(operations.status()).toBe(307);expect(operations.headers().location).toBe("/en/workspace/operations?workspace="+w+"&module=crm");
+ const opsPage=await request.get(operations.headers().location);expect(opsPage.status()).toBe(200);expect(await opsPage.text()).toContain("Alias test");
+ const growth=await request.get("/it/workspace/growth?module=analytics",{maxRedirects:0});
+ expect(growth.status()).toBe(307);expect(growth.headers().location).toBe("/it/workspace/growth?workspace="+w+"&module=analytics");
+ expect((await request.get(growth.headers().location)).status()).toBe(200);
+ expect((await request.get("/en/workspace/operations?workspace="+randomUUID(),{maxRedirects:0})).status()).toBe(404);
+ expect((await request.get("/en/workspace/operations?workspace="+w+"&workspace="+w,{maxRedirects:0})).status()).toBe(404);
+ expect(html).toContain('href="/en/workspace/operations?workspace='+w+'"');
  const start=await post("operations",{action:"starter",workspace:w,request:randomUUID(),name:"Honey studio",locale:"en",template:"atelier",style:"showcase"});expect(start.status).toBe("website_created");const site=start.id;
  const claim=await post("operations",{action:"alias",workspace:w,site,alias:"honey-studio"});expect(claim.status).toBe("saved");
  expect((await request.get("/s/honey-studio",{maxRedirects:0})).status()).toBe(404);
