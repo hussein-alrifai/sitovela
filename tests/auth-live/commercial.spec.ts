@@ -1,3 +1,4 @@
+import {formatBusinessDateTime} from "../../src/i18n/format";
 import {test,expect} from "@playwright/test";
 import {createHmac,randomUUID} from "node:crypto";
 const origin="http://127.0.0.1:3110";
@@ -33,7 +34,7 @@ test("owner creates layout variant, claims a short address and publishes/unpubli
  expect((await post("enquiries",{...payload,email:"actual@gmail.com"},400)).status).toBe("invalid");
  expect((await post("enquiries",payload)).status).toBe("submitted");
  expect((await post("enquiries",payload)).status).toBe("submitted");
- const inbox=await post("enquiries",{action:"read",workspace:w});expect(inbox.data.records).toHaveLength(1);
+ const inbox=await post("enquiries",{action:"read",workspace:w});expect(inbox.data.records).toHaveLength(1);expect(()=>formatBusinessDateTime(inbox.data.records[0].created_at,"en")).not.toThrow();
  expect((await post("enquiries",{action:"resolve",workspace:w,id:inbox.data.records[0].id,next:"converted"})).status).toBe("saved");
  const crm=await post("operations",{action:"read",workspace:w,module:"crm"});expect(crm.data).toHaveLength(1);expect(crm.data[0].state).toBe("lead");
  const contact=await request.get("/s/honey-studio/en/contact",{maxRedirects:0});expect(contact.status()).toBe(200);expect(await contact.text()).toContain('href="/s/honey-studio"');

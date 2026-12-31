@@ -18,12 +18,16 @@ export function formatCalendarDate(value:string,locale:Locale):string{
 }
 /** Instants must contain a UTC offset or Z. Business times are rendered for Italy. */
 export function formatBusinessDateTime(value:string,locale:Locale):string{
- if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})$/.test(value))throw new RangeError("Expected timestamp with timezone");
+ if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,6})?)?(Z|[+-]\d{2}:\d{2})$/.test(value))throw new RangeError("Expected timestamp with timezone");
  // Reject normalized impossible dates before parsing the instant.
  formatCalendarDate(value.slice(0,10),locale);
  const date=new Date(value);
  if(!Number.isFinite(date.valueOf()))throw new RangeError("Invalid timestamp");
  return new Intl.DateTimeFormat(regionalLocale[locale],{dateStyle:"medium",timeStyle:"short",timeZone:businessTimeZone}).format(date);
+}
+/** A malformed remote timestamp must never take down the surrounding screen. */
+export function displayBusinessDateTime(value:string,locale:Locale):string{
+ try{return formatBusinessDateTime(value,locale)}catch{return "—"}
 }
 export function formatStorageMb(megabytes:number,locale:Locale):string{
  if(!Number.isSafeInteger(megabytes)||megabytes<0)throw new RangeError("Expected nonnegative integer MB");

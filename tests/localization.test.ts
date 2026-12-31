@@ -5,7 +5,7 @@ import italian from "../src/messages/it.json";
 import { defaultLocale,locales } from "../src/i18n/routing";
 import { languageCookieValue,preferredLocale,languageCookieMaxAge,languageCookie,writeLanguagePreference } from "../src/i18n/preference";
 import { publicPaths,isPublicPath,localizedPath,languageAlternates,stripLocale,counterpartPath } from "../src/i18n/paths";
-import { formatCurrency,formatNumber,formatCalendarDate,formatBusinessDateTime,formatStorageMb } from "../src/i18n/format";
+import { formatCurrency,formatNumber,formatCalendarDate,formatBusinessDateTime,displayBusinessDateTime,formatStorageMb } from "../src/i18n/format";
 import { globalClientMessages,messageLoaders } from "../src/i18n/messages";
 import { parseSiteOrigin } from "../src/i18n/site-origin";
 
@@ -96,5 +96,16 @@ describe("shared formatters",()=>{
   expect(formatBusinessDateTime("2026-07-01T10:00:00Z","it")).toContain("12:00");
   expect(()=>formatCalendarDate("2026-02-31","it")).toThrow();
   expect(()=>formatBusinessDateTime("2026-12-19T10:00","en")).toThrow();
+ });
+ it("accepts PostgreSQL microsecond timestamps and safely displays invalid inbox dates",()=>{
+  for(const locale of ["en","it"] as const){
+   const expected=formatBusinessDateTime("2026-12-31T12:34:56.123Z",locale);
+   expect(formatBusinessDateTime("2026-12-31T12:34:56.123456+00:00",locale)).toBe(expected);
+   expect(displayBusinessDateTime("2026-12-31T12:34:56.123456+00:00",locale)).toBe(expected);
+   for(const bad of ["","invalid","2026-02-31T12:34:56Z","2026-12-31T12:34:56"]){
+    expect(()=>formatBusinessDateTime(bad,locale)).toThrow();
+    expect(displayBusinessDateTime(bad,locale)).toBe("—");
+   }
+  }
  });
 });
