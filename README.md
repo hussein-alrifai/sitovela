@@ -1,7 +1,9 @@
-# SitoConTe — V1.02 · Automatic public addresses
+# SitoConTe — V1.03 · Navigation and quality hotfix
 
 **Private development milestone · 31 December 2026**  
 Founder: Hussein AlRifai
+
+**Upgrading from V1.02:** [docs/V1.03_NAVIGATION_HOTFIX.md](docs/V1.03_NAVIGATION_HOTFIX.md).
 
 **Upgrading from V1.01:** [docs/V1.02_PUBLIC_ADDRESSES.md](docs/V1.02_PUBLIC_ADDRESSES.md).
 
@@ -17,7 +19,7 @@ Founder: Hussein AlRifai
 
 **Already on V0.60?** See [docs/MFA_RECOVERY_HOTFIX.md](docs/MFA_RECOVERY_HOTFIX.md). This application-only fix adds authenticator verification to password recovery; no database or environment changes.
 
-SitoConTe is a hybrid managed/self-service website-as-a-service platform intended for Italian small businesses. This repository includes the development roadmap through V1.02, including sandbox commercial features and controlled validation. It is a private development release with a working scoped website editor and snapshot-based preview publication, not a commercial launch.
+SitoConTe is a hybrid managed/self-service website-as-a-service platform intended for Italian small businesses. This repository includes the development roadmap through V1.03, including sandbox commercial features and controlled validation. It is a private development release with a working scoped website editor and snapshot-based preview publication, not a commercial launch.
 
 **Already on V0.52?** Start with [docs/VALIDATION_INSTALL.md](docs/VALIDATION_INSTALL.md), then follow the full [founder validation handbook](docs/VALIDATION_HANDBOOK.md). The additive V0.60 migration installs 41 QA scenarios and the founder validation centre. No new required secrets. No live payments; functional and commercial readiness require actual evidence. If still on V0.44 install and verify V0.52 first.
 

@@ -1,8 +1,8 @@
 {
   "name": "sitoconte",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
-  "description": "SitoConTe V1.02 \u2014 Automatic public addresses",
+  "description": "SitoConTe V1.03 \u2014 Navigation and growth verification fix",
   "engines": {
     "node": "24.x"
   },

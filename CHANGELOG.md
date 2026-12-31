@@ -1,3 +1,8 @@
+# V1.03 — Navigation and growth verification hotfix
+- Normal route changes reset scroll position after client navigation; initial, hash, query-only and history navigation preserve their intended behavior.
+- Fix growth integration test to use the private UUID for management APIs and the readable alias for public navigation and QR.
+- No database or environment changes.
+
 # V1.02 — Automatic public addresses
 - Assign readable unique addresses on creation and backfill missing addresses without changing existing aliases.
 - Owner with MFA can customize the address; former aliases remain reserved to the same project and redirect when published.

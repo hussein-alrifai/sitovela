@@ -98,7 +98,7 @@ http.createServer(async(req,res)=>{
    },entry?.aal??"aal1");
    // Fixture-only plan assignment; no corresponding production API or customer mutation.
    if(path==="/rest/v1/rpc/sitovela_create_workspace"&&entry?.record.email==="team-owner@example.com")await db.query("update public.sitovela_workspaces set plan_id='professional' where id=$1",[result]);
-   if(path==="/rest/v1/rpc/sitovela_create_workspace"&&["builder-owner@example.com","operations-owner@example.com"].includes(entry?.record.email))await db.query("update public.sitovela_workspaces set plan_id='business' where id=$1",[result]);
+   if(path==="/rest/v1/rpc/sitovela_create_workspace"&&["builder-owner@example.com","operations-owner@example.com","growth-http-owner@example.com"].includes(entry?.record.email))await db.query("update public.sitovela_workspaces set plan_id='business' where id=$1",[result]);
    return response(res,200,result);
   }catch(error){return response(res,error.code==="42501"?403:400,{code:error.code??"unknown",message:"Test database rejected request",details:null,hint:null})}
  }

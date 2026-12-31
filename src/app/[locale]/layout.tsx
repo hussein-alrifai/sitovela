@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { globalClientMessages } from "@/i18n/messages";
 import { businessTimeZone } from "@/i18n/format";
 import { isLocale, locales } from "@/i18n/routing";
+import { RouteScrollReset } from "@/components/route-scroll-reset";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
 import "@fontsource-variable/inter";
@@ -28,6 +29,7 @@ export default async function LocaleLayout({children, params}: Props) {
           <a className="skip-link" href="#main-content">{t("skip")}</a>
           <SiteHeader locale={locale}/>
           {children}
+          <RouteScrollReset/>
         </NextIntlClientProvider></ThemeProvider>
       </body>
     </html>

@@ -22,7 +22,7 @@ test("launch review denies unauthenticated, customer and founder without MFA; st
   await post(founder,"launch-review",{action:"read"},403);
   await mfa(founder);
   const review=await post(founder,"launch-review",{action:"read"});
-  expect(review).toMatchObject({version:"1.02",commercialLaunch:false,emailState:"off",caseCount:41});
+  expect(review).toMatchObject({version:"1.03",commercialLaunch:false,emailState:"off",caseCount:41});
   expect(JSON.stringify(review)).not.toContain("sb_secret_fictional");
   await post(founder,"launch-review",{action:"email_test"},503);
   await post(founder,"launch-review",{action:"email_test",to:"other@example.com"},400);

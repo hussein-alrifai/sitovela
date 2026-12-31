@@ -1,7 +1,6 @@
-# V1.02 — Local verification
-- Production Next.js build and TypeScript checks passed.
-- Lint, 138 unit tests (20 suites), and 4 smoke tests passed before final minor UI copy refinement; final build rechecked TypeScript.
-- New PostgreSQL-compatible PGlite integration test passed: existing alias preservation, automatic backfill, duplicate names, authentication and MFA enforcement, protected history, old and new address resolution, unpublish privacy, reclaim, migration reapply and read-only verifier.
-- 3 built-server HTTP tests passed with simulated Supabase, including the commercial address flow (automatic assignment, publishing, preserved route, old UUID redirect, rename, old alias redirect, unpublish), cross-origin/anonymous protection and webhook rejection.
-- The interactive browser test was attempted, but Chromium's executable is missing in the local environment, so it could not launch. The assertion for the editor publication link is included in CI; verify it in the customer's real browser after deploying.
-- Hosted Vercel and production Supabase have not been modified or tested. Real payments remain disabled.
+# V1.03 — Local verification
+- `npm run check` passed (lint, Next type generation and TypeScript, 138 unit tests, 4 smoke tests, and optimized production build).
+- New built-server growth HTTP regression test passed against the simulated Supabase provider; it verified automatic alias assignment, publication, strict UUID-only management mutation, public menu visibility, legacy UUID redirect, and menu QR via readable alias.
+- The existing full browser-driven growth test is corrected to extract the UUID from the private editor rather than from the shortened publication link.
+- Two browser scroll regression tests are included (ordinary navigation and explicit anchors). Chromium's actual executable is unavailable in this execution environment; interactive browser tests were not run here. Verify on the deployed site and GitHub Actions.
+- No changes to SQL migrations, production Supabase, environment variables, or commercial payment controls.
