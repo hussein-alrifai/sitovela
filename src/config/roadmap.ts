@@ -99,10 +99,11 @@ const labels = [
   ["Founder launch review centre","Centro revisione lancio fondatore"],
   ["Fail-closed evidence and access review","Revisione evidenze e accessi protetta"],
   ["Complete controlled validation release candidate","Release candidate completa per validazione controllata"],
-  ["SitoConTe brand identity and domain transition","Identità SitoConTe e transizione dominio"]
+  ["SitoConTe brand identity and domain transition","Identità SitoConTe e transizione dominio"],
+  ["Automatic and customizable public addresses","Indirizzi pubblici automatici e personalizzabili"]
 ] as const;
 
 export const roadmap = labels.map(([en, it], index) => ({
   version: index >= 99 ? `1.${String(index-99).padStart(2,"0")}` : `0.${String(index + 1).padStart(2, "0")}`,
-  en, it, status: index < 101 ? "included" : "planned"
+  en, it, status: index < 102 ? "included" : "planned"
 } as const));

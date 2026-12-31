@@ -1,8 +1,8 @@
 {
   "name": "sitoconte",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
-  "description": "SitoConTe V1.01 — Brand and domain transition",
+  "description": "SitoConTe V1.02 \u2014 Automatic public addresses",
   "engines": {
     "node": "24.x"
   },
@@ -17,7 +17,7 @@
     "check": "npm run lint && npm run typecheck && npm test && npm run test:smoke && npm run build",
     "test:translations": "vitest run tests/localization.test.ts",
     "test:auth-live": "playwright test -c playwright.auth-live.config.ts",
-    "test:database": "node tests/database/tenant-isolation.mjs && node tests/database/access-control.mjs && node tests/database/super-admin.mjs && node tests/database/site-builder.mjs && node tests/database/business-operations.mjs && node tests/database/commerce-growth.mjs && node tests/database/release-candidate.mjs && node tests/database/validation.mjs && node tests/database/sandbox-entitlements.mjs && node tests/database/enquiries-lifecycle.mjs",
+    "test:database": "node tests/database/tenant-isolation.mjs && node tests/database/access-control.mjs && node tests/database/super-admin.mjs && node tests/database/site-builder.mjs && node tests/database/business-operations.mjs && node tests/database/commerce-growth.mjs && node tests/database/release-candidate.mjs && node tests/database/validation.mjs && node tests/database/sandbox-entitlements.mjs && node tests/database/enquiries-lifecycle.mjs && node tests/database/site-addresses.mjs",
     "test:operations-live": "playwright test -c playwright.operations.config.ts",
     "test:growth-live": "playwright test -c playwright.growth.config.ts",
     "test:release-live": "playwright test -c playwright.release.config.ts",

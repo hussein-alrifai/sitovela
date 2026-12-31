@@ -23,6 +23,7 @@ test("owner creates layout variant, claims a short address and publishes/unpubli
  expect((await request.get("/en/workspace/operations?workspace="+w+"&workspace="+w,{maxRedirects:0})).status()).toBe(404);
  expect(html).toContain('href="/en/workspace/operations?workspace='+w+'"');
  const start=await post("operations",{action:"starter",workspace:w,request:randomUUID(),name:"Honey studio",locale:"en",template:"atelier",style:"showcase"});expect(start.status).toBe("website_created");const site=start.id;
+ const assigned=await post("operations",{action:"aliases",workspace:w});expect(assigned.data).toContainEqual({alias:"honey-studio",site});
  const claim=await post("operations",{action:"alias",workspace:w,site,alias:"honey-studio"});expect(claim.status).toBe("saved");
  expect((await request.get("/s/honey-studio",{maxRedirects:0})).status()).toBe(404);
  const setting=await post("enquiries",{action:"setting",workspace:w,site,enabled:true});expect(setting.status).toBe("saved");
@@ -41,7 +42,10 @@ test("owner creates layout variant, claims a short address and publishes/unpubli
  expect((await post("enquiries",{action:"resolve",workspace:w,id:inbox.data.records[0].id,next:"converted"})).status).toBe("saved");
  const crm=await post("operations",{action:"read",workspace:w,module:"crm"});expect(crm.data).toHaveLength(1);expect(crm.data[0].state).toBe("lead");
  const contact=await request.get("/s/honey-studio/en/contact",{maxRedirects:0});expect(contact.status()).toBe(200);expect(await contact.text()).toContain('href="/s/honey-studio"');
- expect((await request.get("/s/"+site+"/en/home",{maxRedirects:0})).status()).toBe(200);
+ const legacy=await request.get("/s/"+site+"/en/home",{maxRedirects:0});expect(legacy.status()).toBe(307);expect(legacy.headers().location).toContain("/s/honey-studio");
+ const renamed=await post("operations",{action:"alias",workspace:w,site,alias:"new-honey-studio"});expect(renamed.status).toBe("saved");
+ const previous=await request.get("/s/honey-studio/en/contact",{maxRedirects:0});expect(previous.status()).toBe(307);expect(previous.headers().location).toContain("/s/new-honey-studio/en/contact");
+ expect((await request.get("/s/new-honey-studio")).status()).toBe(200);
  expect((await request.get("/s/no-such-alias/en/home",{maxRedirects:0})).status()).toBe(404);
  await post("builder",{operation:"publication",site,action:"unpublish",expectedRevision:1,expectedVersion:pub.version,sourceVersion:null,requestId:randomUUID()});expect((await request.get("/s/honey-studio",{maxRedirects:0})).status()).toBe(404);expect((await request.get("/s/honey-studio/en/contact",{maxRedirects:0})).status()).toBe(404);expect((await request.get("/s/honey-studio/en/tools/enquiry",{maxRedirects:0})).status()).toBe(404);
 });

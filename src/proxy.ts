@@ -6,7 +6,7 @@ import {browserSessionClient,type AuthCookie} from "./server/auth-clients";
 import {publicSiteClient} from "./server/builder-clients";
 import {hostnameSchema} from "./config/operations";
 import {uid,siteLocales,slugSchema} from "./config/site-builder";
-import {resolvePublishedAlias} from "./server/site-alias";
+import {resolvePublishedAddress} from "./server/site-alias";
 import {platformRedirect} from "./config/platform-domain";
 import {authCookiePrefix} from "./config/auth";
 
@@ -59,11 +59,21 @@ export async function proxy(request: NextRequest) {
     }
   }
   if(path.startsWith("/s/")){
-    const entry=path.match(/^\/s\/([a-z0-9-]+)$/);
+    const entry=path.match(/^\/s\/([a-z0-9-]+)(\/.*)?$/);
     let response=NextResponse.next();
-    if(entry){
-      const target=await resolvePublishedAlias(entry[1]);
-      if(target){const url=request.nextUrl.clone();url.pathname="/s/"+entry[1]+"/"+target.locale+"/home";response=NextResponse.rewrite(url)}
+    if(entry&&(request.method==="GET"||request.method==="HEAD")){
+      const target=await resolvePublishedAddress(entry[1]);
+      if(target){
+        const address=target.alias??target.site;
+        const suffix=entry[2]??"";
+        const url=request.nextUrl.clone();
+        if(address!==entry[1]){
+          url.pathname="/s/"+address+(suffix==="/"+target.locale+"/home"?"":suffix);
+          response=NextResponse.redirect(url,307);
+        }else if(!suffix||suffix==="/"){
+          url.pathname="/s/"+address+"/"+target.locale+"/home";response=NextResponse.rewrite(url);
+        }
+      }
     }
     response.headers.set("Cache-Control","private, no-store");response.headers.set("Referrer-Policy","no-referrer");return response;
   }

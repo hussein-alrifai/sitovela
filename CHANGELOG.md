@@ -1,3 +1,9 @@
+# V1.02 — Automatic public addresses
+- Assign readable unique addresses on creation and backfill missing addresses without changing existing aliases.
+- Owner with MFA can customize the address; former aliases remain reserved to the same project and redirect when published.
+- Editor publication, website navigation, growth links, enquiries, menu QR codes and legacy UUID navigation use the current public alias. Internal IDs remain unchanged.
+- Additive migration and verification; no new environment variables.
+
 # V1.01 — SitoConTe rebrand and domain transition
 - Public identity, paired-conversation logo, favicon, bilingual slogan, metadata, legal test notices, new enrollment MFA issuer, notification and OTP templates refreshed.
 - Explicit canonical transition from sitovela.vercel.app and www.sitoconte.com navigations after origin configuration; preserve paths and aliases. API and unsafe methods are not redirected.

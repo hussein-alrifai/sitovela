@@ -8,7 +8,7 @@ const ready=qaRead.parse({build:"a".repeat(64),release:"0.60",case_count:41,late
 describe("launch review",()=>{
  it("never approves commercial launch, even with full evidence",()=>{
   const result=makeLaunchReview(ready,[],"off");
-  expect(launchResponse.parse(result)).toMatchObject({version:"1.01",evidenceReady:true,commercialLaunch:false,hosted:{passed:41}});
+  expect(launchResponse.parse(result)).toMatchObject({version:"1.02",evidenceReady:true,commercialLaunch:false,hosted:{passed:41}});
   expect(makeLaunchReview({...ready,open_privacy:1},[],"off").evidenceReady).toBe(false);
   expect(makeLaunchReview({...ready,build:"local-0.60"},[],"off").evidenceReady).toBe(false);
   expect(makeLaunchReview({...ready,latest:[]},[],"off").evidenceReady).toBe(false);

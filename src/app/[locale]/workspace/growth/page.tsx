@@ -8,6 +8,10 @@ import {notFound,redirect} from "next/navigation";
 import {isLocale} from "@/i18n/routing";
 import {setRequestLocale} from "next-intl/server";
 import {growthModules,type GrowthModule} from "@/config/growth";
+import {cookies} from "next/headers";
+import {browserDataClient} from "@/server/auth-clients";
+import {readableAddress} from "@/server/site-alias";
+import {z} from "zod";
 import {GrowthPanel} from "@/components/growth-panel";
 export const dynamic="force-dynamic";
 export default async function Page({params,searchParams}:{params:Promise<{locale:string}>;searchParams:Promise<{workspace?:string|string[];module?:string|string[]}>}){
@@ -21,5 +25,9 @@ export default async function Page({params,searchParams}:{params:Promise<{locale
  if(resolved.kind==="redirect")redirect(workspaceRoute(locale,"growth",resolved.workspace.id,selectedModule));
  if(resolved.kind!=="selected")return <WorkspaceRouteChoice locale={locale} section="growth" module={selectedModule} kind={resolved.kind} workspaces={resolved.kind==="choose"?resolved.workspaces:undefined}/>;
  const w=resolved.workspace;
- return <GrowthPanel locale={locale} workspace={w} initial={selectedModule} origin={auth.origin} connectEnabled={!!connectSettings()}/>;
+ const jar=await cookies(),client=browserDataClient(auth,{getAll:()=>jar.getAll(),setAll:()=>{}});
+ const result=await client.rpc("sitovela_site_alias_list",{w:w.id});
+ const aliases=z.array(z.object({site:z.uuid(),alias:readableAddress})).safeParse(result.data);
+ const publicAddresses=aliases.success?Object.fromEntries(aliases.data.map(a=>[a.site,a.alias])):{};
+ return <GrowthPanel locale={locale} workspace={w} initial={selectedModule} origin={auth.origin} publicAddresses={publicAddresses} connectEnabled={!!connectSettings()}/>;
 }
